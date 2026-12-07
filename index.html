@@ -4,219 +4,222 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Magoss Burger — Cardápio</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=Bebas+Neue&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-body{background:#070D1A;color:#fff;font-family:'Inter',Arial,sans-serif;padding-bottom:90px;overflow-x:hidden}
-.bebas{font-family:'Bebas Neue',sans-serif;letter-spacing:1px}
-/* TOPO IGUAL CARDAPIO WEB */
-.topo{background:#070D1A;padding:0;position:relative}
-.capa{height:210px;background:linear-gradient(180deg,rgba(0,0,0,.1),rgba(7,13,26,.9)),url('https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=1000') center/cover;position:relative;overflow:hidden}
-.capa::after{content:"🌊🌊🌊🌊";position:absolute;bottom:-6px;left:0;font-size:26px;white-space:nowrap;animation:onda 5s linear infinite}
-@keyframes onda{0%{transform:translateX(0)}100%{transform:translateX(-50px)}}
-.logo{position:absolute;left:50%;top:95px;transform:translateX(-50%);width:92px;height:92px;background:#000;border:3px solid #FFC107;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:900;text-align:center;z-index:5;animation:flutuar 3s ease-in-out infinite;box-shadow:0 10px 30px rgba(0,0,0,.6)}
-@keyframes flutuar{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(-8px)}}
+body{background:#070D1A;color:#fff;font-family:Arial,Helvetica,sans-serif;padding-bottom:70px}
+a{color:#FFC107}
+/* CAPA */
+.capa{height:180px;background:url('https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=1000') center/cover}
+.topo{background:#0A1628;text-align:center;padding:14px;border-bottom:1px solid #1E2F4D}
+.logo{width:80px;height:80px;background:#000;border:3px solid #FFC107;border-radius:50%;margin:-55px auto 10px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:900;line-height:1.2;position:relative}
 .logo span{color:#FFC107}
-.info-topo{background:#0A1628;text-align:center;padding:52px 14px 14px;border-bottom:1px solid #1E2F4D}
-.info-topo h1{font-family:'Bebas Neue',sans-serif;font-size:30px;letter-spacing:1px}
-.info-topo p{font-size:12px;color:#94A3B8;margin-top:3px}
-.aberto{color:#22C55E;font-weight:800;font-size:12px;margin-top:6px;animation:pulse 1.8s infinite;display:inline-block}
-@keyframes pulse{0%{opacity:1}50%{opacity:.6}100%{opacity:1}}
-.calcular{background:#111E33;margin:12px 14px;padding:13px 14px;border-radius:12px;display:flex;justify-content:space-between;font-size:13px;font-weight:600;border:1px solid #1E2F4D;cursor:pointer}
-.busca-row{display:flex;gap:8px;padding:0 14px 12px}
-.busca-row select{flex:1;padding:12px;border-radius:12px;border:1px solid #1E2F4D;background:#111E33;color:#fff;font-size:13px;font-weight:700}
-.busca-row button{width:46px;border-radius:12px;border:1px solid #1E2F4D;background:#111E33;color:#fff;font-size:18px;cursor:pointer}
-.faixa{background:linear-gradient(90deg,#FFC107,#FF8A00,#FFC107);background-size:200% 100%;animation:brilho 3s linear infinite;color:#111;text-align:center;padding:10px;font-size:12px;font-weight:800}
-@keyframes brilho{0%{background-position:0% 0}100%{background-position:200% 0}}
-.cats{display:flex;gap:8px;overflow-x:auto;padding:10px 14px;scrollbar-width:none}
-.cats::-webkit-scrollbar{display:none}
-.cat{white-space:nowrap;padding:10px 16px;border-radius:100px;border:1.5px solid #1E2F4D;background:#111E33;color:#fff;font-size:12.5px;font-weight:700;cursor:pointer;flex-shrink:0}
-.cat.ativo{background:#FFC107;color:#111;border-color:#FFC107;transform:scale(1.05)}
+.topo h1{font-size:26px;letter-spacing:1px}
+.topo p{font-size:12px;color:#94A3B8;margin-top:3px}
+.aberto{color:#22C55E;font-weight:800;font-size:12px;margin-top:6px}
+.box{margin:12px 14px;background:#111E33;border:1px solid #1E2F4D;border-radius:12px;padding:13px;display:flex;justify-content:space-between;font-size:13px}
+.filtros{padding:0 14px 10px;display:flex;gap:8px}
+.filtros select{flex:1;padding:12px;border-radius:12px;border:1px solid #1E2F4D;background:#111E33;color:#fff;font-size:13px;font-weight:700}
+.filtros button{width:46px;border-radius:12px;border:1px solid #1E2F4D;background:#111E33;color:#fff;font-size:18px}
+.busca{padding:0 14px 10px}
+.busca input{width:100%;padding:12px;border-radius:12px;border:1px solid #1E2F4D;background:#111E33;color:#fff;font-size:14px}
+.faixa{background:#FFC107;color:#111;text-align:center;padding:10px;font-size:12px;font-weight:800}
+.cats{display:flex;gap:8px;overflow-x:auto;padding:10px 14px}
+.cat{white-space:nowrap;padding:10px 16px;border-radius:100px;border:1px solid #1E2F4D;background:#111E33;color:#fff;font-size:12px;font-weight:700;cursor:pointer;flex-shrink:0}
+.cat.on{background:#FFC107;color:#111}
 .wrap{max-width:720px;margin:0 auto;padding:0 14px}
-.titulo{font-family:'Bebas Neue',sans-serif;font-size:26px;letter-spacing:1px;margin:20px 0 10px}
-.item{background:#111E33;border:1px solid #1E2F4D;border-radius:16px;padding:12px;display:flex;gap:12px;margin-bottom:10px;cursor:pointer;transition:.25s;animation:entrada .4s ease;position:relative;overflow:hidden}
-.item:hover{transform:translateY(-2px);border-color:#FFC107;box-shadow:0 10px 25px rgba(255,193,7,.15)}
-@keyframes entrada{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.titulo{font-size:20px;margin:20px 0 10px}
+.item{background:#111E33;border:1px solid #1E2F4D;border-radius:14px;padding:12px;display:flex;gap:12px;margin-bottom:10px;cursor:pointer}
 .item-info{flex:1;min-width:0}
-.item-info h3{font-size:15.5px;line-height:1.3}
+.item-info h3{font-size:15px}
 .item-info p{font-size:12px;color:#94A3B8;line-height:1.5;margin-top:4px}
 .preco{font-size:15px;font-weight:800;color:#FFC107;margin-top:6px}
-.preco small{font-size:11px;color:#94A3B8;font-weight:400}
-.item img{width:95px;height:95px;object-fit:cover;border-radius:12px;flex-shrink:0}
+.item img{width:92px;height:92px;object-fit:cover;border-radius:10px;flex-shrink:0}
 .tag{font-size:10px;font-weight:800;padding:3px 8px;border-radius:100px;display:inline-block;margin-bottom:5px}
 .tag.mais{background:#FEF3C7;color:#92400E}
 .tag.nov{background:#22C55E;color:#fff}
-.tag.esg{background:#EF4444;color:#fff;position:absolute;right:8px;top:8px;transform:rotate(8deg);z-index:2}
-.tag.novidade{position:absolute;right:-28px;top:14px;background:#22C55E;color:#fff;font-size:10px;font-weight:800;padding:4px 30px;transform:rotate(35deg);z-index:2}
-.tag.esgotado{position:absolute;right:-28px;top:14px;background:#FACC15;color:#111;font-size:10px;font-weight:800;padding:4px 30px;transform:rotate(35deg);z-index:2}
-.barra{position:fixed;bottom:0;left:0;right:0;background:#0A1628;border-top:1px solid #1E2F4D;padding:10px 14px;z-index:40;display:none}
-.barra-interna{max-width:720px;margin:0 auto;display:flex;gap:8px}
-.barra button{flex:1;background:#FFC107;color:#111;border:0;padding:13px;border-radius:12px;font-weight:800;font-size:14px;cursor:pointer}
-.nav-bottom{position:fixed;bottom:0;left:0;right:0;background:#fff;color:#111;display:flex;justify-content:space-around;padding:10px 0 12px;z-index:30;border-top:1px solid #eee}
-.nav-bottom div{text-align:center;font-size:10px;color:#666}
-.nav-bottom div b{font-size:18px;display:block}
-.nav-bottom .ativo{color:#FFC107}
-.modal{position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:60;display:none}
-.modal.aberto{display:block}
-.modal-box{background:#fff;color:#111;width:100%;max-width:560px;margin:0 auto;max-height:100vh;overflow:auto;padding:18px;padding-bottom:30px;min-height:100vh}
-.modal-box label{font-size:11px;font-weight:800;text-transform:uppercase;display:block;margin-top:14px}
-.modal-box input,.modal-box select,.modal-box textarea{width:100%;padding:12px;border-radius:10px;border:1px solid #ddd;margin-top:6px;font-size:14px}
+.tag-esg{font-size:10px;font-weight:800;background:#FACC15;color:#111;padding:3px 8px;border-radius:100px;display:inline-block;margin-bottom:5px}
+/* TELAS */
+.tela{display:none}
+.tela.ativa{display:block}
+/* CARRINHO E DETALHE - PAGINA CHEIA, SEM MODAL */
+.pagina{background:#fff;color:#111;min-height:100vh;padding:16px;padding-bottom:30px}
+.pagina h2{font-size:20px}
+.pagina label{font-size:11px;font-weight:800;text-transform:uppercase;display:block;margin-top:14px}
+.pagina input,.pagina select,.pagina textarea{width:100%;padding:12px;border-radius:10px;border:1px solid #ddd;margin-top:6px;font-size:14px}
+.btn-voltar{background:#eee;border:0;padding:10px 14px;border-radius:100px;font-weight:700;cursor:pointer;margin-bottom:12px}
 .opcoes{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
 .opcao{border:2px solid #ddd;border-radius:12px;padding:12px;text-align:center;cursor:pointer}
-.opcao.ativo{border-color:#111;background:#111;color:#fff}
+.opcao.on{border-color:#111;background:#111;color:#fff}
 .cart-line{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px dashed #eee;font-size:13px;gap:10px}
 .qtd{display:flex;gap:8px;align-items:center;margin-top:6px}
 .qtd button{width:28px;height:28px;border-radius:50%;border:1px solid #ddd;background:#fff;font-size:16px;cursor:pointer}
 .btn-final{background:#25D366;color:#fff;border:0;width:100%;padding:14px;border-radius:12px;font-weight:800;margin-top:16px;cursor:pointer}
 .erro{color:#DC2626;font-size:12px;font-weight:700;margin-top:4px;display:none}
-.detalhe{position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:70;display:none}
-.detalhe.aberto{display:block}
-.detalhe-box{background:#fff;color:#111;width:100%;max-width:560px;margin:0 auto;max-height:100vh;overflow:auto;padding-bottom:20px;min-height:100vh}
-.detalhe-box img{width:100%;height:280px;object-fit:cover}
-.add-row{display:flex;gap:8px;align-items:center;padding:12px 14px}
-.add-row .qtd2{display:flex;gap:10px;align-items:center}
-.add-row .qtd2 button{width:34px;height:34px;border-radius:50%;border:1px solid #ddd;background:#fff;font-size:20px;cursor:pointer}
-.btn-adicionar{flex:1;background:#FFC107;color:#111;border:0;padding:14px;border-radius:12px;font-weight:800;font-size:14px;cursor:pointer}
-.opt-row{display:flex;justify-content:space-between;padding:12px 14px;border-bottom:1px solid #eee;font-size:13px}
-.opt-row b{font-size:12px}
-.opt-row span{color:#666;font-size:12px}
+.detalhe-img{width:100%;height:260px;object-fit:cover;border-radius:14px}
+.opt-row{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid #eee;font-size:13px}
+.add-bar{display:flex;gap:10px;align-items:center;margin-top:16px;position:sticky;bottom:10px;background:#fff;padding:10px;border-top:1px solid #eee}
+.qtd2{display:flex;gap:10px;align-items:center}
+.qtd2 button{width:34px;height:34px;border-radius:50%;border:1px solid #ddd;background:#fff;font-size:20px;cursor:pointer}
+.btn-add{flex:1;background:#FFC107;color:#111;border:0;padding:14px;border-radius:12px;font-weight:800;font-size:14px;cursor:pointer}
+.barra{position:fixed;bottom:54px;left:0;right:0;background:#0A1628;border-top:1px solid #1E2F4D;padding:10px 14px;display:none;z-index:10}
+.barra button{width:100%;max-width:720px;margin:0 auto;display:block;background:#FFC107;color:#111;border:0;padding:13px;border-radius:12px;font-weight:800;font-size:14px;cursor:pointer}
+.nav{position:fixed;bottom:0;left:0;right:0;background:#fff;color:#111;display:flex;justify-content:space-around;padding:8px 0 10px;z-index:10}
+.nav div{text-align:center;font-size:10px;color:#666}
+.nav div b{font-size:18px;display:block}
+.nav .on{color:#EAB308}
 </style>
 </head>
 <body>
-<div class="topo">
+
+<!-- TELA 1 - CARDAPIO -->
+<div id="tela-cardapio" class="tela ativa">
 <div class="capa"></div>
+<div class="topo">
 <div class="logo">MAGOSS<br><span>BURGER</span></div>
-<div class="info-topo"><h1>Magoss Burger</h1><p>📍 São Paulo - SP • Mais informações</p><div class="aberto">● Aberto até às 23h00</div></div>
-<div class="calcular" onclick="abrirCarrinho()"><span>📍 Calcular taxa e tempo de entrega</span><span>›</span></div>
-<div class="busca-row"><select id="select-cat" onchange="filtrarSelect(this.value)"><option value="todos">Lista de categorias</option><option value="destaques">Destaques</option><option value="combos">Combos</option><option value="hamburgueres">Hambúrgueres</option><option value="batata">Batata Frita</option><option value="acomp">Acompanhamentos</option><option value="sobremesas">Sobremesas</option><option value="molhos">Molhos / Sachês</option><option value="bebidas">Bebidas</option></select><button onclick="document.getElementById('busca').focus()">🔍</button></div>
-<div style="padding:0 14px 10px"><input id="busca" oninput="render()" placeholder="Buscar... ex: Alakazam, Abracadabra, Mago..." style="width:100%;padding:12px;border-radius:12px;border:1px solid #1E2F4D;background:#111E33;color:#fff"></div>
+<h1>MAGOSS BURGER</h1>
+<p>📍 São Paulo - SP • Mais informações</p>
+<div class="aberto">● Aberto até às 23h00</div>
 </div>
-<div class="faixa">⚓ MAGOSS BURGER • NAVEGUE PELO SABOR • ABERTO ATÉ 23H00</div>
+<div class="box" onclick="mostrar('tela-carrinho')"><span>📍 Calcular taxa e tempo de entrega</span><span>›</span></div>
+<div class="filtros"><select id="select-cat" onchange="filtrarSelect(this.value)"><option value="todos">Lista de categorias</option><option value="destaques">Destaques</option><option value="combos">Combos</option><option value="hamburgueres">Hambúrgueres</option><option value="batata">Batata Frita</option><option value="acomp">Acompanhamentos</option><option value="sobremesas">Sobremesas</option><option value="molhos">Molhos / Sachês</option><option value="bebidas">Bebidas</option></select><button onclick="document.getElementById('busca').focus()">🔍</button></div>
+<div class="busca"><input id="busca" oninput="render()" placeholder="Buscar... ex: Alakazam, Abracadabra, Mago..."></div>
+<div class="faixa">MAGOSS BURGER • NAVEGUE PELO SABOR • ABERTO ATÉ 23H00</div>
 <div class="cats">
-<button class="cat ativo" onclick="setCat('todos',this)">Todos</button>
+<button class="cat on" onclick="setCat('todos',this)">Todos</button>
 <button class="cat" onclick="setCat('destaques',this)">⭐ Destaques</button>
 <button class="cat" onclick="setCat('combos',this)">🎁 Combos</button>
 <button class="cat" onclick="setCat('hamburgueres',this)">🍔 Hambúrgueres</button>
 <button class="cat" onclick="setCat('batata',this)">🍟 Batata Frita</button>
 <button class="cat" onclick="setCat('acomp',this)">🧀 Acompanhamentos</button>
 <button class="cat" onclick="setCat('sobremesas',this)">🍰 Sobremesas</button>
-<button class="cat" onclick="setCat('molhos',this)">🥣 Molhos / Sachês</button>
+<button class="cat" onclick="setCat('molhos',this)">🥣 Molhos</button>
 <button class="cat" onclick="setCat('bebidas',this)">🥤 Bebidas</button>
 </div>
 <div class="wrap">
-<h2 class="titulo" data-t="destaques">⭐ Destaques</h2><div id="lista-destaques"></div>
-<h2 class="titulo" data-t="combos">🎁 Combos</h2><div id="lista-combos"></div>
-<h2 class="titulo" data-t="hamburgueres">🍔 Hambúrgueres</h2><div id="lista-hamburgueres"></div>
-<h2 class="titulo" data-t="batata">🍟 Batata Frita</h2><div id="lista-batata"></div>
-<h2 class="titulo" data-t="acomp">🧀 Acompanhamentos</h2><div id="lista-acomp"></div>
-<h2 class="titulo" data-t="sobremesas">🍰 Sobremesas</h2><div id="lista-sobremesas"></div>
-<h2 class="titulo" data-t="molhos">🥣 Molhos / Sachês</h2><div id="lista-molhos"></div>
-<h2 class="titulo" data-t="bebidas">🥤 Bebidas</h2><div id="lista-bebidas"></div>
+<h2 class="titulo" data-t="destaques">⭐ DESTAQUES</h2><div id="lista-destaques"></div>
+<h2 class="titulo" data-t="combos">🎁 COMBOS</h2><div id="lista-combos"></div>
+<h2 class="titulo" data-t="hamburgueres">🍔 HAMBÚRGUERES</h2><div id="lista-hamburgueres"></div>
+<h2 class="titulo" data-t="batata">🍟 BATATA FRITA</h2><div id="lista-batata"></div>
+<h2 class="titulo" data-t="acomp">🧀 ACOMPANHAMENTOS</h2><div id="lista-acomp"></div>
+<h2 class="titulo" data-t="sobremesas">🍰 SOBREMESAS</h2><div id="lista-sobremesas"></div>
+<h2 class="titulo" data-t="molhos">🥣 MOLHOS / SACHÊS</h2><div id="lista-molhos"></div>
+<h2 class="titulo" data-t="bebidas">🥤 BEBIDAS</h2><div id="lista-bebidas"></div>
 <div style="text-align:center;padding:20px;font-size:11px;color:#94A3B8">Magoss Burger - 2026 • Todos os direitos reservados<br>Plataforma própria - Sem taxa de aplicativo</div>
 </div>
-<div class="barra" id="barra"><div class="barra-interna"><button onclick="abrirCarrinho()"><span id="barra-texto"></span> • <span id="barra-total"></span> → Ver carrinho</button></div></div>
-<div class="nav-bottom"><div class="ativo"><b>🏠</b>Início</div><div><b>🏷️</b>Promoções</div><div><b>🛒</b>Pedidos</div><div><b>👤</b>Perfil</div></div>
+</div>
 
-<div class="modal" id="modal"><div class="modal-box">
-<div style="display:flex;justify-content:space-between;align-items:center"><h2>🛒 Seu pedido</h2><button onclick="fecharCarrinho()" style="border:0;background:#eee;width:32px;height:32px;border-radius:50%;cursor:pointer;font-size:18px">×</button></div>
+<!-- TELA 2 - DETALHE -->
+<div id="tela-detalhe" class="tela">
+<div class="pagina">
+<button class="btn-voltar" onclick="mostrar('tela-cardapio')">← Voltar</button>
+<img id="det-img" class="detalhe-img" src="">
+<h2 id="det-nome" style="margin-top:12px"></h2>
+<p id="det-desc" style="font-size:13px;color:#666;line-height:1.6;margin-top:8px"></p>
+<p id="det-preco" style="font-size:18px;font-weight:800;margin-top:10px"></p>
+<div id="det-adicionais" style="margin-top:16px"></div>
+<label>Alguma observação?</label><textarea id="det-obs" rows="2" placeholder="Ex: Sem cebola..."></textarea>
+<div class="add-bar"><div class="qtd2"><button onclick="detQtd(-1)">−</button><b id="det-qtd">1</b><button onclick="detQtd(1)">+</button></div><button class="btn-add" onclick="confirmarDetalhe()">Adicionar • <span id="det-total"></span></button></div>
+</div>
+</div>
+
+<!-- TELA 3 - CARRINHO -->
+<div id="tela-carrinho" class="tela">
+<div class="pagina">
+<button class="btn-voltar" onclick="mostrar('tela-cardapio')">← Voltar ao cardápio</button>
+<h2>🛒 Seu pedido</h2>
 <div id="itens" style="margin-top:12px"></div>
 <div id="totais" style="margin-top:10px;font-weight:800"></div>
 <label>Como será?</label>
-<div class="opcoes"><div id="opt-retirada" class="opcao ativo" onclick="setTipo('retirada')"><b>🏃 Retirada</b></div><div id="opt-entrega" class="opcao" onclick="setTipo('entrega')"><b>🛵 Entrega</b></div></div>
+<div class="opcoes"><div id="opt-retirada" class="opcao on" onclick="setTipo('retirada')"><b>🏃 Retirada</b></div><div id="opt-entrega" class="opcao" onclick="setTipo('entrega')"><b>🛵 Entrega</b></div></div>
 <label>Seu nome *</label><input id="nome" placeholder="Ex: João Silva"><div id="erro-nome" class="erro">Informe seu nome</div>
 <div id="bloco-endereco" style="display:none">
 <label>CEP *</label><input id="cep" placeholder="Ex: 08410-000" maxlength="9" onblur="buscarCEP()"><div id="erro-cep" class="erro">Informe o CEP</div>
 <label>Endereço *</label><input id="endereco" placeholder="Rua, número, bairro"><div id="erro-endereco" class="erro">Informe o endereço</div>
 </div>
 <label>Pagamento</label><select id="pagamento"><option>Pix</option><option>Cartão no local</option><option>Dinheiro</option></select>
-<label>Observação</label><textarea id="obs" rows="2" placeholder="Ex: Sem cebola, ponto bem passado..."></textarea>
+<label>Observação</label><textarea id="obs" rows="2" placeholder="Ex: Sem cebola..."></textarea>
 <button class="btn-final" onclick="finalizar()">Finalizar no WhatsApp →</button>
-</div></div>
-
-<div class="detalhe" id="detalhe"><div class="detalhe-box">
-<div style="position:relative"><img id="det-img" src=""><button onclick="fecharDetalhe()" style="position:absolute;top:12px;right:12px;background:#fff;border:0;width:32px;height:32px;border-radius:50%;cursor:pointer;font-size:18px">×</button><div style="position:absolute;bottom:12px;left:12px;background:#25D366;color:#fff;width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px">💬</div></div>
-<div style="padding:16px"><h2 id="det-nome" style="font-size:20px"></h2><p id="det-desc" style="font-size:13px;color:#666;line-height:1.6;margin-top:8px"></p><p id="det-preco" style="font-size:18px;font-weight:800;margin-top:10px;color:#111"></p>
-<div id="det-adicionais" style="margin-top:16px"></div>
-<label style="font-size:11px;font-weight:800;text-transform:uppercase;display:block;margin-top:14px">Alguma observação?</label><textarea id="det-obs" rows="2" placeholder="Ex: Sem cebola..." style="width:100%;padding:12px;border-radius:10px;border:1px solid #ddd;margin-top:6px"></textarea>
 </div>
-<div class="add-row"><div class="qtd2"><button onclick="detQtd(-1)">−</button><b id="det-qtd">1</b><button onclick="detQtd(1)">+</button></div><button class="btn-adicionar" onclick="confirmarDetalhe()">Adicionar • <span id="det-total"></span></button></div>
-</div></div>
+</div>
+
+<div class="barra" id="barra"><button onclick="mostrar('tela-carrinho')"><span id="barra-texto"></span> • <span id="barra-total"></span> → Ver carrinho</button></div>
+<div class="nav"><div class="on" onclick="mostrar('tela-cardapio')"><b>🏠</b>Início</div><div><b>🏷️</b>Promoções</div><div onclick="mostrar('tela-carrinho')"><b>🛒</b>Pedidos</div><div><b>👤</b>Perfil</div></div>
 
 <script>
 const NUMERO="5511986239744";
-const IMG_BURGER="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=400";
-const IMG_BURGER2="https://images.unsplash.com/photo-1550547660-d9450f859349?w=400";
-const IMG_BURGER3="https://images.unsplash.com/photo-1553979459-d2229ba7433b?w=400";
-const IMG_BATATA="https://images.unsplash.com/photo-1573080496219-bb080dd4f877?w=400";
-const IMG_ACOMP="https://images.unsplash.com/photo-1639024471283-03518883512d?w=400";
-const IMG_MOLHO="https://images.unsplash.com/photo-1472476443507-c7a5948772fc?w=400";
-const IMG_REFRI="https://images.unsplash.com/photo-1554866585-cd94860890b7?w=400";
-const IMG_DOCE="https://images.unsplash.com/photo-1551024506-0bccd828d307?w=400";
+const I1="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=400";
+const I2="https://images.unsplash.com/photo-1550547660-d9450f859349?w=400";
+const I3="https://images.unsplash.com/photo-1553979459-d2229ba7433b?w=400";
+const IB="https://images.unsplash.com/photo-1573080496219-bb080dd4f877?w=400";
+const IA="https://images.unsplash.com/photo-1639024471283-03518883512d?w=400";
+const IM="https://images.unsplash.com/photo-1472476443507-c7a5948772fc?w=400";
+const IR="https://images.unsplash.com/photo-1554866585-cd94860890b7?w=400";
+const ID="https://images.unsplash.com/photo-1551024506-0bccd828d307?w=400";
 const itens=[
-{id:1,cat:'destaques',nome:"Noel Supreme",desc:"Pão brioche levemente tostado, recheado com um blend suculento, molho chipotle, fatias de queijo cheddar, bacon crocante, pimenta jalapeño, catupiry e um toque de geleia de pimenta. Uma combinação irresistível de sabores!",preco:39.90,tag:"NOVIDADE",img:IMG_BURGER},
-{id:2,cat:'combos',nome:"Combo Individual",desc:"Combinação saborosa com 1 Magoss, 1 batata pequena e 1 lata de refrigerante. Ideal para uma refeição rápida e deliciosa.",preco:37,apartir:true,img:IMG_BURGER2},
-{id:3,cat:'combos',nome:"Combo Casal",desc:"2 Magoss, 2 Batatas Pequenas e 2 Refrigerantes De Lata.",preco:71,apartir:true,img:IMG_BURGER2},
-{id:4,cat:'combos',nome:"Combo 3 Magoss",desc:"3 Magoss, 3 Batatas Pequenas e 3 Refrigerantes De Lata.",preco:106,apartir:true,img:IMG_BURGER2},
-{id:5,cat:'combos',nome:"Combo Família",desc:"4 Magoss, 4 batatas pequenas e 4 refrigerantes lata.",preco:136,apartir:true,img:IMG_BURGER2},
-{id:6,cat:'hamburgueres',nome:"Noel Supreme",desc:"Pão brioche levemente tostado, recheado com um blend suculento, molho chipotle, fatias de queijo cheddar, bacon crocante, pimenta jalapeño, catupiry e um toque de geleia de pimenta.",preco:39.90,tag:"NOVIDADE",img:IMG_BURGER},
-{id:7,cat:'hamburgueres',nome:"ALAKAZAM",desc:"Pão brioche chapeado, Barbecue, Toscana 160g, fatia de queijo cheddar, pimenta jalapeño, catupiry e geleia de pimenta.",preco:39,tag:"MAIS PEDIDO",img:IMG_BURGER2},
-{id:8,cat:'hamburgueres',nome:"Abracadabra",desc:"Pão brioche chapeado, blend 160g, fatia de queijo cheddar, queijo coalho assado, mostarda de mel, couve crispy, alho...",preco:41,tag:"MAIS PEDIDO",img:IMG_BURGER3},
-{id:9,cat:'hamburgueres',nome:"Mago dos Magoss",desc:"Pão Brioche chapeado, 2 Carnes Artesanais De 160g Cada, fatia de queijo cheddar, Fatias De Bacon, Baconnaise, Cebola Crispy...",preco:42,tag:"MAIS PEDIDO",img:IMG_BURGER2},
-{id:10,cat:'hamburgueres',nome:"Magoss Costela",desc:"Pão Brioche chapeado, blend de costela 160g, fatia de queijo cheddar, molho chipotle, fatia de bacon, molho Barbecue, cebola...",preco:36,img:IMG_BURGER},
-{id:11,cat:'hamburgueres',nome:"Magoss Patronum",desc:"Pão Brioche, 2 Filés De Frango Empanado, Fatia De Bacon, Salada Coleslaw.",preco:35,img:IMG_BURGER3},
-{id:12,cat:'hamburgueres',nome:"Magoss Cheddar",desc:"Pão Brioche, Carne Artesanal 160g, Cheddar Cremoso, Fatias De Bacon e Cebola Caramelizada.",preco:35,img:IMG_BURGER2},
-{id:13,cat:'hamburgueres',nome:"Magoss Onion",desc:"Pão Brioche chapeado, Carne Artesanal 160g, Fatias De Bacon, Anéis De Cebola e Maionese Verde.",preco:34,img:IMG_BURGER},
-{id:14,cat:'hamburgueres',nome:"Magoss Salada",desc:"Pão Brioche chapeado, Carne Artesanal 160g, fatia de queijo cheddar, Alface Americana, fatias de Tomate, Cebola Roxa...",preco:30,img:IMG_BURGER3},
-{id:15,cat:'hamburgueres',nome:"Magoss XBurger",desc:"Pão Brioche chapeado, Carne Artesanal 160g, fatia de queijo cheddar e Maionese Defumada.",preco:29,img:IMG_BURGER2},
-{id:16,cat:'hamburgueres',nome:"Magoss Chicken",desc:"Pão Brioche chapeado, Filé De Frango Empanado, Alface Americana e Maionese Defumada.",preco:26,img:IMG_BURGER3},
-{id:17,cat:'hamburgueres',nome:"Magoss Kids",desc:"Pão Brioche, Carne Artesanal 80g, American Cheese e Ketchup.",preco:19,img:IMG_BURGER},
-{id:18,cat:'batata',nome:"Batata simples",desc:"Individual Aprox 100g",preco:12,img:IMG_BATATA},
-{id:19,cat:'batata',nome:"Batata G - Simples",desc:"Aprox 450g",preco:30,img:IMG_BATATA},
-{id:20,cat:'batata',nome:"Batata P - Cheddar e Bacon",desc:"Individual Aprox 150g",preco:24,tag:"MAIS PEDIDO",img:IMG_BATATA},
-{id:21,cat:'batata',nome:"Batata G - Cheddar e Bacon",desc:"Aprox 580g",preco:40,img:IMG_BATATA},
-{id:22,cat:'acomp',nome:"(6Un) Bolinha de Mandioca Com Carne Seca",desc:"Bolinha de Mandioca Com Carne Seca",preco:18,tag:"NOVIDADE",img:IMG_ACOMP},
-{id:23,cat:'acomp',nome:"(12Un) Bolinha de Mandioca Com Carne Seca",desc:"12 unidades de bolinhas de mandioca com carne seca.",preco:32,tag:"NOVIDADE",img:IMG_ACOMP},
-{id:24,cat:'acomp',nome:"6Un de Coxinha Empanada",desc:"Coxinha de frango temperada e empanada, com molho teriyaki, gergelim...",preco:35,img:IMG_ACOMP},
-{id:25,cat:'acomp',nome:"Sticks 6un",desc:"Palitos de queijo",preco:18,tag:"NOVIDADE",img:IMG_ACOMP},
-{id:26,cat:'acomp',nome:"Sticks 12un",desc:"Palitos de queijo",preco:32,tag:"NOVIDADE",img:IMG_ACOMP},
-{id:27,cat:'acomp',nome:"3 Onion",desc:"Anéis de cebola",preco:7,img:IMG_ACOMP},
-{id:28,cat:'acomp',nome:"7 Onion",desc:"Anéis de cebola",preco:12,img:IMG_ACOMP},
-{id:29,cat:'acomp',nome:"15 Onion",desc:"Anéis de cebola",preco:23,img:IMG_ACOMP},
-{id:30,cat:'acomp',nome:"3 nuggets Supreme",desc:"Nuggets crocantes",preco:7,img:IMG_ACOMP},
-{id:31,cat:'acomp',nome:"7 nuggets Supreme",desc:"Nuggets crocantes",preco:15,img:IMG_ACOMP},
-{id:32,cat:'sobremesas',nome:"Brownie recheio Ninho Com Nutella",desc:"Brownie recheado",preco:12.99,tag:"NOVIDADE",esgotado:true,img:IMG_DOCE},
-{id:33,cat:'sobremesas',nome:"Brownie recheio Brigadeiro",desc:"Brownie recheado",preco:10.99,tag:"NOVIDADE",esgotado:true,img:IMG_DOCE},
-{id:34,cat:'sobremesas',nome:"Brownie recheio Doce de Leite",desc:"Brownie recheado",preco:10.99,tag:"NOVIDADE",esgotado:true,img:IMG_DOCE},
-{id:35,cat:'molhos',nome:"Maionese Defumada",desc:"30ml",preco:3.50,img:IMG_MOLHO},
-{id:36,cat:'molhos',nome:"Maionese verde",desc:"30ml",preco:3.50,img:IMG_MOLHO},
-{id:37,cat:'molhos',nome:"Baba de bruxa",desc:"Maionese de alho frito",preco:3.50,img:IMG_MOLHO},
-{id:38,cat:'molhos',nome:"Baconnaise",desc:"Maionese de bacon",preco:3.50,img:IMG_MOLHO},
-{id:39,cat:'molhos',nome:"Mostarda com mel",desc:"Mostarda e mel",preco:3.50,img:IMG_MOLHO},
-{id:40,cat:'molhos',nome:"Ketchup Americano",desc:"Ketchup",preco:3.50,img:IMG_MOLHO},
-{id:41,cat:'molhos',nome:"Barbecue",desc:"Molho barbecue",preco:3.50,img:IMG_MOLHO},
-{id:42,cat:'molhos',nome:"Chipotle",desc:"Molho chipotle",preco:3.50,img:IMG_MOLHO},
-{id:43,cat:'bebidas',nome:"Caçulinha coca cola 200ml",desc:"200ml",preco:3,img:IMG_REFRI},
-{id:44,cat:'bebidas',nome:"Caçulinha fanta laranja 200ml",desc:"200ml",preco:3,img:IMG_REFRI},
-{id:45,cat:'bebidas',nome:"Caçulinha guaraná 200ml",desc:"200ml",preco:3,img:IMG_REFRI},
-{id:46,cat:'bebidas',nome:"Cola cola Lata 350ml",desc:"350ml",preco:6,img:IMG_REFRI},
-{id:47,cat:'bebidas',nome:"Coca cola zero Lata 350ml",desc:"350ml",preco:6,img:IMG_REFRI},
-{id:48,cat:'bebidas',nome:"Guaraná antártica 350ml",desc:"350ml",preco:6,img:IMG_REFRI},
-{id:49,cat:'bebidas',nome:"Sprite Lata 350ml",desc:"350ml",preco:6,img:IMG_REFRI},
-{id:50,cat:'bebidas',nome:"Fanta laranja 350ml",desc:"350ml",preco:6,img:IMG_REFRI},
-{id:51,cat:'bebidas',nome:"Fanta uva 350ml",desc:"350ml",preco:6,img:IMG_REFRI},
-{id:52,cat:'bebidas',nome:"Coca cola 600ml",desc:"600ml",preco:8,img:IMG_REFRI},
-{id:53,cat:'bebidas',nome:"Coca cola zero 600ml",desc:"600ml",preco:8,img:IMG_REFRI},
-{id:54,cat:'bebidas',nome:"Fanta laranja 600ml",desc:"600ml",preco:8,img:IMG_REFRI},
-{id:55,cat:'bebidas',nome:"Sprite 600ml",desc:"600ml",preco:8,img:IMG_REFRI},
-{id:56,cat:'bebidas',nome:"Guaraná antártica 600ml",desc:"600ml",preco:8,img:IMG_REFRI},
-{id:57,cat:'bebidas',nome:"Coca Cola Original 1,5L",desc:"1,5L",preco:12,img:IMG_REFRI},
-{id:58,cat:'bebidas',nome:"Coca Cola Zero 1,5L",desc:"1,5L",preco:12,img:IMG_REFRI},
-{id:59,cat:'bebidas',nome:"Fanta Laranja 1,5L",desc:"1,5L",preco:12,esgotado:true,img:IMG_REFRI},
-{id:60,cat:'bebidas',nome:"Suco del vale uva 290ml",desc:"290ml",preco:7,img:IMG_REFRI},
-{id:61,cat:'bebidas',nome:"Suco del vale pêssego 290ml",desc:"290ml",preco:7,img:IMG_REFRI},
-{id:62,cat:'bebidas',nome:"Suco del vale goiaba 290ml",desc:"290ml",preco:7,img:IMG_REFRI},
-{id:63,cat:'bebidas',nome:"Suco del vale manga 290ml",desc:"290ml",preco:7,img:IMG_REFRI},
-{id:64,cat:'bebidas',nome:"Suco del vale maracujá 290ml",desc:"290ml",preco:7,img:IMG_REFRI},
+{id:1,cat:'destaques',nome:"Noel Supreme",desc:"Pão brioche levemente tostado, recheado com um blend suculento, molho chipotle, fatias de queijo cheddar, bacon crocante, pimenta jalapeño, catupiry e um toque de geleia de pimenta. Uma combinação irresistível de sabores!",preco:39.90,tag:"NOVIDADE",img:I1},
+{id:2,cat:'combos',nome:"Combo Individual",desc:"Combinação saborosa com 1 Magoss, 1 batata pequena e 1 lata de refrigerante.",preco:37,apartir:true,img:I2},
+{id:3,cat:'combos',nome:"Combo Casal",desc:"2 Magoss, 2 Batatas Pequenas e 2 Refrigerantes De Lata.",preco:71,apartir:true,img:I2},
+{id:4,cat:'combos',nome:"Combo 3 Magoss",desc:"3 Magoss, 3 Batatas Pequenas e 3 Refrigerantes De Lata.",preco:106,apartir:true,img:I2},
+{id:5,cat:'combos',nome:"Combo Família",desc:"4 Magoss, 4 batatas pequenas e 4 refrigerantes lata.",preco:136,apartir:true,img:I2},
+{id:6,cat:'hamburgueres',nome:"Noel Supreme",desc:"Pão brioche levemente tostado, recheado com um blend suculento, molho chipotle, fatias de queijo cheddar, bacon crocante, pimenta jalapeño, catupiry e um toque de geleia de pimenta.",preco:39.90,tag:"NOVIDADE",img:I1},
+{id:7,cat:'hamburgueres',nome:"ALAKAZAM",desc:"Pão brioche chapeado, Barbecue, Toscana 160g, fatia de queijo cheddar, pimenta jalapeño, catupiry e geleia de pimenta.",preco:39,tag:"MAIS PEDIDO",img:I2},
+{id:8,cat:'hamburgueres',nome:"Abracadabra",desc:"Pão brioche chapeado, blend 160g, fatia de queijo cheddar, queijo coalho assado, mostarda de mel, couve crispy, alho.",preco:41,tag:"MAIS PEDIDO",img:I3},
+{id:9,cat:'hamburgueres',nome:"Mago dos Magoss",desc:"Pão Brioche chapeado, 2 Carnes Artesanais De 160g Cada, fatia de queijo cheddar, Fatias De Bacon, Baconnaise, Cebola Crispy.",preco:42,tag:"MAIS PEDIDO",img:I2},
+{id:10,cat:'hamburgueres',nome:"Magoss Costela",desc:"Pão Brioche chapeado, blend de costela 160g, fatia de queijo cheddar, molho chipotle, fatia de bacon, molho Barbecue.",preco:36,img:I1},
+{id:11,cat:'hamburgueres',nome:"Magoss Patronum",desc:"Pão Brioche, 2 Filés De Frango Empanado, Fatia De Bacon, Salada Coleslaw.",preco:35,img:I3},
+{id:12,cat:'hamburgueres',nome:"Magoss Cheddar",desc:"Pão Brioche, Carne Artesanal 160g, Cheddar Cremoso, Fatias De Bacon e Cebola Caramelizada.",preco:35,img:I2},
+{id:13,cat:'hamburgueres',nome:"Magoss Onion",desc:"Pão Brioche chapeado, Carne Artesanal 160g, Fatias De Bacon, Anéis De Cebola e Maionese Verde.",preco:34,img:I1},
+{id:14,cat:'hamburgueres',nome:"Magoss Salada",desc:"Pão Brioche chapeado, Carne Artesanal 160g, fatia de queijo cheddar, Alface Americana, fatias de Tomate, Cebola Roxa.",preco:30,img:I3},
+{id:15,cat:'hamburgueres',nome:"Magoss XBurger",desc:"Pão Brioche chapeado, Carne Artesanal 160g, fatia de queijo cheddar e Maionese Defumada.",preco:29,img:I2},
+{id:16,cat:'hamburgueres',nome:"Magoss Chicken",desc:"Pão Brioche chapeado, Filé De Frango Empanado, Alface Americana e Maionese Defumada.",preco:26,img:I3},
+{id:17,cat:'hamburgueres',nome:"Magoss Kids",desc:"Pão Brioche, Carne Artesanal 80g, American Cheese e Ketchup.",preco:19,img:I1},
+{id:18,cat:'batata',nome:"Batata simples",desc:"Individual Aprox 100g",preco:12,img:IB},
+{id:19,cat:'batata',nome:"Batata G - Simples",desc:"Aprox 450g",preco:30,img:IB},
+{id:20,cat:'batata',nome:"Batata P - Cheddar e Bacon",desc:"Individual Aprox 150g",preco:24,tag:"MAIS PEDIDO",img:IB},
+{id:21,cat:'batata',nome:"Batata G - Cheddar e Bacon",desc:"Aprox 580g",preco:40,img:IB},
+{id:22,cat:'acomp',nome:"(6Un) Bolinha de Mandioca Com Carne Seca",desc:"Bolinha de Mandioca Com Carne Seca",preco:18,tag:"NOVIDADE",img:IA},
+{id:23,cat:'acomp',nome:"(12Un) Bolinha de Mandioca Com Carne Seca",desc:"12 unidades de bolinhas de mandioca com carne seca.",preco:32,tag:"NOVIDADE",img:IA},
+{id:24,cat:'acomp',nome:"6Un de Coxinha Empanada",desc:"Coxinha de frango temperada e empanada, com molho teriyaki.",preco:35,img:IA},
+{id:25,cat:'acomp',nome:"Sticks 6un",desc:"Palitos de queijo",preco:18,tag:"NOVIDADE",img:IA},
+{id:26,cat:'acomp',nome:"Sticks 12un",desc:"Palitos de queijo",preco:32,tag:"NOVIDADE",img:IA},
+{id:27,cat:'acomp',nome:"3 Onion",desc:"Anéis de cebola",preco:7,img:IA},
+{id:28,cat:'acomp',nome:"7 Onion",desc:"Anéis de cebola",preco:12,img:IA},
+{id:29,cat:'acomp',nome:"15 Onion",desc:"Anéis de cebola",preco:23,img:IA},
+{id:30,cat:'acomp',nome:"3 nuggets Supreme",desc:"Nuggets crocantes",preco:7,img:IA},
+{id:31,cat:'acomp',nome:"7 nuggets Supreme",desc:"Nuggets crocantes",preco:15,img:IA},
+{id:32,cat:'sobremesas',nome:"Brownie recheio Ninho Com Nutella",desc:"Brownie recheado",preco:12.99,tag:"NOVIDADE",esgotado:true,img:ID},
+{id:33,cat:'sobremesas',nome:"Brownie recheio Brigadeiro",desc:"Brownie recheado",preco:10.99,tag:"NOVIDADE",esgotado:true,img:ID},
+{id:34,cat:'sobremesas',nome:"Brownie recheio Doce de Leite",desc:"Brownie recheado",preco:10.99,tag:"NOVIDADE",esgotado:true,img:ID},
+{id:35,cat:'molhos',nome:"Maionese Defumada",desc:"30ml",preco:3.50,img:IM},
+{id:36,cat:'molhos',nome:"Maionese verde",desc:"30ml",preco:3.50,img:IM},
+{id:37,cat:'molhos',nome:"Baba de bruxa",desc:"Maionese de alho frito",preco:3.50,img:IM},
+{id:38,cat:'molhos',nome:"Baconnaise",desc:"Maionese de bacon",preco:3.50,img:IM},
+{id:39,cat:'molhos',nome:"Mostarda com mel",desc:"Mostarda e mel",preco:3.50,img:IM},
+{id:40,cat:'molhos',nome:"Ketchup Americano",desc:"Ketchup",preco:3.50,img:IM},
+{id:41,cat:'molhos',nome:"Barbecue",desc:"Molho barbecue",preco:3.50,img:IM},
+{id:42,cat:'molhos',nome:"Chipotle",desc:"Molho chipotle",preco:3.50,img:IM},
+{id:43,cat:'bebidas',nome:"Caçulinha coca cola 200ml",desc:"200ml",preco:3,img:IR},
+{id:44,cat:'bebidas',nome:"Caçulinha fanta laranja 200ml",desc:"200ml",preco:3,img:IR},
+{id:45,cat:'bebidas',nome:"Caçulinha guaraná 200ml",desc:"200ml",preco:3,img:IR},
+{id:46,cat:'bebidas',nome:"Cola cola Lata 350ml",desc:"350ml",preco:6,img:IR},
+{id:47,cat:'bebidas',nome:"Coca cola zero Lata 350ml",desc:"350ml",preco:6,img:IR},
+{id:48,cat:'bebidas',nome:"Guaraná antártica 350ml",desc:"350ml",preco:6,img:IR},
+{id:49,cat:'bebidas',nome:"Sprite Lata 350ml",desc:"350ml",preco:6,img:IR},
+{id:50,cat:'bebidas',nome:"Fanta laranja 350ml",desc:"350ml",preco:6,img:IR},
+{id:51,cat:'bebidas',nome:"Fanta uva 350ml",desc:"350ml",preco:6,img:IR},
+{id:52,cat:'bebidas',nome:"Coca cola 600ml",desc:"600ml",preco:8,img:IR},
+{id:53,cat:'bebidas',nome:"Coca cola zero 600ml",desc:"600ml",preco:8,img:IR},
+{id:54,cat:'bebidas',nome:"Fanta laranja 600ml",desc:"600ml",preco:8,img:IR},
+{id:55,cat:'bebidas',nome:"Sprite 600ml",desc:"600ml",preco:8,img:IR},
+{id:56,cat:'bebidas',nome:"Guaraná antártica 600ml",desc:"600ml",preco:8,img:IR},
+{id:57,cat:'bebidas',nome:"Coca Cola Original 1,5L",desc:"1,5L",preco:12,img:IR},
+{id:58,cat:'bebidas',nome:"Coca Cola Zero 1,5L",desc:"1,5L",preco:12,img:IR},
+{id:59,cat:'bebidas',nome:"Fanta Laranja 1,5L",desc:"1,5L",preco:12,esgotado:true,img:IR},
+{id:60,cat:'bebidas',nome:"Suco del vale uva 290ml",desc:"290ml",preco:7,img:IR},
+{id:61,cat:'bebidas',nome:"Suco del vale pêssego 290ml",desc:"290ml",preco:7,img:IR},
+{id:62,cat:'bebidas',nome:"Suco del vale goiaba 290ml",desc:"290ml",preco:7,img:IR},
+{id:63,cat:'bebidas',nome:"Suco del vale manga 290ml",desc:"290ml",preco:7,img:IR},
+{id:64,cat:'bebidas',nome:"Suco del vale maracujá 290ml",desc:"290ml",preco:7,img:IR},
 ];
 const ADICIONAIS=[
 {nome:"SEM COMPLEMENTOS",preco:0},
@@ -239,18 +242,19 @@ const ADICIONAIS=[
 {nome:"Salada coleslaw (no lanche)",preco:6},
 ];
 const PONTOS=["MAL PASSADA","AO PONTO","BEM PASSADA"];
-const MOLHOS_PARTE=["*Sem Molho A Parte*","Maionese Defumada (a parte) + R$ 3,50","Maionese Verde (a parte) + R$ 3,50","Baconnaise (a parte) + R$ 3,50","Ketchup americano (a parte) + R$ 3,50","Barbecue (a parte) + R$ 3,50","Mostarda C/Mel (a parte) + R$ 3,50","Baba de bruxa (a parte) + R$ 3,50","Cebola crispy (a parte) + R$ 4,00"];
+const MOLHOS=["*Sem Molho A Parte*","Maionese Defumada (a parte) + R$ 3,50","Maionese Verde (a parte) + R$ 3,50","Baconnaise (a parte) + R$ 3,50","Ketchup americano (a parte) + R$ 3,50","Barbecue (a parte) + R$ 3,50","Mostarda C/Mel (a parte) + R$ 3,50","Baba de bruxa (a parte) + R$ 3,50","Cebola crispy (a parte) + R$ 4,00"];
 let carrinho={}; let catAtual='todos'; let tipo='retirada'; let detalheId=null; let detalheQtd=1; let detalheExtras=[]; let detalhePonto=""; let detalheMolho="";
 function fmt(v){ return v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'}); }
+function mostrar(id){ document.querySelectorAll('.tela').forEach(t=>t.classList.remove('ativa')); document.getElementById(id).classList.add('ativa'); window.scrollTo(0,0); if(id==='tela-carrinho') renderCarrinho(); }
 function render(){
   let busca=(document.getElementById('busca').value||'').toLowerCase();
   function card(p){
     if(catAtual!=='todos' && p.cat!==catAtual) return '';
     if(busca && !(p.nome.toLowerCase().includes(busca) || p.desc.toLowerCase().includes(busca))) return '';
-    let faixa='';
-    if(p.tag==="NOVIDADE") faixa='<div class="tag-novidade">Novidade</div>';
-    if(p.esgotado) faixa='<div class="tag-esgotado">Esgotado</div>';
-    return `<div class="item" onclick="abrirDetalhe(${p.id})">${faixa}<div class="item-info">${p.tag?`<span class="tag ${p.tag==='MAIS PEDIDO'?'mais':'nov'}">${p.tag}</span><br>`:''}<h3>${p.nome}</h3><p>${p.desc}</p><div class="preco">${p.apartir?'A partir de ':''}${fmt(p.preco)}</div></div><img src="${p.img}" loading="lazy"></div>`;
+    let tagHtml='';
+    if(p.esgotado) tagHtml='<span class="tag-esg">Esgotado</span><br>';
+    else if(p.tag) tagHtml=`<span class="tag ${p.tag==='MAIS PEDIDO'?'mais':'nov'}">${p.tag}</span><br>`;
+    return `<div class="item" onclick="abrirDetalhe(${p.id})"><div class="item-info">${tagHtml}<h3>${p.nome}</h3><p>${p.desc}</p><div class="preco">${p.apartir?'A partir de ':''}${fmt(p.preco)}</div></div><img src="${p.img}" loading="lazy"></div>`;
   }
   document.getElementById('lista-destaques').innerHTML=itens.filter(i=>i.cat==='destaques').map(card).join('');
   document.getElementById('lista-combos').innerHTML=itens.filter(i=>i.cat==='combos').map(card).join('');
@@ -262,42 +266,36 @@ function render(){
   document.getElementById('lista-bebidas').innerHTML=itens.filter(i=>i.cat==='bebidas').map(card).join('');
   document.querySelectorAll('.titulo').forEach(el=>{ let c=el.getAttribute('data-t'); el.style.display=(catAtual==='todos'||catAtual===c)?'block':'none'; });
 }
-function setCat(c,el){ catAtual=c; document.querySelectorAll('.cat').forEach(b=>b.classList.remove('ativo')); if(el) el.classList.add('ativo'); document.getElementById('select-cat').value=c; render(); }
-function filtrarSelect(v){ catAtual=v; document.querySelectorAll('.cat').forEach(b=>b.classList.toggle('ativo',b.textContent.toLowerCase().includes(v)||(v==='todos'&&b.textContent==='Todos'))); render(); }
-function add(id){ carrinho[id]=(carrinho[id]||0)+1; barra(); }
+function setCat(c,el){ catAtual=c; document.querySelectorAll('.cat').forEach(b=>b.classList.remove('on')); if(el) el.classList.add('on'); document.getElementById('select-cat').value=c; render(); }
+function filtrarSelect(v){ catAtual=v; render(); }
 function mudar(id,d){ carrinho[id]=(carrinho[id]||0)+d; if(carrinho[id]<=0) delete carrinho[id]; barra(); renderCarrinho(); }
-function barra(){ let q=0,t=0; for(let id in carrinho){ let p=itens.find(i=>i.id==id); q+=carrinho[id]; t+=carrinho[id]*p.preco; } let b=document.getElementById('barra'); if(q>0){ b.style.display='block'; document.getElementById('barra-texto').innerText=`${q} item(ns)`; document.getElementById('barra-total').innerText=fmt(t); } else b.style.display='none'; }
-function abrirCarrinho(){ renderCarrinho(); document.getElementById('modal').classList.add('aberto'); document.body.style.overflow='hidden'; }
-function fecharCarrinho(){ document.getElementById('modal').classList.remove('aberto'); document.body.style.overflow=''; }
-function renderCarrinho(){ let h=""; let sub=0; for(let id in carrinho){ let p=itens.find(i=>i.id==id); let t=carrinho[id]*p.preco; sub+=t; h+=`<div class="cart-line"><div><b>${carrinho[id]}x ${p.nome}</b><div style="color:#666;font-size:12px">${fmt(p.preco)} cada</div><div class="qtd"><button onclick="mudar(${id},-1)">−</button><b>${carrinho[id]}</b><button onclick="mudar(${id},1)">+</button></div></div><b>${fmt(t)}</b></div>`; } document.getElementById('itens').innerHTML=h||'Carrinho vazio'; document.getElementById('totais').innerHTML=`Total: ${fmt(sub)}`; }
-function setTipo(t){ tipo=t; document.getElementById('opt-retirada').classList.toggle('ativo',t==='retirada'); document.getElementById('opt-entrega').classList.toggle('ativo',t==='entrega'); document.getElementById('bloco-endereco').style.display=t==='entrega'?'block':'none'; }
-async function buscarCEP(){ let el=document.getElementById('cep'); let cep=el.value.replace(/\D/g,''); if(cep.length!==8) return; el.value=cep.slice(0,5)+"-"+cep.slice(5); try{ let r=await fetch(`https://viacep.com.br/ws/${cep}/json/`); let d=await r.json(); if(!d.erro) document.getElementById('endereco').value=`${d.logradouro}, ${d.bairro}, ${d.localidade}`; }catch(e){} }
+function barra(){ let q=0,t=0; for(let id in carrinho){ let p=itens.find(i=>i.id==id); q+=carrinho[id]; t+=carrinho[id]*p.preco; } let b=document.getElementById('barra'); if(q>0){ b.style.display='block'; document.getElementById('barra-texto').innerText=q+' item(ns)'; document.getElementById('barra-total').innerText=fmt(t); } else b.style.display='none'; }
+function renderCarrinho(){ let h=""; let sub=0; for(let id in carrinho){ let p=itens.find(i=>i.id==id); if(!p) continue; let t=carrinho[id]*p.preco; sub+=t; h+=`<div class="cart-line"><div><b>${carrinho[id]}x ${p.nome}</b><div style="color:#666;font-size:12px">${fmt(p.preco)} cada</div><div class="qtd"><button onclick="mudar('${id}',-1)">−</button><b>${carrinho[id]}</b><button onclick="mudar('${id}',1)">+</button></div></div><b>${fmt(t)}</b></div>`; } document.getElementById('itens').innerHTML=h||'Carrinho vazio'; document.getElementById('totais').innerHTML='Total: '+fmt(sub); }
+function setTipo(t){ tipo=t; document.getElementById('opt-retirada').classList.toggle('on',t==='retirada'); document.getElementById('opt-entrega').classList.toggle('on',t==='entrega'); document.getElementById('bloco-endereco').style.display=t==='entrega'?'block':'none'; }
+async function buscarCEP(){ let el=document.getElementById('cep'); let cep=el.value.replace(/\D/g,''); if(cep.length!==8) return; el.value=cep.slice(0,5)+"-"+cep.slice(5); try{ let r=await fetch(`https://viacep.com.br/ws/${cep}/json/`); let d=await r.json(); if(!d.erro) document.getElementById('endereco').value=d.logradouro+', '+d.bairro+', '+d.localidade; }catch(e){} }
 function abrirDetalhe(id){ let p=itens.find(i=>i.id==id); if(p.esgotado){ alert("Item esgotado no momento"); return; } detalheId=id; detalheQtd=1; detalheExtras=[]; detalhePonto=""; detalheMolho=""; document.getElementById('det-img').src=p.img; document.getElementById('det-nome').innerText=p.nome; document.getElementById('det-desc').innerText=p.desc; document.getElementById('det-preco').innerText=fmt(p.preco); document.getElementById('det-qtd').innerText="1"; document.getElementById('det-total').innerText=fmt(p.preco); document.getElementById('det-obs').value="";
   let html="";
   if(p.cat==='hamburgueres' || p.cat==='destaques'){
-    html+=`<div style="font-weight:800;font-size:13px;margin-bottom:6px">Adicionais <span style="font-size:11px;background:#111;color:#fff;padding:2px 6px;border-radius:100px">0/1 OBRIGATÓRIO</span></div><p style="font-size:12px;color:#666">Escolha de 1 a 5 opções</p>`;
+    html+='<div style="font-weight:800;font-size:13px;margin-bottom:6px">Adicionais - OBRIGATÓRIO</div><p style="font-size:12px;color:#666">Escolha de 1 a 5 opções</p>';
     ADICIONAIS.forEach((a,idx)=>{ html+=`<div class="opt-row"><div><b>${a.nome}</b><br><span>${a.preco?"+ "+fmt(a.preco):""} ${a.esgotado?"• EM FALTA":""}</span></div><button onclick="toggleExtra(${idx})" id="extra-${idx}" style="border:0;background:#FFC107;width:28px;height:28px;border-radius:50%;font-weight:800;cursor:pointer">+</button></div>`; });
-    html+=`<div style="font-weight:800;font-size:13px;margin:14px 0 6px">PONTO CARNE <span style="font-size:11px;background:#111;color:#fff;padding:2px 6px;border-radius:100px">OBRIGATÓRIO</span></div>`;
+    html+='<div style="font-weight:800;font-size:13px;margin:14px 0 6px">PONTO CARNE - OBRIGATÓRIO</div>';
     PONTOS.forEach(pt=>{ html+=`<div class="opt-row"><b>${pt}</b><input type="radio" name="ponto" onclick="detalhePonto='${pt}'"></div>`; });
-    html+=`<div style="font-weight:800;font-size:13px;margin:14px 0 6px">Molho A Parte <span style="font-size:11px;background:#111;color:#fff;padding:2px 6px;border-radius:100px">OBRIGATÓRIO</span></div>`;
-    MOLHOS_PARTE.forEach(m=>{ html+=`<div class="opt-row"><b>${m}</b><input type="radio" name="molho" onclick="detalheMolho='${m}'"></div>`; });
+    html+='<div style="font-weight:800;font-size:13px;margin:14px 0 6px">Molho A Parte - OBRIGATÓRIO</div>';
+    MOLHOS.forEach(m=>{ html+=`<div class="opt-row"><b>${m}</b><input type="radio" name="molho" onclick="detalheMolho='${m}'"></div>`; });
   }
   document.getElementById('det-adicionais').innerHTML=html;
-  document.getElementById('detalhe').classList.add('aberto'); document.body.style.overflow='hidden';
+  mostrar('tela-detalhe');
 }
 function toggleExtra(idx){ let i=detalheExtras.indexOf(idx); if(i>=0){ detalheExtras.splice(i,1); document.getElementById('extra-'+idx).innerText='+'; } else { if(detalheExtras.length>=5){ alert("Máximo 5 adicionais"); return; } detalheExtras.push(idx); document.getElementById('extra-'+idx).innerText='✓'; } atualizarDetalheTotal(); }
 function atualizarDetalheTotal(){ let p=itens.find(i=>i.id==detalheId); let extra=detalheExtras.reduce((s,idx)=>s+ADICIONAIS[idx].preco,0); document.getElementById('det-total').innerText=fmt((p.preco+extra)*detalheQtd); }
 function detQtd(d){ detalheQtd=Math.max(1,detalheQtd+d); document.getElementById('det-qtd').innerText=detalheQtd; atualizarDetalheTotal(); }
-function fecharDetalhe(){ document.getElementById('detalhe').classList.remove('aberto'); document.body.style.overflow=''; }
 function confirmarDetalhe(){ let p=itens.find(i=>i.id==detalheId); let obs=document.getElementById('det-obs').value.trim(); let nomeFinal=p.nome; if(detalheExtras.length>0) nomeFinal+=" + "+detalheExtras.map(idx=>ADICIONAIS[idx].nome).join(", "); if(detalhePonto) nomeFinal+=" • "+detalhePonto; if(detalheMolho) nomeFinal+=" • "+detalheMolho; if(obs) nomeFinal+=" • Obs: "+obs;
-  // adiciona como item simples com preço ajustado via carrinho custom
   let extraPreco=detalheExtras.reduce((s,idx)=>s+ADICIONAIS[idx].preco,0);
-  // cria item temporário
   let tempId='temp'+Date.now();
   itens.push({id:tempId,cat:p.cat,nome:nomeFinal,desc:p.desc,preco:p.preco+extraPreco,img:p.img});
-  carrinho[tempId]=detalheQtd; barra(); fecharDetalhe(); abrirCarrinho();
+  carrinho[tempId]=detalheQtd; barra(); mostrar('tela-carrinho');
 }
-function finalizar(){ let nome=document.getElementById('nome').value.trim(); let cep=document.getElementById('cep')?.value||""; let endereco=document.getElementById('endereco')?.value||""; let pag=document.getElementById('pagamento').value; let obs=document.getElementById('obs').value.trim(); document.getElementById('erro-nome').style.display='none'; if(Object.keys(carrinho).length===0){ alert("Carrinho vazio"); return; } if(!nome){ document.getElementById('erro-nome').style.display='block'; return; } if(tipo==='entrega' && !endereco){ document.getElementById('erro-endereco').style.display='block'; return; } let msgItens=""; let sub=0; for(let id in carrinho){ let p=itens.find(i=>i.id==id); msgItens+=`${carrinho[id]}x ${p.nome} - ${fmt(carrinho[id]*p.preco)}\n`; sub+=carrinho[id]*p.preco; } let msg=`Olá, Magoss Burger! ⚓ Quero pedir:\n\n${msgItens}\n💰 Total: ${fmt(sub)}\n💳 Pagamento: ${pag}`; if(tipo==='retirada') msg+=`\n\n✅ RETIRADA\n👤 ${nome}`; else msg+=`\n\n🛵 ENTREGA\n👤 ${nome}\n📮 CEP: ${cep}\n📍 ${endereco}`; if(obs) msg+=`\n📝 Obs: ${obs}`; window.open(`https://wa.me/${NUMERO}?text=${encodeURIComponent(msg)}`,'_blank'); }
+function finalizar(){ let nome=document.getElementById('nome').value.trim(); let cep=document.getElementById('cep')?.value||""; let endereco=document.getElementById('endereco')?.value||""; let pag=document.getElementById('pagamento').value; let obs=document.getElementById('obs').value.trim(); document.getElementById('erro-nome').style.display='none'; if(Object.keys(carrinho).length===0){ alert("Carrinho vazio"); return; } if(!nome){ document.getElementById('erro-nome').style.display='block'; return; } if(tipo==='entrega' && !endereco){ document.getElementById('erro-endereco').style.display='block'; return; } let msgItens=""; let sub=0; for(let id in carrinho){ let p=itens.find(i=>i.id==id); msgItens+=carrinho[id]+"x "+p.nome+" - "+fmt(carrinho[id]*p.preco)+"\n"; sub+=carrinho[id]*p.preco; } let msg="Olá, Magoss Burger! Quero pedir:\n\n"+msgItens+"\nTotal: "+fmt(sub)+"\nPagamento: "+pag; if(tipo==='retirada') msg+="\n\nRETIRADA\n"+nome; else msg+="\n\nENTREGA\n"+nome+"\nCEP: "+cep+"\n"+endereco; if(obs) msg+="\nObs: "+obs; window.open("https://wa.me/"+NUMERO+"?text="+encodeURIComponent(msg),'_blank'); }
 render(); barra();
 </script>
 </body>
