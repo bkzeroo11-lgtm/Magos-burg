@@ -8,16 +8,16 @@
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 body{background:#F6F6F6;font-family:'Inter',Arial,sans-serif;color:#111;padding-bottom:90px}
-.topo{background:#fff;padding:14px;border-bottom:1px solid #eee;position:sticky;top:0;z-index:30;display:flex;justify-content:space-between;align-items:center}
-.topo h1{font-size:20px}
+.topo{background:#fff;padding:14px;border-bottom:1px solid #eee}
+.topo h1{font-size:22px}
 .topo h1 span{color:#EAB308}
-.topo p{font-size:11px;color:#666}
-.status{font-size:11px;font-weight:800;padding:6px 10px;border-radius:100px;background:#DCFCE7;color:#166534}
+.topo p{font-size:11px;color:#666;margin-top:2px}
+.status{display:inline-block;font-size:11px;font-weight:800;padding:6px 10px;border-radius:100px;background:#DCFCE7;color:#166534;margin-top:8px}
 .status.fechado{background:#FEE2E2;color:#991B1B}
 .capa{height:170px;background:url('https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=900') center/cover}
 .info{background:#fff;padding:14px;font-size:12.5px;line-height:1.6;color:#555}
 .info b{color:#111}
-.busca{padding:12px 14px;background:#F6F6F6}
+.busca{padding:12px 14px}
 .busca input{width:100%;padding:12px 14px;border-radius:12px;border:1px solid #ddd;background:#fff;font-size:14px}
 .cats{display:flex;gap:8px;overflow-x:auto;padding:0 14px 12px;scrollbar-width:none}
 .cats::-webkit-scrollbar{display:none}
@@ -53,24 +53,19 @@ body{background:#F6F6F6;font-family:'Inter',Arial,sans-serif;color:#111;padding-
 </style>
 </head>
 <body>
-<div class="topo"><div><h1>MAGOSS <span>BURGER</span></h1><p>R. do Cobre, 157 • São Paulo - SP</p></div><div id="status" class="status">● ABERTO</div></div>
+<div class="topo"><h1>MAGOSS <span>BURGER</span></h1><p>R. do Cobre, 157 • São Paulo - SP • (11) 98623-9744</p><div id="status" class="status">● ABERTO</div></div>
 <div class="capa"></div>
-<div class="info"><b>📍 Endereço:</b> R. do Cobre, 157 — São Paulo, SP • <b>📞</b> (11) 98623-9744<br><b>⏰ Horários:</b> Dom 18h às 23h30 • Seg, Qua a Sáb 18h às 00h • Sex e Sáb até 00h30<br><b>💳 Pagamento:</b> Pix, Cartão, Dinheiro • <b>⚓</b> Navegue pelo sabor</div>
+<div class="info"><b>📍 Endereço:</b> R. do Cobre, 157 — São Paulo, SP<br><b>⏰ Horários:</b> Dom 18h às 23h30 • Seg, Qua a Sáb 18h às 00h • Sex e Sáb até 00h30<br><b>💳 Pagamento:</b> Pix, Cartão, Dinheiro • <b>⚓</b> Navegue pelo sabor</div>
 <div class="busca"><input id="busca" placeholder="Buscar no cardápio..." oninput="render()"></div>
-<div class="cats" id="cats">
-<button class="cat ativo" data-cat="todos" onclick="setCat('todos',this)">Todos</button>
-<button class="cat" data-cat="burgers" onclick="setCat('burgers',this)">🍔 Burgers</button>
-<button class="cat" data-cat="monte" onclick="setCat('monte',this)">⚓ Monte o seu</button>
-<button class="cat" data-cat="acomp" onclick="setCat('acomp',this)">🍟 Acompanhamentos</button>
-<button class="cat" data-cat="bebidas" onclick="setCat('bebidas',this)">🥤 Bebidas</button>
-<button class="cat" data-cat="sobremesa" onclick="setCat('sobremesa',this)">🍰 Sobremesas</button>
+<div class="cats">
+<button class="cat ativo" onclick="setCat('todos',this)">Todos</button>
+<button class="cat" onclick="setCat('burgers',this)">🍔 Burgers</button>
+<button class="cat" onclick="setCat('monte',this)">⚓ Monte o seu</button>
 </div>
 <div class="wrap">
-<h2 class="titulo" data-t="burgers">🍔 Burgers</h2><p class="sub" data-t="burgers">Todos com carne artesanal e nossa Mastronese</p><div id="lista-burgers"></div>
-<h2 class="titulo" data-t="monte">⚓ Monte o seu</h2><p class="sub" data-t="monte">Tome o leme do sabor e crie o seu burger exclusivo</p><div id="lista-monte"></div>
-<h2 class="titulo" data-t="acomp">🍟 Acompanhamentos</h2><div id="lista-acomp"></div>
-<h2 class="titulo" data-t="bebidas">🥤 Bebidas</h2><div id="lista-bebidas"></div>
-<h2 class="titulo" data-t="sobremesa">🍰 Sobremesas</h2><div id="lista-sobremesa"></div>
+<h2 class="titulo">🍔 Burgers</h2><p class="sub">Todos com carne artesanal e nossa Mastronese</p><div id="lista-burgers"></div>
+<h2 class="titulo">⚓ Monte o seu</h2><p class="sub">Tome o leme do sabor e crie o seu burger exclusivo</p><div id="lista-monte"></div>
+<div style="background:#fff;border:1px solid #eee;border-radius:14px;padding:14px;font-size:12.5px;color:#666;line-height:1.6;margin-top:16px"><b style="color:#111">Sobre o Leme:</b> Tome o leme do sabor: escolha a base e navegue pelos acompanhamentos e molhos para criar o seu burger exclusivo.</div>
 </div>
 <div class="barra" id="barra"><button onclick="abrir()"><span id="barra-texto"></span><span id="barra-total"></span></button></div>
 <div class="modal" id="modal"><div class="modal-box">
@@ -100,14 +95,6 @@ const itens = [
 {id:7, cat:'burgers', nome:"Farol Agridoce", desc:"Carne, Catupiry, Geleia de Bacon e nossa Mastronese!", preco:31.90, tag:"", img:"https://images.unsplash.com/photo-1553979459-d2229ba7433b?w=400"},
 {id:8, cat:'burgers', nome:"Pororoca", desc:"Carne, Mussarela derretida, Doce de Leite cremoso, Bacon crocante e nossa Mastronese!", preco:34.90, tag:"", img:"https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=400"},
 {id:9, cat:'monte', nome:"Leme", desc:"Carne, American Cheese e nossa Mastronese! Tome o leme do sabor: escolha a base e navegue pelos acompanhamentos e molhos para criar o seu burger exclusivo.", preco:24.90, tag:"MONTE O SEU", img:"https://images.unsplash.com/photo-1571091718767-18b5b1457add?w=400"},
-{id:10, cat:'acomp', nome:"Batata Frita", desc:"Batata frita crocante, porção individual.", preco:14.90, tag:"", img:"https://images.unsplash.com/photo-1573080496219-bb080dd4f877?w=400"},
-{id:11, cat:'acomp', nome:"Batata com Cheddar e Bacon", desc:"Batata, cheddar cremoso e farofa de bacon.", preco:22.90, tag:"", img:"https://images.unsplash.com/photo-1573080496219-bb080dd4f877?w=400"},
-{id:12, cat:'acomp', nome:"Onion Rings", desc:"Anéis de cebola empanados e crocantes.", preco:16.90, tag:"", img:"https://images.unsplash.com/photo-1639024471283-03518883512d?w=400"},
-{id:13, cat:'bebidas', nome:"Refrigerante lata 350ml", desc:"Coca-Cola, Guaraná ou Fanta. Gelada.", preco:7.00, tag:"", img:"https://images.unsplash.com/photo-1554866585-cd94860890b7?w=400"},
-{id:14, cat:'bebidas', nome:"Suco natural 500ml", desc:"Suco natural do dia.", preco:12.00, tag:"", img:"https://images.unsplash.com/photo-1600271886742-f049cd451bba?w=400"},
-{id:15, cat:'bebidas', nome:"Milkshake 400ml", desc:"Milkshake cremoso. Pergunte os sabores do dia.", preco:18.90, tag:"", img:"https://images.unsplash.com/photo-1572490122747-3968b75cc699?w=400"},
-{id:16, cat:'sobremesa', nome:"Brownie com Sorvete", desc:"Brownie quentinho com sorvete de creme.", preco:19.90, tag:"", img:"https://images.unsplash.com/photo-1551024506-0bccd828d307?w=400"},
-{id:17, cat:'sobremesa', nome:"Petit Gateau", desc:"Bolinho de chocolate com recheio cremoso + sorvete.", preco:21.90, tag:"", img:"https://images.unsplash.com/photo-1551024506-0bccd828d307?w=400"},
 ];
 let carrinho={}; let catAtual='todos'; let tipo='retirada';
 function fmt(v){ return v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'}); }
@@ -120,10 +107,6 @@ function render(){
   }
   document.getElementById('lista-burgers').innerHTML=itens.filter(i=>i.cat==='burgers').map(card).join('')||'<p style="color:#666;font-size:13px">Nenhum item encontrado.</p>';
   document.getElementById('lista-monte').innerHTML=itens.filter(i=>i.cat==='monte').map(card).join('');
-  document.getElementById('lista-acomp').innerHTML=itens.filter(i=>i.cat==='acomp').map(card).join('');
-  document.getElementById('lista-bebidas').innerHTML=itens.filter(i=>i.cat==='bebidas').map(card).join('');
-  document.getElementById('lista-sobremesa').innerHTML=itens.filter(i=>i.cat==='sobremesa').map(card).join('');
-  document.querySelectorAll('[data-t]').forEach(el=>{ let c=el.getAttribute('data-t'); el.style.display=(catAtual==='todos'||catAtual===c)?'block':'none'; });
 }
 function setCat(c,el){ catAtual=c; document.querySelectorAll('.cat').forEach(b=>b.classList.remove('ativo')); el.classList.add('ativo'); render(); }
 function add(id){ carrinho[id]=(carrinho[id]||0)+1; barra(); }
