@@ -4,12 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Magoss Burger — Navegue Pelo Sabor | Peça Online</title>
-<meta name="description" content="Magoss Burger — Burgers artesanais com nossa Mastronese. Comandante, Capitão Melt, Almirante Costela, Pororoca e mais. Peça online, sem taxa. R. do Cobre, 157 - São Paulo.">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=Bebas+Neue&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 body{background:#0E0E0E;color:#fff;font-family:'Inter',Arial,sans-serif;padding-bottom:100px}
-.font-bebas{font-family:'Bebas Neue',sans-serif;letter-spacing:1px}
 .topbar{background:#111;color:#fff;padding:11px 14px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:40;border-bottom:1px solid #222}
 .topbar b{font-size:18px;letter-spacing:1px}
 .topbar b span{color:#FFC107}
@@ -27,20 +25,19 @@ body{background:#0E0E0E;color:#fff;font-family:'Inter',Arial,sans-serif;padding-
 .hero-btns a{padding:12px 18px;border-radius:100px;font-weight:800;font-size:13px;text-decoration:none}
 .btn-pedir{background:#FFC107;color:#111}
 .btn-cardapio{background:#fff;color:#111}
-.logo-float{position:absolute;right:16px;top:16px;width:68px;height:68px;background:#FFC107;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:32px;box-shadow:0 10px 25px rgba(0,0,0,.4);z-index:2}
-.faixa{ background:#FFC107;color:#111;text-align:center;padding:12px;font-size:12.5px;font-weight:800;line-height:1.4}
+.logo-float{position:absolute;right:16px;top:16px;width:68px;height:68px;background:#FFC107;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:34px;box-shadow:0 10px 25px rgba(0,0,0,.4);z-index:2}
+.faixa{background:#FFC107;color:#111;text-align:center;padding:12px;font-size:12.5px;font-weight:800;line-height:1.4}
 .info-row{display:flex;gap:8px;padding:12px 14px;overflow-x:auto;scrollbar-width:none;background:#111;border-bottom:1px solid #222}
 .info-row::-webkit-scrollbar{display:none}
 .info-row span{white-space:nowrap;font-size:11.5px;font-weight:700;background:#1F1F1F;border:1px solid #2A2A2A;padding:8px 11px;border-radius:100px;color:#E5E7EB}
 .search{position:sticky;top:52px;z-index:30;background:#0E0E0E;padding:10px 14px}
 .search input{width:100%;padding:13px 14px 13px 40px;border-radius:100px;border:1.5px solid #2A2A2A;background:#1A1A1A url('data:image/svg+xml;utf8,[STRIPPED]') 13px center no-repeat;font-size:14px;color:#fff}
-.search input::placeholder{color:#9CA3AF}
 .cats{position:sticky;top:110px;z-index:29;background:#0E0E0E;display:flex;gap:8px;overflow-x:auto;padding:6px 14px 10px;scrollbar-width:none}
 .cats::-webkit-scrollbar{display:none}
 .cat{white-space:nowrap;padding:10px 16px;border-radius:100px;border:1.5px solid #2A2A2A;background:#1A1A1A;color:#fff;font-size:12.5px;font-weight:700;cursor:pointer}
 .cat.ativo{background:#FFC107;color:#111;border-color:#FFC107}
 .wrap{max-width:720px;margin:0 auto;padding:0 14px}
-.destaque{background:linear-gradient(135deg,#FFC107,#FF8A00);color:#111;border-radius:22px;padding:18px;margin:8px 0 18px;position:relative;overflow:hidden}
+.destaque{background:linear-gradient(135deg,#FFC107,#FF8A00);color:#111;border-radius:22px;padding:18px;margin:8px 0 18px}
 .destaque h3{font-family:'Bebas Neue',sans-serif;font-size:26px;letter-spacing:1px;line-height:1}
 .destaque p{font-size:12.5px;line-height:1.55;margin-top:6px;font-weight:600}
 .destaque-price{display:flex;align-items:center;gap:10px;margin-top:12px}
@@ -48,7 +45,7 @@ body{background:#0E0E0E;color:#fff;font-family:'Inter',Arial,sans-serif;padding-
 .destaque-price s{opacity:.6;font-size:13px}
 .btn-destaque{background:#111;color:#fff;border:0;width:100%;padding:13px;border-radius:100px;font-weight:800;margin-top:14px;cursor:pointer;font-size:14px}
 .cat-title{font-size:24px;margin:22px 0 4px;font-family:'Bebas Neue',sans-serif;letter-spacing:1px}
-.cat-title span{font-size:11px;background:#FFC107;color:#111;padding:4px 9px;border-radius:100px;font-weight:800;vertical-align:middle;font-family:'Inter',sans-serif;letter-spacing:0}
+.cat-title span{font-size:11px;background:#FFC107;color:#111;padding:4px 9px;border-radius:100px;font-weight:800;vertical-align:middle;font-family:'Inter',sans-serif}
 .cat-sub{font-size:12.5px;color:#9CA3AF;margin-bottom:12px}
 .item{background:#1A1A1A;border:1px solid #2A2A2A;border-radius:20px;padding:13px;display:flex;gap:13px;margin-bottom:12px}
 .item img{width:96px;height:96px;object-fit:cover;border-radius:14px;flex-shrink:0}
@@ -59,8 +56,6 @@ body{background:#0E0E0E;color:#fff;font-family:'Inter',Arial,sans-serif;padding-
 .preco{font-size:17px;font-weight:800;color:#FFC107}
 .btn-add{background:#FFC107;color:#111;border:0;padding:10px 17px;border-radius:100px;font-weight:800;font-size:12.5px;cursor:pointer}
 .tag{font-size:10px;font-weight:800;padding:3px 8px;border-radius:100px;display:inline-block;margin-bottom:6px;background:#FFC107;color:#111}
-.tag.vermelho{background:#EF4444;color:#fff}
-.tag.verde{background:#22C55E;color:#fff}
 .lema{background:#1A1A1A;border:1px solid #2A2A2A;border-radius:20px;padding:18px;margin-top:18px;text-align:center}
 .lema h3{font-family:'Bebas Neue',sans-serif;font-size:24px;letter-spacing:1px;color:#FFC107}
 .lema p{font-size:13px;color:#D1D5DB;line-height:1.6;margin-top:8px}
@@ -122,24 +117,18 @@ body{background:#0E0E0E;color:#fff;font-family:'Inter',Arial,sans-serif;padding-
 <div class="destaque-price"><b>R$ 39,90</b><s>R$ 48,70</s></div>
 <button class="btn-destaque" onclick="addCombo()">+ ADICIONAR COMBO DO CAPITÃO</button>
 </div>
-
 <h2 class="cat-title" data-cat="burgers">🍔 BURGERS <span>TRIPULAÇÃO MAGOSS</span></h2>
 <p class="cat-sub">Todos com carne artesanal e nossa Mastronese</p>
 <div id="lista-burgers"></div>
-
 <h2 class="cat-title" data-cat="monte">⚓ MONTE O SEU — LEME</h2>
 <p class="cat-sub">Tome o leme do sabor: escolha a base e navegue pelos acompanhamentos e molhos para criar o seu burger exclusivo.</p>
 <div id="lista-monte"></div>
-
 <h2 class="cat-title" data-cat="acomp">🍟 ACOMPANHAMENTOS</h2>
 <div id="lista-acomp"></div>
-
 <h2 class="cat-title" data-cat="bebidas">🥤 BEBIDAS</h2>
 <div id="lista-bebidas"></div>
-
 <h2 class="cat-title" data-cat="sobremesa">🍰 SOBREMESAS</h2>
 <div id="lista-sobremesa"></div>
-
 <div class="lema">
 <h3>TOME O LEME DO SABOR</h3>
 <p>Escolha a base e navegue pelos acompanhamentos e molhos para criar o seu burger exclusivo. Só na Magoss.</p>
@@ -147,14 +136,13 @@ body{background:#0E0E0E;color:#fff;font-family:'Inter',Arial,sans-serif;padding-
 </div>
 <div class="info-final">
 <b>📍 Endereço:</b> R. do Cobre, 157 — São Paulo, SP<br>
-<b>📞 Telefone:</b> (11) 98623-9744<br>
+<b>📞 WhatsApp:</b> (11) 97971-6604<br>
 <b>⏰ Horários:</b> Dom 18h às 23h30 • Seg, Qua a Sáb 18h às 00h • Sex e Sáb até 00h30<br>
 <b>💳 Pagamento:</b> Pix, cartão e dinheiro<br>
 <b>⚓ Slogan:</b> Navegue pelo sabor<br><br>
 <a href="https://maps.google.com/?q=Magoss+Burger+R.+do+Cobre+157+Sao+Paulo" style="color:#FFC107;font-weight:800">📍 Como chegar no Maps →</a>
 </div>
 </div>
-
 <div class="barra" id="barra-carrinho"><button onclick="abrirCarrinho()"><span id="barra-texto">Ver carrinho</span><span id="barra-total">R$ 0,00 →</span></button></div>
 <div class="modal" id="modal">
 <div class="modal-box">
@@ -174,12 +162,10 @@ body{background:#0E0E0E;color:#fff;font-family:'Inter',Arial,sans-serif;padding-
 <label for="pagamento">Forma de pagamento *</label><select id="pagamento"><option>Pix</option><option>Cartão no local</option><option>Dinheiro</option></select>
 <label for="obs">Observação (opcional)</label><textarea id="obs" rows="2" placeholder="Ex: Sem cebola, ponto bem passado, trocar molho..."></textarea>
 <button class="btn-final" onclick="finalizar()">Finalizar pedido no WhatsApp →</button>
-<p style="font-size:11px;color:#9CA3AF;text-align:center;margin-top:10px">Pedido direto, sem taxa de aplicativo.</p>
 </div>
 </div>
-
 <script>
-const NUMERO_LOJA = "5511986239744";
+const NUMERO_LOJA = "5511979716604";
 const itens = [
 {id:1, cat:'burgers', nome:"Comandante", desc:"Carne, American Cheese, Bacon, Cebola Caramelizada, Picles, Barbecue e nossa Mastronese!", preco:32.90, tag:"MAIS PEDIDO", img:"https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=400"},
 {id:2, cat:'burgers', nome:"Mestre Crispy", desc:"Carne, Mussarela, Crispy de Cebola, Mel apimentado e nossa Mastronese!", preco:31.90, tag:"", img:"https://images.unsplash.com/photo-1553979459-d2229ba7433b?w=400"},
@@ -189,7 +175,7 @@ const itens = [
 {id:6, cat:'burgers', nome:"Almirante Costela", desc:"Carne, Mussarela, Costela Desfiada, Cebola, Barbecue e nossa Mastronese!", preco:36.90, tag:"PREMIUM", img:"https://images.unsplash.com/photo-1550547660-d9450f859349?w=400"},
 {id:7, cat:'burgers', nome:"Farol Agridoce", desc:"Carne, Catupiry, Geleia de Bacon e nossa Mastronese!", preco:31.90, tag:"", img:"https://images.unsplash.com/photo-1553979459-d2229ba7433b?w=400"},
 {id:8, cat:'burgers', nome:"Pororoca", desc:"Carne, Mussarela derretida, Doce de Leite cremoso, Bacon crocante e nossa Mastronese! O burger que virou onda.", preco:34.90, tag:"VIRAL", img:"https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=400"},
-{id:9, cat:'monte', nome:"Leme — Monte o seu", desc:"Carne, American Cheese e nossa Mastronese! Tome o leme: escolha a base e navegue pelos acompanhamentos e molhos para criar o seu burger exclusivo. Fale no WhatsApp o que você quer adicionar.", preco:24.90, tag:"MONTE O SEU", img:"https://images.unsplash.com/photo-1571091718767-18b5b1457add?w=400"},
+{id:9, cat:'monte', nome:"Leme — Monte o seu", desc:"Carne, American Cheese e nossa Mastronese! Tome o leme: escolha a base e navegue pelos acompanhamentos e molhos para criar o seu burger exclusivo.", preco:24.90, tag:"MONTE O SEU", img:"https://images.unsplash.com/photo-1571091718767-18b5b1457add?w=400"},
 {id:10, cat:'acomp', nome:"Batata Frita", desc:"Batata frita crocante, porção individual.", preco:14.90, tag:"", img:"https://images.unsplash.com/photo-1573080496219-bb080dd4f877?w=400"},
 {id:11, cat:'acomp', nome:"Batata com Cheddar e Bacon", desc:"Batata, cheddar cremoso e farofa de bacon.", preco:22.90, tag:"", img:"https://images.unsplash.com/photo-1573080496219-bb080dd4f877?w=400"},
 {id:12, cat:'acomp', nome:"Onion Rings", desc:"Anéis de cebola empanados e crocantes.", preco:16.90, tag:"", img:"https://images.unsplash.com/photo-1639024471283-03518883512d?w=400"},
@@ -206,7 +192,7 @@ function renderListas(){
   function card(p){
     if(catAtual!=='todos' && p.cat!==catAtual) return '';
     if(busca && !(p.nome.toLowerCase().includes(busca)||p.desc.toLowerCase().includes(busca))) return '';
-    return `<div class="item"><img src="${p.img}"><div class="item-info">${p.tag?`<span class="tag ${p.tag==='PREMIUM'?'vermelho':p.tag==='VIRAL'?'verde':''}">${p.tag}</span><br>`:''}<h3>${p.nome}</h3><p>${p.desc}</p><div class="item-bottom"><span class="preco">${fmt(p.preco)}</span><button class="btn-add" onclick="add(${p.id})">+ ADICIONAR</button></div></div></div>`;
+    return `<div class="item"><img src="${p.img}"><div class="item-info">${p.tag?`<span class="tag">${p.tag}</span><br>`:''}<h3>${p.nome}</h3><p>${p.desc}</p><div class="item-bottom"><span class="preco">${fmt(p.preco)}</span><button class="btn-add" onclick="add(${p.id})">+ ADICIONAR</button></div></div></div>`;
   }
   document.getElementById('lista-burgers').innerHTML=itens.filter(i=>i.cat==='burgers').map(card).join('')||'<p style="font-size:13px;color:#9CA3AF">Nenhum item encontrado.</p>';
   document.getElementById('lista-monte').innerHTML=itens.filter(i=>i.cat==='monte').map(card).join('');
@@ -227,9 +213,4 @@ function renderCarrinho(){ let h=""; let sub=0; for(let id in carrinho){ let p=i
 function setTipo(t){ tipoAtual=t; document.getElementById('opt-retirada').classList.toggle('ativo',t==='retirada'); document.getElementById('opt-entrega').classList.toggle('ativo',t==='entrega'); document.getElementById('bloco-endereco').style.display=t==='entrega'?'block':'none'; if(t==='entrega') calcularPrevisao(); renderCarrinho(); }
 async function buscarCEP(){ let el=document.getElementById('cep'); let cep=el.value.replace(/\D/g,''); if(cep.length!==8) return; el.value=cep.slice(0,5)+"-"+cep.slice(5); try{ let r=await fetch(`https://viacep.com.br/ws/${cep}/json/`); let d=await r.json(); if(!d.erro) document.getElementById('endereco').value=`${d.logradouro}, ${d.bairro}, ${d.localidade} - ${d.uf}`; }catch(e){} calcularPrevisao(); }
 function calcularPrevisao(){ let a=new Date(); let min=new Date(a.getTime()+30*60000); let max=new Date(a.getTime()+45*60000); let f=d=>d.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}); previsaoTexto=`Previsão de entrega: hoje entre ${f(min)} e ${f(max)} (30 a 45 min)`; let el=document.getElementById('previsao'); el.style.display='block'; el.innerHTML=`⏱️ ${previsaoTexto}`; }
-function finalizar(){ let nome=document.getElementById('nome').value.trim(); let cep=document.getElementById('cep')?.value.trim()||""; let endereco=document.getElementById('endereco')?.value.trim()||""; let pagamento=document.getElementById('pagamento').value; let obs=document.getElementById('obs').value.trim(); let err=false; document.getElementById('erro-nome').style.display='none'; if(document.getElementById('erro-cep')) document.getElementById('erro-cep').style.display='none'; if(document.getElementById('erro-endereco')) document.getElementById('erro-endereco').style.display='none'; if(Object.keys(carrinho).length===0){ alert("Carrinho vazio."); return; } if(!nome){ document.getElementById('erro-nome').style.display='block'; err=true; } if(tipoAtual==='entrega' && !cep){ document.getElementById('erro-cep').style.display='block'; err=true; } if(tipoAtual==='entrega' && !endereco){ document.getElementById('erro-endereco').style.display='block'; err=true; } if(err) return; if(tipoAtual==='entrega' && !previsaoTexto) calcularPrevisao(); let msgItens=""; let sub=0; for(let id in carrinho){ let p=itens.find(i=>i.id==id); msgItens+=`${carrinho[id]}x ${p.nome} - ${fmt(carrinho[id]*p.preco)}\n`; sub+=carrinho[id]*p.preco; } let msg=`Olá, Magoss Burger! ⚓ Quero pedir:\n\n${msgItens}\n💰 Subtotal: ${fmt(sub)}\n💳 Pagamento: ${pagamento}`; if(tipoAtual==='retirada'){ msg+=`\n\n✅ RETIRADA\n👤 Nome: ${nome}\n📍 Retirada: R. do Cobre, 157 - São Paulo`; } else { msg+=`\n\n🛵 ENTREGA\n👤 Nome: ${nome}\n📮 CEP: ${cep}\n📍 Endereço: ${endereco}\n⏱️ ${previsaoTexto}`; } if(obs) msg+=`\n📝 Obs: ${obs}`; msg+=`\n\nQual é o tempo e a taxa?`; window.open(`https://wa.me/${NUMERO_LOJA}?text=${encodeURIComponent(msg)}`,'_blank'); }
-(function(){ let d=new Date(); let h=d.getHours(); let dia=d.getDay(); let el=document.getElementById('status-loja'); let aberto = (h>=18 && h<24) || (dia===0 && h>=18); if(aberto){ el.innerText='● ABERTO AGORA'; el.className='status aberto'; } else { el.innerText='● FECHADO • ABRE 18H'; el.className='status fechado'; } })();
-renderListas(); atualizarBarra();
-</script>
-</body>
-</html>
+function finalizar(){ let nome=document.getElementById('nome').value.trim(); let cep=document.getElementById('cep')?.value.trim()||""; let endereco=document.getElementById('endereco')?.value.trim()||""; let pagamento=document.getElementById('pagamento').value; let obs=document.getElementById('obs').value.trim(); let err=false; document.getElementById('erro-nome').style.display='none'; if(document.getElementById('erro-cep')) document.getElementById('erro-cep').style.display='none'; if(document.getElementById('erro-endereco')) document.getElementById('erro-endereco').style.display='none'; if(Object.keys(carrinho).length===0){ alert("Carrinho vazio."); return; } if(!nome){ document.getElementById('erro-nome').style.display='block'; err=true; } if(tipoAtual==='entrega' && !cep){ document.getElementById('erro-cep').style.display='block'; err=true; } if(tipoAtual==='entrega' && !endereco){ document.getElementById('erro-endereco').style.display='block'; err=true; } if(err) return; if(tipoAtual==='entrega' && !previsaoTexto) calcularPrevisao(); let msgItens=""; let sub=0; for(let id in carrinho){ let p=itens.find(i=>i.id==id); msgItens+=`${carrinho[id]}x ${p.nome} - ${fmt(carrinho[id]*p.preco)}\n`; sub+=carrinho[id]*p.preco; } let msg=`Olá, Magoss Burger! ⚓ Quero pedir:\n\n${msgItens}\n💰 Subtotal: ${fmt(sub)}\n💳 Pagamento: ${pagamento}`; if(tipoAtual==='retirada'){ msg+=`\n\n✅ RETIRADA\n👤 Nome: ${nome}\n📍 Retirada: R. do Cobre, 157 - São Paulo`; } else { msg+=`\n\n🛵 ENTREGA\n👤 Nome: ${nome}\n📮 CEP: ${cep}\n📍 Endereço: ${endereco}\n⏱️ ${previsaoTexto}`; } if(obs) msg+=`\n📝 Obs: ${obs}`; msg+=`\n\nQual é o tempo e a taxa?`; window.open(`https://wa.me/${NUM
