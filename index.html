@@ -6,27 +6,24 @@
 <title>Magoss Burger — Cardápio</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-body{background:#070D1A;color:#fff;font-family:Arial,Helvetica,sans-serif;padding-bottom:70px}
-a{color:#FFC107}
-/* CAPA */
+body{background:#070D1A;color:#fff;font-family:Arial,Helvetica,sans-serif}
 .capa{height:180px;background:url('https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=1000') center/cover}
 .topo{background:#0A1628;text-align:center;padding:14px;border-bottom:1px solid #1E2F4D}
-.logo{width:80px;height:80px;background:#000;border:3px solid #FFC107;border-radius:50%;margin:-55px auto 10px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:900;line-height:1.2;position:relative}
+.logo{width:80px;height:80px;background:#000;border:3px solid #FFC107;border-radius:50%;margin:-55px auto 10px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:900;line-height:1.2}
 .logo span{color:#FFC107}
-.topo h1{font-size:26px;letter-spacing:1px}
+.topo h1{font-size:26px}
 .topo p{font-size:12px;color:#94A3B8;margin-top:3px}
 .aberto{color:#22C55E;font-weight:800;font-size:12px;margin-top:6px}
-.box{margin:12px 14px;background:#111E33;border:1px solid #1E2F4D;border-radius:12px;padding:13px;display:flex;justify-content:space-between;font-size:13px}
+.box{margin:12px 14px;background:#111E33;border:1px solid #1E2F4D;border-radius:12px;padding:13px;display:flex;justify-content:space-between;font-size:13px;cursor:pointer}
 .filtros{padding:0 14px 10px;display:flex;gap:8px}
 .filtros select{flex:1;padding:12px;border-radius:12px;border:1px solid #1E2F4D;background:#111E33;color:#fff;font-size:13px;font-weight:700}
-.filtros button{width:46px;border-radius:12px;border:1px solid #1E2F4D;background:#111E33;color:#fff;font-size:18px}
 .busca{padding:0 14px 10px}
 .busca input{width:100%;padding:12px;border-radius:12px;border:1px solid #1E2F4D;background:#111E33;color:#fff;font-size:14px}
 .faixa{background:#FFC107;color:#111;text-align:center;padding:10px;font-size:12px;font-weight:800}
 .cats{display:flex;gap:8px;overflow-x:auto;padding:10px 14px}
 .cat{white-space:nowrap;padding:10px 16px;border-radius:100px;border:1px solid #1E2F4D;background:#111E33;color:#fff;font-size:12px;font-weight:700;cursor:pointer;flex-shrink:0}
 .cat.on{background:#FFC107;color:#111}
-.wrap{max-width:720px;margin:0 auto;padding:0 14px}
+.wrap{max-width:720px;margin:0 auto;padding:0 14px 20px}
 .titulo{font-size:20px;margin:20px 0 10px}
 .item{background:#111E33;border:1px solid #1E2F4D;border-radius:14px;padding:12px;display:flex;gap:12px;margin-bottom:10px;cursor:pointer}
 .item-info{flex:1;min-width:0}
@@ -38,41 +35,35 @@ a{color:#FFC107}
 .tag.mais{background:#FEF3C7;color:#92400E}
 .tag.nov{background:#22C55E;color:#fff}
 .tag-esg{font-size:10px;font-weight:800;background:#FACC15;color:#111;padding:3px 8px;border-radius:100px;display:inline-block;margin-bottom:5px}
-/* TELAS */
-.tela{display:none}
-.tela.ativa{display:block}
-/* CARRINHO E DETALHE - PAGINA CHEIA, SEM MODAL */
-.pagina{background:#fff;color:#111;min-height:100vh;padding:16px;padding-bottom:30px}
+/* DETALHE E CARRINHO - SÃO SEÇÕES, NÃO MODAL */
+.secao{display:none}
+.secao.ativa{display:block}
+.pagina{background:#fff;color:#111;padding:16px}
 .pagina h2{font-size:20px}
 .pagina label{font-size:11px;font-weight:800;text-transform:uppercase;display:block;margin-top:14px}
 .pagina input,.pagina select,.pagina textarea{width:100%;padding:12px;border-radius:10px;border:1px solid #ddd;margin-top:6px;font-size:14px}
 .btn-voltar{background:#eee;border:0;padding:10px 14px;border-radius:100px;font-weight:700;cursor:pointer;margin-bottom:12px}
-.opcoes{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
-.opcao{border:2px solid #ddd;border-radius:12px;padding:12px;text-align:center;cursor:pointer}
-.opcao.on{border-color:#111;background:#111;color:#fff}
-.cart-line{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px dashed #eee;font-size:13px;gap:10px}
-.qtd{display:flex;gap:8px;align-items:center;margin-top:6px}
-.qtd button{width:28px;height:28px;border-radius:50%;border:1px solid #ddd;background:#fff;font-size:16px;cursor:pointer}
-.btn-final{background:#25D366;color:#fff;border:0;width:100%;padding:14px;border-radius:12px;font-weight:800;margin-top:16px;cursor:pointer}
-.erro{color:#DC2626;font-size:12px;font-weight:700;margin-top:4px;display:none}
-.detalhe-img{width:100%;height:260px;object-fit:cover;border-radius:14px}
 .opt-row{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid #eee;font-size:13px}
-.add-bar{display:flex;gap:10px;align-items:center;margin-top:16px;position:sticky;bottom:10px;background:#fff;padding:10px;border-top:1px solid #eee}
+.add-bar{display:flex;gap:10px;align-items:center;margin-top:16px;background:#fff;padding:10px 0}
 .qtd2{display:flex;gap:10px;align-items:center}
 .qtd2 button{width:34px;height:34px;border-radius:50%;border:1px solid #ddd;background:#fff;font-size:20px;cursor:pointer}
 .btn-add{flex:1;background:#FFC107;color:#111;border:0;padding:14px;border-radius:12px;font-weight:800;font-size:14px;cursor:pointer}
-.barra{position:fixed;bottom:54px;left:0;right:0;background:#0A1628;border-top:1px solid #1E2F4D;padding:10px 14px;display:none;z-index:10}
-.barra button{width:100%;max-width:720px;margin:0 auto;display:block;background:#FFC107;color:#111;border:0;padding:13px;border-radius:12px;font-weight:800;font-size:14px;cursor:pointer}
-.nav{position:fixed;bottom:0;left:0;right:0;background:#fff;color:#111;display:flex;justify-content:space-around;padding:8px 0 10px;z-index:10}
-.nav div{text-align:center;font-size:10px;color:#666}
-.nav div b{font-size:18px;display:block}
-.nav .on{color:#EAB308}
+.cart-line{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px dashed #eee;font-size:13px;gap:10px}
+.qtd{display:flex;gap:8px;align-items:center;margin-top:6px}
+.qtd button{width:28px;height:28px;border-radius:50%;border:1px solid #ddd;background:#fff;font-size:16px;cursor:pointer}
+.opcoes{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
+.opcao{border:2px solid #ddd;border-radius:12px;padding:12px;text-align:center;cursor:pointer}
+.opcao.on{border-color:#111;background:#111;color:#fff}
+.btn-final{background:#25D366;color:#fff;border:0;width:100%;padding:14px;border-radius:12px;font-weight:800;margin-top:16px;cursor:pointer}
+.erro{color:#DC2626;font-size:12px;font-weight:700;margin-top:4px;display:none}
+.detalhe-img{width:100%;height:260px;object-fit:cover;border-radius:14px}
+.carrinho-resumo{background:#FFC107;color:#111;border-radius:12px;padding:14px;font-weight:800;text-align:center;margin:14px;cursor:pointer;display:none}
 </style>
 </head>
 <body>
 
-<!-- TELA 1 - CARDAPIO -->
-<div id="tela-cardapio" class="tela ativa">
+<!-- CARDAPIO -->
+<div id="tela-cardapio" class="secao ativa">
 <div class="capa"></div>
 <div class="topo">
 <div class="logo">MAGOSS<br><span>BURGER</span></div>
@@ -81,7 +72,7 @@ a{color:#FFC107}
 <div class="aberto">● Aberto até às 23h00</div>
 </div>
 <div class="box" onclick="mostrar('tela-carrinho')"><span>📍 Calcular taxa e tempo de entrega</span><span>›</span></div>
-<div class="filtros"><select id="select-cat" onchange="filtrarSelect(this.value)"><option value="todos">Lista de categorias</option><option value="destaques">Destaques</option><option value="combos">Combos</option><option value="hamburgueres">Hambúrgueres</option><option value="batata">Batata Frita</option><option value="acomp">Acompanhamentos</option><option value="sobremesas">Sobremesas</option><option value="molhos">Molhos / Sachês</option><option value="bebidas">Bebidas</option></select><button onclick="document.getElementById('busca').focus()">🔍</button></div>
+<div class="filtros"><select id="select-cat" onchange="filtrarSelect(this.value)"><option value="todos">Lista de categorias</option><option value="destaques">Destaques</option><option value="combos">Combos</option><option value="hamburgueres">Hambúrgueres</option><option value="batata">Batata Frita</option><option value="acomp">Acompanhamentos</option><option value="sobremesas">Sobremesas</option><option value="molhos">Molhos / Sachês</option><option value="bebidas">Bebidas</option></select></div>
 <div class="busca"><input id="busca" oninput="render()" placeholder="Buscar... ex: Alakazam, Abracadabra, Mago..."></div>
 <div class="faixa">MAGOSS BURGER • NAVEGUE PELO SABOR • ABERTO ATÉ 23H00</div>
 <div class="cats">
@@ -95,6 +86,7 @@ a{color:#FFC107}
 <button class="cat" onclick="setCat('molhos',this)">🥣 Molhos</button>
 <button class="cat" onclick="setCat('bebidas',this)">🥤 Bebidas</button>
 </div>
+<div id="carrinho-resumo" class="carrinho-resumo" onclick="mostrar('tela-carrinho')">🛒 <span id="resumo-texto"></span> → Ver carrinho</div>
 <div class="wrap">
 <h2 class="titulo" data-t="destaques">⭐ DESTAQUES</h2><div id="lista-destaques"></div>
 <h2 class="titulo" data-t="combos">🎁 COMBOS</h2><div id="lista-combos"></div>
@@ -104,12 +96,12 @@ a{color:#FFC107}
 <h2 class="titulo" data-t="sobremesas">🍰 SOBREMESAS</h2><div id="lista-sobremesas"></div>
 <h2 class="titulo" data-t="molhos">🥣 MOLHOS / SACHÊS</h2><div id="lista-molhos"></div>
 <h2 class="titulo" data-t="bebidas">🥤 BEBIDAS</h2><div id="lista-bebidas"></div>
-<div style="text-align:center;padding:20px;font-size:11px;color:#94A3B8">Magoss Burger - 2026 • Todos os direitos reservados<br>Plataforma própria - Sem taxa de aplicativo</div>
+<div style="text-align:center;padding:20px;font-size:11px;color:#94A3B8">Magoss Burger - 2026 • Todos os direitos reservados</div>
 </div>
 </div>
 
-<!-- TELA 2 - DETALHE -->
-<div id="tela-detalhe" class="tela">
+<!-- DETALHE -->
+<div id="tela-detalhe" class="secao">
 <div class="pagina">
 <button class="btn-voltar" onclick="mostrar('tela-cardapio')">← Voltar</button>
 <img id="det-img" class="detalhe-img" src="">
@@ -122,8 +114,8 @@ a{color:#FFC107}
 </div>
 </div>
 
-<!-- TELA 3 - CARRINHO -->
-<div id="tela-carrinho" class="tela">
+<!-- CARRINHO -->
+<div id="tela-carrinho" class="secao">
 <div class="pagina">
 <button class="btn-voltar" onclick="mostrar('tela-cardapio')">← Voltar ao cardápio</button>
 <h2>🛒 Seu pedido</h2>
@@ -141,9 +133,6 @@ a{color:#FFC107}
 <button class="btn-final" onclick="finalizar()">Finalizar no WhatsApp →</button>
 </div>
 </div>
-
-<div class="barra" id="barra"><button onclick="mostrar('tela-carrinho')"><span id="barra-texto"></span> • <span id="barra-total"></span> → Ver carrinho</button></div>
-<div class="nav"><div class="on" onclick="mostrar('tela-cardapio')"><b>🏠</b>Início</div><div><b>🏷️</b>Promoções</div><div onclick="mostrar('tela-carrinho')"><b>🛒</b>Pedidos</div><div><b>👤</b>Perfil</div></div>
 
 <script>
 const NUMERO="5511986239744";
@@ -245,7 +234,13 @@ const PONTOS=["MAL PASSADA","AO PONTO","BEM PASSADA"];
 const MOLHOS=["*Sem Molho A Parte*","Maionese Defumada (a parte) + R$ 3,50","Maionese Verde (a parte) + R$ 3,50","Baconnaise (a parte) + R$ 3,50","Ketchup americano (a parte) + R$ 3,50","Barbecue (a parte) + R$ 3,50","Mostarda C/Mel (a parte) + R$ 3,50","Baba de bruxa (a parte) + R$ 3,50","Cebola crispy (a parte) + R$ 4,00"];
 let carrinho={}; let catAtual='todos'; let tipo='retirada'; let detalheId=null; let detalheQtd=1; let detalheExtras=[]; let detalhePonto=""; let detalheMolho="";
 function fmt(v){ return v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'}); }
-function mostrar(id){ document.querySelectorAll('.tela').forEach(t=>t.classList.remove('ativa')); document.getElementById(id).classList.add('ativa'); window.scrollTo(0,0); if(id==='tela-carrinho') renderCarrinho(); }
+function mostrar(id){
+  document.querySelectorAll('.secao').forEach(t=>t.classList.remove('ativa'));
+  document.getElementById(id).classList.add('ativa');
+  window.scrollTo(0,0);
+  if(id==='tela-carrinho') renderCarrinho();
+  atualizarResumo();
+}
 function render(){
   let busca=(document.getElementById('busca').value||'').toLowerCase();
   function card(p){
@@ -253,8 +248,8 @@ function render(){
     if(busca && !(p.nome.toLowerCase().includes(busca) || p.desc.toLowerCase().includes(busca))) return '';
     let tagHtml='';
     if(p.esgotado) tagHtml='<span class="tag-esg">Esgotado</span><br>';
-    else if(p.tag) tagHtml=`<span class="tag ${p.tag==='MAIS PEDIDO'?'mais':'nov'}">${p.tag}</span><br>`;
-    return `<div class="item" onclick="abrirDetalhe(${p.id})"><div class="item-info">${tagHtml}<h3>${p.nome}</h3><p>${p.desc}</p><div class="preco">${p.apartir?'A partir de ':''}${fmt(p.preco)}</div></div><img src="${p.img}" loading="lazy"></div>`;
+    else if(p.tag) tagHtml='<span class="tag '+(p.tag==='MAIS PEDIDO'?'mais':'nov')+'">'+p.tag+'</span><br>';
+    return '<div class="item" onclick="abrirDetalhe('+p.id+')"><div class="item-info">'+tagHtml+'<h3>'+p.nome+'</h3><p>'+p.desc+'</p><div class="preco">'+(p.apartir?'A partir de ':'')+fmt(p.preco)+'</div></div><img src="'+p.img+'" loading="lazy"></div>';
   }
   document.getElementById('lista-destaques').innerHTML=itens.filter(i=>i.cat==='destaques').map(card).join('');
   document.getElementById('lista-combos').innerHTML=itens.filter(i=>i.cat==='combos').map(card).join('');
@@ -268,20 +263,27 @@ function render(){
 }
 function setCat(c,el){ catAtual=c; document.querySelectorAll('.cat').forEach(b=>b.classList.remove('on')); if(el) el.classList.add('on'); document.getElementById('select-cat').value=c; render(); }
 function filtrarSelect(v){ catAtual=v; render(); }
-function mudar(id,d){ carrinho[id]=(carrinho[id]||0)+d; if(carrinho[id]<=0) delete carrinho[id]; barra(); renderCarrinho(); }
-function barra(){ let q=0,t=0; for(let id in carrinho){ let p=itens.find(i=>i.id==id); q+=carrinho[id]; t+=carrinho[id]*p.preco; } let b=document.getElementById('barra'); if(q>0){ b.style.display='block'; document.getElementById('barra-texto').innerText=q+' item(ns)'; document.getElementById('barra-total').innerText=fmt(t); } else b.style.display='none'; }
-function renderCarrinho(){ let h=""; let sub=0; for(let id in carrinho){ let p=itens.find(i=>i.id==id); if(!p) continue; let t=carrinho[id]*p.preco; sub+=t; h+=`<div class="cart-line"><div><b>${carrinho[id]}x ${p.nome}</b><div style="color:#666;font-size:12px">${fmt(p.preco)} cada</div><div class="qtd"><button onclick="mudar('${id}',-1)">−</button><b>${carrinho[id]}</b><button onclick="mudar('${id}',1)">+</button></div></div><b>${fmt(t)}</b></div>`; } document.getElementById('itens').innerHTML=h||'Carrinho vazio'; document.getElementById('totais').innerHTML='Total: '+fmt(sub); }
+function mudar(id,d){ carrinho[id]=(carrinho[id]||0)+d; if(carrinho[id]<=0) delete carrinho[id]; atualizarResumo(); renderCarrinho(); }
+function atualizarResumo(){
+  let q=0,t=0; for(let id in carrinho){ let p=itens.find(i=>i.id==id); if(!p) continue; q+=carrinho[id]; t+=carrinho[id]*p.preco; }
+  let el=document.getElementById('carrinho-resumo');
+  if(q>0){ el.style.display='block'; document.getElementById('resumo-texto').innerText=q+' item(ns) • '+fmt(t); } else el.style.display='none';
+}
+function renderCarrinho(){
+  let h=""; let sub=0; for(let id in carrinho){ let p=itens.find(i=>i.id==id); if(!p) continue; let t=carrinho[id]*p.preco; sub+=t; h+='<div class="cart-line"><div><b>'+carrinho[id]+'x '+p.nome+'</b><div style="color:#666;font-size:12px">'+fmt(p.preco)+' cada</div><div class="qtd"><button onclick="mudar(\''+id+'\',-1)">−</button><b>'+carrinho[id]+'</b><button onclick="mudar(\''+id+'\',1)">+</button></div></div><b>'+fmt(t)+'</b></div>'; }
+  document.getElementById('itens').innerHTML=h||'Carrinho vazio'; document.getElementById('totais').innerHTML='Total: '+fmt(sub);
+}
 function setTipo(t){ tipo=t; document.getElementById('opt-retirada').classList.toggle('on',t==='retirada'); document.getElementById('opt-entrega').classList.toggle('on',t==='entrega'); document.getElementById('bloco-endereco').style.display=t==='entrega'?'block':'none'; }
-async function buscarCEP(){ let el=document.getElementById('cep'); let cep=el.value.replace(/\D/g,''); if(cep.length!==8) return; el.value=cep.slice(0,5)+"-"+cep.slice(5); try{ let r=await fetch(`https://viacep.com.br/ws/${cep}/json/`); let d=await r.json(); if(!d.erro) document.getElementById('endereco').value=d.logradouro+', '+d.bairro+', '+d.localidade; }catch(e){} }
+async function buscarCEP(){ let el=document.getElementById('cep'); let cep=el.value.replace(/\D/g,''); if(cep.length!==8) return; el.value=cep.slice(0,5)+"-"+cep.slice(5); try{ let r=await fetch('https://viacep.com.br/ws/'+cep+'/json/'); let d=await r.json(); if(!d.erro) document.getElementById('endereco').value=d.logradouro+', '+d.bairro+', '+d.localidade; }catch(e){} }
 function abrirDetalhe(id){ let p=itens.find(i=>i.id==id); if(p.esgotado){ alert("Item esgotado no momento"); return; } detalheId=id; detalheQtd=1; detalheExtras=[]; detalhePonto=""; detalheMolho=""; document.getElementById('det-img').src=p.img; document.getElementById('det-nome').innerText=p.nome; document.getElementById('det-desc').innerText=p.desc; document.getElementById('det-preco').innerText=fmt(p.preco); document.getElementById('det-qtd').innerText="1"; document.getElementById('det-total').innerText=fmt(p.preco); document.getElementById('det-obs').value="";
   let html="";
   if(p.cat==='hamburgueres' || p.cat==='destaques'){
     html+='<div style="font-weight:800;font-size:13px;margin-bottom:6px">Adicionais - OBRIGATÓRIO</div><p style="font-size:12px;color:#666">Escolha de 1 a 5 opções</p>';
-    ADICIONAIS.forEach((a,idx)=>{ html+=`<div class="opt-row"><div><b>${a.nome}</b><br><span>${a.preco?"+ "+fmt(a.preco):""} ${a.esgotado?"• EM FALTA":""}</span></div><button onclick="toggleExtra(${idx})" id="extra-${idx}" style="border:0;background:#FFC107;width:28px;height:28px;border-radius:50%;font-weight:800;cursor:pointer">+</button></div>`; });
+    ADICIONAIS.forEach((a,idx)=>{ html+='<div class="opt-row"><div><b>'+a.nome+'</b><br><span>'+(a.preco?"+ "+fmt(a.preco):"")+' '+(a.esgotado?"• EM FALTA":"")+'</span></div><button onclick="toggleExtra('+idx+')" id="extra-'+idx+'" style="border:0;background:#FFC107;width:28px;height:28px;border-radius:50%;font-weight:800;cursor:pointer">+</button></div>'; });
     html+='<div style="font-weight:800;font-size:13px;margin:14px 0 6px">PONTO CARNE - OBRIGATÓRIO</div>';
-    PONTOS.forEach(pt=>{ html+=`<div class="opt-row"><b>${pt}</b><input type="radio" name="ponto" onclick="detalhePonto='${pt}'"></div>`; });
+    PONTOS.forEach(pt=>{ html+='<div class="opt-row"><b>'+pt+'</b><input type="radio" name="ponto" onclick="detalhePonto=\''+pt+'\'"></div>'; });
     html+='<div style="font-weight:800;font-size:13px;margin:14px 0 6px">Molho A Parte - OBRIGATÓRIO</div>';
-    MOLHOS.forEach(m=>{ html+=`<div class="opt-row"><b>${m}</b><input type="radio" name="molho" onclick="detalheMolho='${m}'"></div>`; });
+    MOLHOS.forEach(m=>{ html+='<div class="opt-row"><b>'+m+'</b><input type="radio" name="molho" onclick="detalheMolho=\''+m+'\'"></div>'; });
   }
   document.getElementById('det-adicionais').innerHTML=html;
   mostrar('tela-detalhe');
@@ -293,10 +295,10 @@ function confirmarDetalhe(){ let p=itens.find(i=>i.id==detalheId); let obs=docum
   let extraPreco=detalheExtras.reduce((s,idx)=>s+ADICIONAIS[idx].preco,0);
   let tempId='temp'+Date.now();
   itens.push({id:tempId,cat:p.cat,nome:nomeFinal,desc:p.desc,preco:p.preco+extraPreco,img:p.img});
-  carrinho[tempId]=detalheQtd; barra(); mostrar('tela-carrinho');
+  carrinho[tempId]=detalheQtd; atualizarResumo(); mostrar('tela-carrinho');
 }
 function finalizar(){ let nome=document.getElementById('nome').value.trim(); let cep=document.getElementById('cep')?.value||""; let endereco=document.getElementById('endereco')?.value||""; let pag=document.getElementById('pagamento').value; let obs=document.getElementById('obs').value.trim(); document.getElementById('erro-nome').style.display='none'; if(Object.keys(carrinho).length===0){ alert("Carrinho vazio"); return; } if(!nome){ document.getElementById('erro-nome').style.display='block'; return; } if(tipo==='entrega' && !endereco){ document.getElementById('erro-endereco').style.display='block'; return; } let msgItens=""; let sub=0; for(let id in carrinho){ let p=itens.find(i=>i.id==id); msgItens+=carrinho[id]+"x "+p.nome+" - "+fmt(carrinho[id]*p.preco)+"\n"; sub+=carrinho[id]*p.preco; } let msg="Olá, Magoss Burger! Quero pedir:\n\n"+msgItens+"\nTotal: "+fmt(sub)+"\nPagamento: "+pag; if(tipo==='retirada') msg+="\n\nRETIRADA\n"+nome; else msg+="\n\nENTREGA\n"+nome+"\nCEP: "+cep+"\n"+endereco; if(obs) msg+="\nObs: "+obs; window.open("https://wa.me/"+NUMERO+"?text="+encodeURIComponent(msg),'_blank'); }
-render(); barra();
+render(); atualizarResumo();
 </script>
 </body>
-</html>
+  </html>
