@@ -3,216 +3,216 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Magoss Burger — Cardápio</title>
+<title>Magoss Burger — Cardápio e pedidos</title>
+<meta name="description" content="Cardápio da Magoss Burger em São Paulo. Hambúrgueres artesanais, combos, batatas e bebidas. Faça seu pedido pelo WhatsApp.">
+<meta name="theme-color" content="#15102B">
+<meta property="og:title" content="Magoss Burger — Cardápio e pedidos">
+<meta property="og:description" content="Hambúrguer artesanal com um toque de magia. Peça pelo WhatsApp.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🍔%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap">
 <style>
-:root{--y:#F5B800;--yd:#E0A800;--bg:#F2F2F2;--tx:#222;--mu:#777;--ln:#E6E6E6}
+:root{--bg:#15102B;--cd:#211A3F;--cd2:#2A2250;--ln:#372C63;--g:#F2B632;--gd:#D99A14;--tx:#F7F0E1;--mu:#A79FC4;--ok:#4ADE80;--er:#FF7B7B;--fd:"Fraunces",Georgia,serif}
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;max-width:560px;margin:0 auto;padding-bottom:84px}
-button{font-family:inherit;cursor:pointer}
-.top{position:sticky;top:0;z-index:20;background:#fff;box-shadow:0 1px 4px #0001}
-.top-row{display:flex;align-items:center;gap:10px;padding:10px 12px}
-.logo{width:42px;height:42px;border-radius:50%;background:#000;border:2px solid var(--y);color:#fff;font-size:8px;font-weight:900;line-height:1.1;display:flex;align-items:center;justify-content:center;text-align:center;flex-shrink:0}
-.logo b{color:var(--y);display:block}
-.catbtn{display:flex;align-items:center;gap:8px;border:1px solid var(--ln);background:#fff;border-radius:10px;padding:9px 12px;font-size:14px;font-weight:600}
-.sp{flex:1}
-.ibtn{border:0;background:none;width:40px;height:40px;font-size:20px}
-.search{display:none;padding:0 12px 10px}
-.search.on{display:block}
-.search input{width:100%;padding:11px 12px;border:1px solid var(--ln);border-radius:10px;font-size:15px;background:var(--bg)}
-.menu{display:none;position:absolute;left:62px;top:56px;background:#fff;border-radius:12px;box-shadow:0 6px 24px #0003;padding:6px;min-width:220px;max-height:60vh;overflow:auto}
-.menu.on{display:block}
-.menu button{display:block;width:100%;text-align:left;border:0;background:none;padding:12px;font-size:15px;border-radius:8px}
-.menu button.on{background:#FFF4CC;font-weight:700}
-.info{background:#fff;padding:14px 14px 12px;margin-bottom:6px}
-.info h1{font-size:19px}
-.info p{font-size:13px;color:var(--mu);margin-top:3px}
-.info .ab{color:#1E9E4A;font-weight:700}
-.cat{padding:0 12px}
-.cat h2{font-size:20px;margin:22px 2px 10px;scroll-margin-top:68px}
-.card{position:relative;background:#fff;border-radius:10px;padding:12px;display:flex;gap:12px;margin-bottom:10px;box-shadow:0 1px 3px #0001;cursor:pointer;overflow:hidden;min-height:116px}
-.card .in{flex:1;min-width:0;display:flex;flex-direction:column}
-.card h3{font-size:15px;line-height:1.25}
-.card p{font-size:12.5px;color:var(--mu);line-height:1.4;margin-top:4px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-.card .pr{margin-top:auto;padding-top:8px;font-size:14.5px;font-weight:700}
-.card img{width:92px;height:92px;object-fit:cover;border-radius:8px;flex-shrink:0;align-self:center;background:#ddd}
-.tag{align-self:flex-start;font-size:11px;font-weight:700;padding:2px 9px;border-radius:6px;margin-bottom:5px}
-.tag.m{background:#FFF1B8;color:#8A6500}.tag.n{background:#EADCFB;color:#6B3FA0}
-.card.off{opacity:.55}
-.rib{position:absolute;top:14px;right:-28px;width:110px;transform:rotate(45deg);background:var(--y);color:#fff;font-size:10px;font-weight:800;text-align:center;padding:2px 0}
-.empty{text-align:center;color:var(--mu);padding:40px 20px}
-.nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:560px;background:#fff;border-top:1px solid var(--ln);display:flex;z-index:30;padding-bottom:env(safe-area-inset-bottom,0)}
-.nav button{flex:1;border:0;background:none;padding:9px 0 8px;font-size:11px;color:#999;position:relative}
-.nav button span{display:block;font-size:20px;margin-bottom:1px}
-.nav button.on{color:var(--y);font-weight:700}
-.bd{position:absolute;top:3px;left:55%;background:#D32F2F;color:#fff;border-radius:10px;font-size:10px;min-width:17px;padding:1px 4px;display:none}
-.sheet{position:fixed;inset:0;background:#fff;z-index:50;overflow:auto;display:none;max-width:560px;margin:0 auto;padding-bottom:90px}
-.sheet.on{display:block}
-.sh-top{position:sticky;top:0;background:#fff;z-index:2;display:flex;align-items:center;justify-content:space-between;padding:12px 14px;border-bottom:1px solid var(--ln)}
-.sh-top h3{font-size:17px}
-.x{width:34px;height:34px;border-radius:50%;border:0;background:#EEE;font-size:16px}
-.hero{width:100%;height:230px;object-fit:cover;display:block}
-.pd{padding:14px}
-.pd h2{font-size:18px}.pd p{font-size:13px;color:var(--mu);line-height:1.5;margin-top:6px}.pd .pp{font-weight:700;margin-top:8px;font-size:16px}
-.gh{background:#EFEFF1;padding:10px 14px;display:flex;justify-content:space-between;align-items:center;margin-top:8px}
-.gh b{font-size:14px}.gh small{display:block;font-size:12px;color:var(--mu);margin-top:2px}
-.pill{display:inline-block;background:#6B6F76;color:#fff;font-size:10.5px;font-weight:700;padding:3px 7px;border-radius:5px;margin-left:4px}
-.pill.ok{background:#1E9E4A}
-.gh.err{background:#FDE4E4}
-.opt{display:flex;justify-content:space-between;align-items:center;padding:13px 14px;border-bottom:1px solid var(--ln);font-size:14px;cursor:pointer}
-.opt small{display:block;color:var(--mu);font-size:12.5px;margin-top:2px}
-.opt.off{opacity:.5;pointer-events:none}
-.pl{color:var(--y);font-size:24px;font-weight:700;line-height:1}
-.rd{width:22px;height:22px;border:2px solid #999;border-radius:50%;flex-shrink:0}
-.rd.on{border:7px solid var(--y)}
-.ck{color:#fff;background:var(--y);width:24px;height:24px;border-radius:50%;font-size:15px;text-align:center;line-height:24px;font-weight:800}
-.obs{padding:14px}
-.obs label{font-size:13px;color:var(--mu);display:flex;justify-content:space-between}
-.obs textarea,.f input,.f select,.f textarea{width:100%;padding:12px;border:1px solid #D5D5D5;border-radius:8px;font-size:15px;font-family:inherit;margin-top:6px}
-.bar{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:560px;background:#fff;border-top:1px solid var(--ln);padding:10px 12px calc(10px + env(safe-area-inset-bottom,0));display:flex;gap:12px;align-items:center;z-index:60}
-.qt{display:flex;align-items:center;gap:10px;border:1px solid #D5D5D5;border-radius:8px;padding:4px 8px}
-.qt button{border:0;background:none;font-size:22px;width:28px;height:30px;color:#555}
-.qt b{min-width:18px;text-align:center}
-.go{flex:1;background:var(--y);color:#222;border:0;border-radius:8px;padding:14px;font-weight:800;font-size:15px;display:flex;justify-content:space-between}
-.go:active{background:var(--yd)}
-.f{padding:0 14px}.f label{display:block;font-size:12px;font-weight:700;color:#555;margin-top:16px}
-.er{color:#D32F2F;font-size:12px;font-weight:700;margin-top:4px;display:none}
-.seg{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
-.seg div{border:2px solid #D5D5D5;border-radius:10px;padding:12px;text-align:center;font-weight:700;cursor:pointer}
-.seg div.on{border-color:var(--y);background:#FFF8E1}
-.ln{display:flex;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid var(--ln);font-size:14px}
-.ln small{display:block;color:var(--mu);font-size:12px;margin-top:3px;line-height:1.4}
-.ln .qt{margin-top:8px;display:inline-flex}
-.rm{border:0;background:none;color:#D32F2F;font-size:12px;font-weight:700;margin-left:8px}
-.tot{display:flex;justify-content:space-between;font-size:17px;font-weight:800;padding:14px 0}
-.wa{background:#25D366;color:#fff}
-.cbar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(60px + env(safe-area-inset-bottom,0));width:calc(100% - 24px);max-width:536px;background:var(--y);color:#222;border:0;border-radius:10px;padding:13px 16px;font-weight:800;font-size:14px;display:none;justify-content:space-between;z-index:31;box-shadow:0 4px 14px #0003}
-.cbar.on{display:flex}
-.info .fe{color:#D32F2F;font-weight:700}
-.closed{background:#FDE4E4;color:#B71C1C;font-size:13px;font-weight:700;text-align:center;padding:9px 12px;display:none}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--tx);font:15px/1.4 "DM Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;max-width:560px;margin:0 auto;padding-bottom:90px}
+button{font-family:inherit;cursor:pointer;color:inherit}
+:focus-visible{outline:2px solid var(--g);outline-offset:2px}
+.hero{position:relative;padding:26px 18px 20px;background:radial-gradient(120% 90% at 85% 0%,#3B2A78 0%,transparent 60%),radial-gradient(70% 60% at 0% 100%,#2B1F58 0%,transparent 70%),var(--bg);overflow:hidden}
+.hero:before{content:"";position:absolute;inset:0;background-image:radial-gradient(1.2px 1.2px at 12% 22%,#F2B632aa 50%,transparent 51%),radial-gradient(1px 1px at 78% 18%,#fff8 50%,transparent 51%),radial-gradient(1.4px 1.4px at 90% 62%,#F2B632aa 50%,transparent 51%),radial-gradient(1px 1px at 40% 80%,#fff6 50%,transparent 51%),radial-gradient(1px 1px at 62% 40%,#fff6 50%,transparent 51%)}
+.hero>*{position:relative}
+.brand{display:flex;align-items:center;gap:14px}
+.logo{width:64px;height:64px;border-radius:50%;background:#000;border:2px solid var(--g);color:#fff;font-size:11px;font-weight:700;line-height:1.1;display:flex;align-items:center;justify-content:center;text-align:center;flex-shrink:0;letter-spacing:.5px}
+.logo b{color:var(--g);display:block}
+.hero h1{font:700 28px/1.1 var(--fd);letter-spacing:-.3px}
+.hero p.sub{color:var(--mu);font-size:14px;margin-top:3px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.chip{font-size:12.5px;padding:6px 11px;border-radius:99px;border:1px solid var(--ln);background:#ffffff0d;color:var(--tx)}
+.chip.ab{color:var(--ok);border-color:#4ADE8055}.chip.fe{color:var(--er);border-color:#FF7B7B66}
+.closed{display:none;background:#FF7B7B1f;color:#FFC2C2;font-size:13px;padding:10px 16px;text-align:center}
 .closed.on{display:block}
-.toast{position:fixed;left:50%;bottom:130px;transform:translateX(-50%);background:#222;color:#fff;padding:11px 16px;border-radius:8px;font-size:13px;z-index:99;display:none;max-width:90%;text-align:center}
+.top{position:sticky;top:0;z-index:20;background:#15102Bf2;backdrop-filter:blur(8px);border-bottom:1px solid var(--ln)}
+.rail{display:flex;gap:8px;overflow-x:auto;padding:10px 12px;scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
+.rail button{flex-shrink:0;border:1px solid var(--ln);background:transparent;border-radius:99px;padding:8px 14px;font-size:13.5px;font-weight:500;color:var(--mu)}
+.rail button.on{background:var(--g);border-color:var(--g);color:#1d1400;font-weight:700}
+.rail .sb{width:38px;height:38px;padding:0;font-size:16px;position:sticky;left:0}
+.search{display:none;padding:0 12px 10px}.search.on{display:block}
+input,select,textarea{font-family:inherit;color:var(--tx);background:#1A1434;border:1px solid var(--ln);border-radius:10px;font-size:15px;padding:12px;width:100%;margin-top:6px}
+input::placeholder,textarea::placeholder{color:#7F77A0}
+.search input{margin:0}
+.cat{padding:0 14px}
+.cat h2{font:700 22px var(--fd);margin:26px 2px 12px;scroll-margin-top:118px}
+.card{position:relative;display:flex;gap:12px;background:var(--cd);border:1px solid var(--ln);border-radius:16px;padding:12px;margin-bottom:10px;min-height:118px;cursor:pointer;overflow:hidden;width:100%;text-align:left}
+.card:active{background:var(--cd2)}
+.in{flex:1;min-width:0;display:flex;flex-direction:column}
+.card h3{font-size:15.5px;font-weight:700;line-height:1.25}
+.card p{font-size:12.5px;color:var(--mu);margin-top:4px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.pr{margin-top:auto;padding-top:8px;font:700 17px var(--fd);color:var(--g)}
+.pr small{font:500 12px "DM Sans",sans-serif;color:var(--mu)}
+.tag{align-self:flex-start;font-size:11px;font-weight:700;padding:2px 9px;border-radius:99px;margin-bottom:6px}
+.tag.m{background:#F2B6321f;color:var(--g);border:1px solid #F2B63255}.tag.n{background:#9B7BFF22;color:#C4B0FF;border:1px solid #9B7BFF55}
+.ph{position:relative;width:96px;height:96px;border-radius:12px;flex-shrink:0;align-self:center;background:linear-gradient(145deg,var(--c,#3a2f68),#15102B 130%);display:flex;align-items:center;justify-content:center;font-size:34px;overflow:hidden}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.card.off{opacity:.5;filter:grayscale(.8)}
+.off-b{position:absolute;top:10px;right:10px;background:#000b;color:#fff;font-size:11px;font-weight:700;padding:3px 9px;border-radius:99px}
+.empty{text-align:center;color:var(--mu);padding:40px 20px}
+.nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:560px;background:#110c24;border-top:1px solid var(--ln);display:flex;z-index:30;padding-bottom:env(safe-area-inset-bottom,0)}
+.nav button{flex:1;border:0;background:none;padding:9px 0 8px;font-size:11.5px;color:var(--mu);position:relative}
+.nav button span{display:block;font-size:20px;margin-bottom:1px}
+.nav button.on{color:var(--g);font-weight:700}
+.bd{position:absolute;top:3px;left:56%;background:var(--g);color:#1d1400;border-radius:99px;font-size:10.5px;font-weight:700;min-width:17px;padding:1px 5px;display:none;font-style:normal}
+.cbar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(62px + env(safe-area-inset-bottom,0));width:calc(100% - 24px);max-width:536px;background:var(--g);color:#1d1400;border:0;border-radius:14px;padding:14px 16px;font-weight:700;font-size:14.5px;display:none;justify-content:space-between;z-index:31;box-shadow:0 8px 24px #0008}
+.cbar.on{display:flex}
+.sheet{position:fixed;inset:0;background:var(--bg);z-index:50;overflow:auto;display:none;max-width:560px;margin:0 auto;padding-bottom:100px}
+.sheet.on{display:block}
+.sh-top{position:sticky;top:0;background:#15102Bf5;z-index:2;display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-bottom:1px solid var(--ln)}
+.sh-top h3{font:700 18px var(--fd)}
+.x{width:36px;height:36px;border-radius:50%;border:1px solid var(--ln);background:var(--cd);font-size:15px}
+.hero-img{position:relative;width:100%;height:230px;background:linear-gradient(145deg,var(--c,#3a2f68),#15102B 120%);display:flex;align-items:center;justify-content:center;font-size:70px}
+.hero-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pd{padding:16px}.pd h2{font:700 22px var(--fd)}.pd p{font-size:13.5px;color:var(--mu);line-height:1.55;margin-top:6px}.pd .pp{font:700 20px var(--fd);color:var(--g);margin-top:10px}
+.gh{background:var(--cd);border-top:1px solid var(--ln);border-bottom:1px solid var(--ln);padding:11px 16px;display:flex;justify-content:space-between;align-items:center;margin-top:10px}
+.gh b{font-size:14.5px}.gh small{display:block;font-size:12px;color:var(--mu);margin-top:2px}
+.pill{display:inline-block;background:#ffffff1a;color:var(--tx);font-size:10.5px;font-weight:700;padding:3px 8px;border-radius:6px;margin-left:4px}
+.pill.ok{background:#4ADE8026;color:var(--ok)}
+.gh.err{background:#FF7B7B26}
+.opt{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid var(--ln);cursor:pointer;width:100%;background:none;border-left:0;border-right:0;border-top:0;text-align:left;font-size:14.5px}
+.opt small{display:block;color:var(--mu);font-size:12.5px;margin-top:2px}
+.opt:disabled{opacity:.45;cursor:not-allowed}
+.pl{color:var(--g);font-size:26px;line-height:1;font-weight:500}
+.rd{width:22px;height:22px;border:2px solid #6c6290;border-radius:50%;flex-shrink:0}
+.rd.on{border:7px solid var(--g)}
+.ck{color:#1d1400;background:var(--g);width:24px;height:24px;border-radius:50%;font-size:14px;text-align:center;line-height:24px;font-weight:700}
+.obs{padding:16px}.obs label{font-size:13px;color:var(--mu);display:flex;justify-content:space-between}
+.bar{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:560px;background:#110c24;border-top:1px solid var(--ln);padding:10px 14px calc(10px + env(safe-area-inset-bottom,0));display:flex;gap:12px;align-items:center;z-index:60}
+.qt{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--ln);border-radius:12px;padding:3px 6px;background:var(--cd)}
+.qt button{border:0;background:none;font-size:22px;width:32px;height:34px;color:var(--g)}
+.qt b{min-width:20px;text-align:center}
+.go{flex:1;background:var(--g);color:#1d1400;border:0;border-radius:12px;padding:15px;font-weight:700;font-size:15px;display:flex;justify-content:space-between;align-items:center}
+.go:active{background:var(--gd)}.go.wa{background:#25D366;color:#06260f;justify-content:center;gap:8px}
+.f{padding:0 16px}.f label{display:block;font-size:12.5px;font-weight:700;color:var(--mu);margin-top:16px}
+.er{color:var(--er);font-size:12.5px;font-weight:700;margin-top:5px;display:none}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
+.seg button{border:1.5px solid var(--ln);background:var(--cd);border-radius:12px;padding:13px;text-align:center;font-weight:700;font-size:14.5px}
+.seg button.on{border-color:var(--g);background:#F2B6321a;color:var(--g)}
+.ln{display:flex;justify-content:space-between;gap:10px;padding:14px 0;border-bottom:1px solid var(--ln);font-size:14.5px}
+.ln small{display:block;color:var(--mu);font-size:12.5px;margin-top:3px;line-height:1.45}
+.ln .qt{margin-top:10px}
+.rm{border:0;background:none;color:var(--er);font-size:12.5px;font-weight:700;margin-left:10px}
+.tot{display:flex;justify-content:space-between;align-items:baseline;font-size:15px;padding:16px 0 4px}.tot b{font:700 24px var(--fd);color:var(--g)}
+.toast{position:fixed;left:50%;bottom:140px;transform:translateX(-50%);background:#fff;color:#1d1400;padding:11px 16px;border-radius:12px;font-size:13.5px;font-weight:500;z-index:99;display:none;max-width:90%;text-align:center;box-shadow:0 8px 24px #0006}
+footer{text-align:center;font-size:11.5px;color:#7F77A0;padding:28px 16px 8px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 
-<div class="top">
-  <div class="top-row">
-    <div class="logo"><div>MAGOSS<b>BURGER</b></div></div>
-    <button class="catbtn" id="catbtn" onclick="toggleMenu()"><span id="catlabel">Destaques</span> <span>⌄</span></button>
-    <div class="sp"></div>
-    <button class="ibtn" onclick="toggleSearch()" aria-label="Buscar">🔍</button>
+<header class="hero">
+  <div class="brand">
+    <div class="logo" aria-hidden="true"><div>MAGOSS<b>BURGER</b></div></div>
+    <div><h1>Magoss Burger</h1><p class="sub">Hambúrguer artesanal com um toque de magia</p></div>
   </div>
-  <div class="search" id="search"><input id="q" placeholder="Buscar ex: Alakazam, Abracadabra..." oninput="render()"></div>
-  <div class="menu" id="menu"></div>
+  <div class="meta"><span class="chip ab" id="status">Aberto até às 23h00</span><span class="chip">📍 São Paulo - SP</span><span class="chip">Entrega e retirada</span></div>
+</header>
+<div class="closed" id="aviso"></div>
+
+<div class="top">
+  <div class="rail" id="rail"></div>
+  <div class="search" id="search"><input id="q" type="search" placeholder="Buscar: Alakazam, Abracadabra, batata..." oninput="render()" aria-label="Buscar no cardápio"></div>
 </div>
 
-<div class="info">
-  <h1>Magoss Burger</h1>
-  <p>📍 São Paulo - SP</p>
-  <p class="ab" id="status">● Aberto até às 23h00</p>
-</div>
-<div class="closed" id="aviso"></div>
-<div id="lista"></div>
-<p style="text-align:center;font-size:11px;color:#999;padding:24px 0 8px">Magoss Burger - 2026 • Todos os direitos reservados</p>
+<main id="lista"></main>
+<footer>Magoss Burger © 2026 • Todos os direitos reservados</footer>
 
 <button class="cbar" id="cbar" onclick="openCart()"><span id="cb-q"></span><span>Ver pedido • <span id="cb-t"></span></span></button>
 
-<nav class="nav">
+<nav class="nav" aria-label="Menu principal">
   <button class="on" id="n-home" onclick="goHome()"><span>🏠</span>Início</button>
-  <button id="n-promo" onclick="goPromo()"><span>🏷️</span>Promoções</button>
-  <button id="n-ped" onclick="openCart()"><span>🧾</span>Pedidos<i class="bd" id="badge">0</i></button>
-  <button id="n-perf" onclick="openSheet('sh-perfil')"><span>👤</span>Perfil</button>
+  <button id="n-promo" onclick="goPromo()"><span>🏷️</span>Combos</button>
+  <button id="n-ped" onclick="openCart()"><span>🧾</span>Pedido<i class="bd" id="badge">0</i></button>
+  <button id="n-perf" onclick="openSheet('sh-perfil')"><span>👤</span>Loja</button>
 </nav>
 
-<!-- PRODUTO -->
-<div class="sheet" id="sh-prod">
-  <div class="sh-top"><h3 id="p-titulo"></h3><button class="x" onclick="closeSheet('sh-prod')">✕</button></div>
-  <img class="hero" id="p-img" alt="">
+<div class="sheet" id="sh-prod" role="dialog" aria-modal="true" aria-labelledby="p-titulo">
+  <div class="sh-top"><h3 id="p-titulo"></h3><button class="x" onclick="closeSheet('sh-prod')" aria-label="Fechar">✕</button></div>
+  <div class="hero-img" id="p-img"></div>
   <div class="pd"><h2 id="p-nome"></h2><p id="p-desc"></p><div class="pp" id="p-preco"></div></div>
   <div id="p-grupos"></div>
-  <div class="obs"><label><span>Alguma observação?</span><span id="p-cnt">0 / 140</span></label><textarea id="p-obs" rows="3" maxlength="140" oninput="$('#p-cnt').textContent=this.value.length+' / 140'"></textarea></div>
-  <div class="bar"><div class="qt"><button onclick="qty(-1)">−</button><b id="p-qtd">1</b><button onclick="qty(1)">+</button></div><button class="go" onclick="addCart()"><span>Adicionar</span><span id="p-total"></span></button></div>
+  <div class="obs"><label for="p-obs"><span>Alguma observação?</span><span id="p-cnt">0 / 140</span></label><textarea id="p-obs" rows="3" maxlength="140" placeholder="Ex: sem cebola" oninput="$('#p-cnt').textContent=this.value.length+' / 140'"></textarea></div>
+  <div class="bar"><div class="qt"><button onclick="qty(-1)" aria-label="Diminuir">−</button><b id="p-qtd">1</b><button onclick="qty(1)" aria-label="Aumentar">+</button></div><button class="go" onclick="addCart()"><span>Adicionar</span><span id="p-total"></span></button></div>
 </div>
 
-<!-- CARRINHO -->
-<div class="sheet" id="sh-cart">
-  <div class="sh-top"><h3>Seu pedido</h3><button class="x" onclick="closeSheet('sh-cart')">✕</button></div>
+<div class="sheet" id="sh-cart" role="dialog" aria-modal="true" aria-label="Seu pedido">
+  <div class="sh-top"><h3>Seu pedido</h3><button class="x" onclick="closeSheet('sh-cart')" aria-label="Fechar">✕</button></div>
   <div class="f" id="c-itens"></div>
   <div class="f">
-    <div class="tot"><span>Total</span><span id="c-total"></span></div>
+    <div class="tot"><span>Total</span><b id="c-total"></b></div>
     <label>Como será?</label>
-    <div class="seg"><div id="t-ret" class="on" onclick="setTipo('retirada')">🏃 Retirada</div><div id="t-ent" onclick="setTipo('entrega')">🛵 Entrega</div></div>
-    <label>Seu nome *</label><input id="c-nome" placeholder="Ex: João Silva"><div class="er" id="e-nome">Informe seu nome</div>
+    <div class="seg"><button id="t-ret" class="on" onclick="setTipo('retirada')">🏃 Retirada</button><button id="t-ent" onclick="setTipo('entrega')">🛵 Entrega</button></div>
+    <label for="c-nome">Seu nome *</label><input id="c-nome" autocomplete="name" placeholder="Ex: João Silva"><div class="er" id="e-nome">Informe seu nome</div>
     <div id="c-end" style="display:none">
-      <label>CEP *</label><input id="c-cep" inputmode="numeric" maxlength="9" placeholder="00000-000" onblur="buscaCEP()"><div class="er" id="e-cep">Informe um CEP válido</div>
-      <label>Endereço *</label><input id="c-endereco" placeholder="Rua, bairro, cidade"><div class="er" id="e-end">Informe o endereço</div>
-      <label>Número e complemento *</label><input id="c-num" placeholder="Ex: 120, apto 32"><div class="er" id="e-num">Informe o número</div>
-      <p style="font-size:12px;color:var(--mu);margin-top:8px">A taxa de entrega é confirmada pelo WhatsApp.</p>
+      <label for="c-cep">CEP *</label><input id="c-cep" inputmode="numeric" autocomplete="postal-code" maxlength="9" placeholder="00000-000" onblur="buscaCEP()"><div class="er" id="e-cep">Informe um CEP válido</div>
+      <label for="c-endereco">Endereço *</label><input id="c-endereco" autocomplete="street-address" placeholder="Rua, bairro, cidade"><div class="er" id="e-end">Informe o endereço</div>
+      <label for="c-num">Número e complemento *</label><input id="c-num" placeholder="Ex: 120, apto 32"><div class="er" id="e-num">Informe o número</div>
+      <p style="font-size:12.5px;color:var(--mu);margin-top:10px">A taxa de entrega é confirmada pelo WhatsApp.</p>
     </div>
-    <label>Pagamento</label><select id="c-pag"><option>Pix</option><option>Cartão no local</option><option>Dinheiro</option></select>
-    <label>Observação</label><textarea id="c-obs" rows="2" placeholder="Ex: Tocar a campainha"></textarea>
+    <label for="c-pag">Pagamento</label><select id="c-pag" onchange="$('#c-troco-w').style.display=this.value==='Dinheiro'?'block':'none'"><option>Pix</option><option>Cartão no local</option><option>Dinheiro</option></select>
+    <div id="c-troco-w" style="display:none"><label for="c-troco">Troco para quanto?</label><input id="c-troco" inputmode="decimal" placeholder="Ex: 50 (ou deixe vazio)"></div>
+    <label for="c-obs">Observação</label><textarea id="c-obs" rows="2" placeholder="Ex: tocar a campainha"></textarea>
   </div>
-  <div class="bar"><button class="go wa" style="color:#fff" onclick="enviar()"><span>Enviar pedido no WhatsApp</span></button></div>
+  <div class="bar"><button class="go wa" onclick="enviar()">Enviar pedido no WhatsApp</button></div>
 </div>
 
-<!-- PERFIL -->
-<div class="sheet" id="sh-perfil">
-  <div class="sh-top"><h3>Sobre a loja</h3><button class="x" onclick="closeSheet('sh-perfil')">✕</button></div>
-  <div class="pd"><h2>Magoss Burger</h2><p>📍 São Paulo - SP</p><p>🕒 Aberto até às 23h00</p><p>💬 Pedidos finalizados pelo WhatsApp</p></div>
+<div class="sheet" id="sh-perfil" role="dialog" aria-modal="true" aria-label="Sobre a loja">
+  <div class="sh-top"><h3>Sobre a loja</h3><button class="x" onclick="closeSheet('sh-perfil')" aria-label="Fechar">✕</button></div>
+  <div class="pd"><h2>Magoss Burger</h2><p>📍 São Paulo - SP</p><p id="pf-h"></p><p>💳 Pix, cartão no local e dinheiro</p><p>💬 Pedidos finalizados pelo WhatsApp</p>
+  <a class="go wa" style="margin-top:20px;text-decoration:none;padding:14px" href="https://wa.me/5511986239744" target="_blank" rel="noopener">Falar no WhatsApp</a></div>
 </div>
 
-<div class="toast" id="toast"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
 const $=s=>document.querySelector(s);
 const NUMERO="5511986239744";
+const ABRE=18,FECHA=23; /* horário (hora cheia, fuso de São Paulo): ajuste aqui */
 const fmt=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
-const U=(id)=>"https://images.unsplash.com/photo-"+id+"?w=500";
-const IM={b1:U("1568901346375-23c9450c58cd"),b2:U("1550547660-d9450f859349"),b3:U("1553979459-d2229ba7433b"),bat:U("1573080496219-bb080dd4f877"),ac:U("1639024471283-03518883512d"),mo:U("1472476443507-c7a5948772fc"),be:U("1554866585-cd94860890b7"),so:U("1551024506-0bccd828d307")};
-const CATS=[["destaques","Destaques"],["combos","Combos"],["hamburgueres","Hambúrgueres"],["batata","Batata Frita"],["acomp","Acompanhamentos"],["sobremesas","Sobremesas"],["molhos","Molhos / Sachês"],["bebidas","Bebidas"]];
+const U=id=>"https://images.unsplash.com/photo-"+id+"?w=600&auto=format&fit=crop";
+const IM={b1:U("1568901346375-23c9450c58cd"),b2:U("1550547660-d9450f859349"),b3:U("1553979459-d2229ba7433b"),bat:U("1573080496219-bb080dd4f877"),ac:U("1639024471283-03518883512d"),so:U("1551024506-0bccd828d307")};
+const CATS=[["destaques","Destaques"],["combos","Combos"],["hamburgueres","Hambúrgueres"],["batata","Batata frita"],["acomp","Acompanhamentos"],["sobremesas","Sobremesas"],["molhos","Molhos"],["bebidas","Bebidas"]];
 let N=0;const itens=[];
 function P(cat,nome,desc,preco,img,o){itens.push(Object.assign({id:++N,cat,nome,desc,preco,img},o||{}))}
-const NS="Pão brioche levemente tostado, recheado com um blend suculento, molho chipotle, fatias de queijo cheddar, bacon crocante, pimenta jalapeño, catupiry e um toque de geleia de pimenta.";
-P("destaques","Noel Supreme",NS,39.9,IM.b1,{tag:"NOVIDADE"});
-P("combos","Combo Individual","1 Magoss, 1 batata pequena e 1 lata de refrigerante.",37,IM.b2,{ap:1});
-P("combos","Combo Casal","2 Magoss, 2 batatas pequenas e 2 refrigerantes de lata.",71,IM.b2,{ap:1});
-P("combos","Combo 3 Magoss","3 Magoss, 3 batatas pequenas e 3 refrigerantes de lata.",106,IM.b2,{ap:1});
-P("combos","Combo Família","4 Magoss, 4 batatas pequenas e 4 refrigerantes lata.",136,IM.b2,{ap:1});
+const NS="Pão brioche levemente tostado, blend suculento, molho chipotle, queijo cheddar, bacon crocante, pimenta jalapeño, catupiry e geleia de pimenta.";
+P("destaques","Noel Supreme",NS,39.9,IM.b1,{tag:"NOVIDADE",em:"🍔"});
+P("combos","Combo Individual","1 Magoss, 1 batata pequena e 1 lata de refrigerante.",37,IM.b2,{ap:1,em:"🎁"});
+P("combos","Combo Casal","2 Magoss, 2 batatas pequenas e 2 refrigerantes de lata.",71,IM.b2,{ap:1,em:"🎁"});
+P("combos","Combo 3 Magoss","3 Magoss, 3 batatas pequenas e 3 refrigerantes de lata.",106,IM.b2,{ap:1,em:"🎁"});
+P("combos","Combo Família","4 Magoss, 4 batatas pequenas e 4 refrigerantes de lata.",136,IM.b2,{ap:1,em:"🎁"});
 P("hamburgueres","Noel Supreme",NS,39.9,IM.b1,{tag:"NOVIDADE"});
-P("hamburgueres","ALAKAZAM","Pão brioche chapeado, barbecue, toscana 160g, fatia de queijo cheddar, pimenta jalapeño, catupiry e geleia de pimenta.",39,IM.b2,{tag:"MAIS PEDIDO"});
-P("hamburgueres","Abracadabra","Pão brioche chapeado, blend 160g, fatia de queijo cheddar, queijo coalho assado, mostarda de mel, couve crispy, alho.",41,IM.b3,{tag:"MAIS PEDIDO"});
-P("hamburgueres","Mago dos Magoss","Pão brioche chapeado, 2 carnes artesanais de 160g cada, fatia de queijo cheddar, fatias de bacon, baconnaise, cebola crispy.",42,IM.b2,{tag:"MAIS PEDIDO"});
-P("hamburgueres","Magoss Costela","Pão brioche chapeado, blend de costela 160g, fatia de queijo cheddar, molho chipotle, fatia de bacon, molho barbecue.",36,IM.b1);
-P("hamburgueres","Magoss Patronum","Pão brioche, 2 filés de frango empanado, fatia de bacon, salada coleslaw.",35,IM.b3,{sp:1});
-P("hamburgueres","Magoss Cheddar","Pão brioche, carne artesanal 160g, cheddar cremoso, fatias de bacon e cebola caramelizada.",35,IM.b2);
-P("hamburgueres","Magoss Onion","Pão brioche chapeado, carne artesanal 160g, fatias de bacon, anéis de cebola e maionese verde.",34,IM.b1);
-P("hamburgueres","Magoss Salada","Pão brioche chapeado, carne artesanal 160g, fatia de queijo cheddar, alface americana, fatias de tomate, cebola roxa.",30,IM.b3);
-P("hamburgueres","Magoss XBurger","Pão brioche chapeado, carne artesanal 160g, fatia de queijo cheddar e maionese defumada.",29,IM.b2);
+P("hamburgueres","Alakazam","Pão brioche chapeado, barbecue, toscana 160g, queijo cheddar, pimenta jalapeño, catupiry e geleia de pimenta.",39,IM.b2,{tag:"MAIS PEDIDO"});
+P("hamburgueres","Abracadabra","Pão brioche chapeado, blend 160g, queijo cheddar, queijo coalho assado, mostarda de mel, couve crispy e alho.",41,IM.b3,{tag:"MAIS PEDIDO"});
+P("hamburgueres","Mago dos Magoss","Pão brioche chapeado, 2 carnes artesanais de 160g, queijo cheddar, bacon, baconnaise e cebola crispy.",42,IM.b2,{tag:"MAIS PEDIDO"});
+P("hamburgueres","Magoss Costela","Pão brioche chapeado, blend de costela 160g, queijo cheddar, molho chipotle, bacon e molho barbecue.",36,IM.b1);
+P("hamburgueres","Magoss Patronum","Pão brioche, 2 filés de frango empanado, bacon e salada coleslaw.",35,IM.b3,{sp:1});
+P("hamburgueres","Magoss Cheddar","Pão brioche, carne artesanal 160g, cheddar cremoso, bacon e cebola caramelizada.",35,IM.b2);
+P("hamburgueres","Magoss Onion","Pão brioche chapeado, carne artesanal 160g, bacon, anéis de cebola e maionese verde.",34,IM.b1);
+P("hamburgueres","Magoss Salada","Pão brioche chapeado, carne artesanal 160g, queijo cheddar, alface americana, tomate e cebola roxa.",30,IM.b3);
+P("hamburgueres","Magoss XBurger","Pão brioche chapeado, carne artesanal 160g, queijo cheddar e maionese defumada.",29,IM.b2);
 P("hamburgueres","Magoss Chicken","Pão brioche chapeado, filé de frango empanado, alface americana e maionese defumada.",26,IM.b3,{sp:1});
 P("hamburgueres","Magoss Kids","Pão brioche, carne artesanal 80g, american cheese e ketchup.",19,IM.b1);
-P("batata","Batata simples","Individual aprox. 100g",12,IM.bat);
-P("batata","Batata G - Simples","Aprox. 450g",30,IM.bat);
-P("batata","Batata P - Cheddar e Bacon","Individual aprox. 150g",24,IM.bat,{tag:"MAIS PEDIDO"});
-P("batata","Batata G - Cheddar e Bacon","Aprox. 580g",40,IM.bat);
-P("acomp","(6un) Bolinha de Mandioca com Carne Seca","Bolinha de mandioca com carne seca.",18,IM.ac,{tag:"NOVIDADE"});
-P("acomp","(12un) Bolinha de Mandioca com Carne Seca","12 unidades de bolinhas de mandioca com carne seca.",32,IM.ac,{tag:"NOVIDADE"});
-P("acomp","6un de Coxinha Empanada","Coxinha de frango temperada e empanada, com molho teriyaki.",35,IM.ac);
-P("acomp","Sticks 6un","Palitos de queijo",18,IM.ac,{tag:"NOVIDADE"});
-P("acomp","Sticks 12un","Palitos de queijo",32,IM.ac,{tag:"NOVIDADE"});
-P("acomp","3 Onion","Anéis de cebola",7,IM.ac);
-P("acomp","7 Onion","Anéis de cebola",12,IM.ac);
-P("acomp","15 Onion","Anéis de cebola",23,IM.ac);
-P("acomp","3 nuggets Supreme","Nuggets crocantes",7,IM.ac);
-P("acomp","7 nuggets Supreme","Nuggets crocantes",15,IM.ac);
-P("sobremesas","Brownie recheio Ninho com Nutella","Brownie recheado",12.99,IM.so,{tag:"NOVIDADE",off:1});
-P("sobremesas","Brownie recheio Brigadeiro","Brownie recheado",10.99,IM.so,{tag:"NOVIDADE",off:1});
-P("sobremesas","Brownie recheio Doce de Leite","Brownie recheado",10.99,IM.so,{tag:"NOVIDADE",off:1});
-[["Maionese Defumada","30ml"],["Maionese verde","30ml"],["Baba de bruxa","Maionese de alho frito"],["Baconnaise","Maionese de bacon"],["Mostarda com mel","Mostarda e mel"],["Ketchup Americano","Ketchup"],["Barbecue","Molho barbecue"],["Chipotle","Molho chipotle"]].forEach(m=>P("molhos",m[0],m[1],3.5,IM.mo));
-[["Caçulinha Coca-Cola 200ml",3],["Caçulinha Fanta laranja 200ml",3],["Caçulinha Guaraná 200ml",3],["Coca-Cola lata 350ml",6],["Coca-Cola Zero lata 350ml",6],["Guaraná Antarctica 350ml",6],["Sprite lata 350ml",6],["Fanta laranja 350ml",6],["Fanta uva 350ml",6],["Coca-Cola 600ml",8],["Coca-Cola Zero 600ml",8],["Fanta laranja 600ml",8],["Sprite 600ml",8],["Guaraná Antarctica 600ml",8],["Coca-Cola Original 1,5L",12],["Coca-Cola Zero 1,5L",12],["Fanta Laranja 1,5L",12,1],["Suco Del Valle uva 290ml",7],["Suco Del Valle pêssego 290ml",7],["Suco Del Valle goiaba 290ml",7],["Suco Del Valle manga 290ml",7],["Suco Del Valle maracujá 290ml",7]].forEach(b=>P("bebidas",b[0],b[0].replace(/.*?(\d[\d,]*\s?(ml|L))$/,"$1"),b[1],IM.be,b[2]?{off:1}:{}));
+P("batata","Batata simples","Individual, aprox. 100g",12,IM.bat,{em:"🍟"});
+P("batata","Batata G - Simples","Aprox. 450g",30,IM.bat,{em:"🍟"});
+P("batata","Batata P - Cheddar e Bacon","Individual, aprox. 150g",24,IM.bat,{tag:"MAIS PEDIDO",em:"🍟"});
+P("batata","Batata G - Cheddar e Bacon","Aprox. 580g",40,IM.bat,{em:"🍟"});
+[["Bolinha de Mandioca com Carne Seca (6un)","Bolinha de mandioca com carne seca.",18,1],["Bolinha de Mandioca com Carne Seca (12un)","12 unidades de bolinhas de mandioca com carne seca.",32,1],["Coxinha Empanada (6un)","Coxinha de frango temperada e empanada, com molho teriyaki.",35],["Sticks de queijo (6un)","Palitos de queijo.",18,1],["Sticks de queijo (12un)","Palitos de queijo.",32,1],["Onion rings (3un)","Anéis de cebola.",7],["Onion rings (7un)","Anéis de cebola.",12],["Onion rings (15un)","Anéis de cebola.",23],["Nuggets Supreme (3un)","Nuggets crocantes.",7],["Nuggets Supreme (7un)","Nuggets crocantes.",15]].forEach(a=>P("acomp",a[0],a[1],a[2],IM.ac,Object.assign({em:"🧀"},a[3]?{tag:"NOVIDADE"}:{})));
+[["Brownie Ninho com Nutella",12.99],["Brownie Brigadeiro",10.99],["Brownie Doce de Leite",10.99]].forEach(a=>P("sobremesas",a[0],"Brownie recheado.",a[1],IM.so,{tag:"NOVIDADE",off:1,em:"🍰"}));
+[["Maionese Defumada","30ml","#D9A441"],["Maionese Verde","30ml","#5BAA4A"],["Baba de Bruxa","Maionese de alho frito","#CDBF8A"],["Baconnaise","Maionese de bacon","#C98B5A"],["Mostarda com Mel","Mostarda e mel","#E0B000"],["Ketchup Americano","Ketchup","#C0392B"],["Barbecue","Molho barbecue","#6B3A1E"],["Chipotle","Molho chipotle","#8E3B1F"]].forEach(m=>P("molhos",m[0],m[1],3.5,"",{cor:m[2],em:"🥣"}));
+const BEB=[["Caçulinha Coca-Cola 200ml","200ml",3,"#C8102E"],["Caçulinha Fanta Laranja 200ml","200ml",3,"#FF8A00"],["Caçulinha Guaraná 200ml","200ml",3,"#1E8E3E"],["Coca-Cola lata 350ml","350ml",6,"#C8102E"],["Coca-Cola Zero lata 350ml","350ml",6,"#3a3a3a"],["Guaraná Antarctica lata 350ml","350ml",6,"#1E8E3E"],["Sprite lata 350ml","350ml",6,"#6BBF2A"],["Fanta Laranja lata 350ml","350ml",6,"#FF8A00"],["Fanta Uva lata 350ml","350ml",6,"#6A2C91"],["Coca-Cola 600ml","600ml",8,"#C8102E"],["Coca-Cola Zero 600ml","600ml",8,"#3a3a3a"],["Fanta Laranja 600ml","600ml",8,"#FF8A00"],["Sprite 600ml","600ml",8,"#6BBF2A"],["Guaraná Antarctica 600ml","600ml",8,"#1E8E3E"],["Coca-Cola Original 1,5L","1,5L",12,"#C8102E"],["Coca-Cola Zero 1,5L","1,5L",12,"#3a3a3a"],["Fanta Laranja 1,5L","1,5L",12,"#FF8A00",1],["Suco Del Valle Uva 290ml","290ml",7,"#6A2C91"],["Suco Del Valle Pêssego 290ml","290ml",7,"#F4A261"],["Suco Del Valle Goiaba 290ml","290ml",7,"#E5637A"],["Suco Del Valle Manga 290ml","290ml",7,"#F2B01E"],["Suco Del Valle Maracujá 290ml","290ml",7,"#E8C41C"]];
+BEB.forEach(b=>P("bebidas",b[0],b[1],b[2],"",Object.assign({cor:b[3],em:/Suco/.test(b[0])?"🧃":"🥤"},b[4]?{off:1}:{})));
 
 const ADIC=[["SEM COMPLEMENTOS",0,0,1],["+ carne 160g (no lanche)",10],["Frango (no lanche)",9],["Toscana (no lanche)",9,1],["Carne costela (no lanche)",12],["Bacon (no lanche)",5],["Cebola caramelizada (no lanche)",6],["Barbecue (no lanche)",3.5],["Cheddar (no lanche)",6],["Maionese defumada (no lanche)",3.5],["Maionese verde (no lanche)",3.5],["Baconnaise (no lanche)",3.5],["Ketchup americano (no lanche)",3.5],["Mostarda c/ mel (no lanche)",3.5],["Alface (no lanche)",1.5],["Tomate (no lanche)",1.5],["Cebola roxa (no lanche)",1.5],["Salada coleslaw (no lanche)",6]].map(a=>({n:a[0],p:a[1],off:a[2],ex:a[3]}));
-const MOL=[["*Sem molho à parte*",0,1],["Maionese defumada (à parte)",3.5],["Maionese verde (à parte)",3.5],["Baconnaise (à parte)",3.5],["Ketchup americano (à parte)",3.5],["Barbecue (à parte)",3.5],["Mostarda c/ mel (à parte)",3.5],["Baba de bruxa (à parte)",3.5],["Cebola crispy (à parte)",4]].map(a=>({n:a[0],p:a[1],ex:a[2]}));
-const PTS=["MAL PASSADA","AO PONTO","BEM PASSADA"].map(n=>({n,p:0}));
+const MOL=[["Sem molho à parte",0,1],["Maionese defumada (à parte)",3.5],["Maionese verde (à parte)",3.5],["Baconnaise (à parte)",3.5],["Ketchup americano (à parte)",3.5],["Barbecue (à parte)",3.5],["Mostarda c/ mel (à parte)",3.5],["Baba de bruxa (à parte)",3.5],["Cebola crispy (à parte)",4]].map(a=>({n:a[0],p:a[1],ex:a[2]}));
+const PTS=["Mal passada","Ao ponto","Bem passada"].map(n=>({n,p:0}));
 function grupos(p){
   if(p.cat!=="hamburgueres"&&p.cat!=="destaques")return[];
   const g=[{k:"ad",t:"Adicionais",min:1,max:5,o:ADIC}];
@@ -222,7 +222,11 @@ function grupos(p){
 }
 
 let carrinho=[],cur=null,sel={},cq=1,tipo="retirada",catAtual="destaques";
-function toast(m){const t=$("#toast");t.textContent=m;t.style.display="block";clearTimeout(t._t);t._t=setTimeout(()=>t.style.display="none",2400)}
+try{carrinho=JSON.parse(localStorage.getItem("magoss-cart")||"[]")}catch(e){}
+function toast(m){const t=$("#toast");t.textContent=m;t.style.display="block";clearTimeout(t._t);t._t=setTimeout(()=>t.style.display="none",2600)}
+function foto(i,cls){
+  return '<div class="'+cls+'"'+(i.cor?' style="--c:'+i.cor+'"':'')+'>'+(i.em||"🍔")+(i.img?'<img loading="lazy" src="'+i.img+'" alt="'+i.nome+'" onerror="this.remove()">':'')+'</div>';
+}
 
 /* LISTA */
 function render(){
@@ -231,40 +235,50 @@ function render(){
     const l=itens.filter(i=>i.cat===k&&(!q||(i.nome+" "+i.desc).toLowerCase().includes(q)));
     if(!l.length)return;
     h+='<section class="cat" id="s-'+k+'"><h2>'+nome+'</h2>'+l.map(i=>
-      '<div class="card'+(i.off?' off':'')+'" onclick="abrir('+i.id+')">'+(i.off?'<div class="rib">Esgotado</div>':'')+
+      '<button class="card'+(i.off?' off':'')+'" onclick="abrir('+i.id+')"'+(i.off?' aria-disabled="true"':'')+'>'+(i.off?'<span class="off-b">Esgotado</span>':'')+
       '<div class="in">'+(i.tag?'<span class="tag '+(i.tag==="MAIS PEDIDO"?'m':'n')+'">'+(i.tag==="MAIS PEDIDO"?"Mais pedido":"Novidade")+'</span>':'')+
-      '<h3>'+i.nome+'</h3><p>'+i.desc+'</p><div class="pr">'+(i.ap?'A partir de ':'')+fmt(i.preco)+'</div></div>'+
-      '<img loading="lazy" src="'+i.img+'" alt=""></div>').join("")+'</section>';
+      '<h3>'+i.nome+'</h3><p>'+i.desc+'</p><div class="pr">'+(i.ap?'<small>a partir de </small>':'')+fmt(i.preco)+'</div></div>'+
+      (i.img||i.cor?foto(i,"ph"):'')+'</button>').join("")+'</section>';
   });
-  $("#lista").innerHTML=h||'<div class="empty">Nenhum item encontrado para essa busca.</div>';
-  $("#menu").innerHTML=CATS.map(([k,n])=>'<button data-k="'+k+'" onclick="irCat(\''+k+'\')">'+n+'</button>').join("");
-  marcaMenu();
+  $("#lista").innerHTML=h||'<div class="empty">Nenhum item encontrado.<br>Tente outro nome.</div>';
+  $("#rail").innerHTML='<button class="sb" onclick="toggleSearch()" aria-label="Buscar">🔍</button>'+CATS.map(([k,n])=>'<button data-k="'+k+'" onclick="irCat(\''+k+'\')">'+n+'</button>').join("");
+  marca();
 }
-function marcaMenu(){document.querySelectorAll("#menu button").forEach(b=>b.classList.toggle("on",b.dataset.k===catAtual));$("#catlabel").textContent=(CATS.find(c=>c[0]===catAtual)||CATS[0])[1]}
-function toggleMenu(){$("#menu").classList.toggle("on")}
+function marca(){
+  document.querySelectorAll("#rail [data-k]").forEach(b=>{const on=b.dataset.k===catAtual;b.classList.toggle("on",on);if(on&&!b._s){b._s=1}});
+  const b=$('#rail [data-k="'+catAtual+'"]');if(b)$("#rail").scrollTo({left:b.offsetLeft-70,behavior:"smooth"});
+}
 function toggleSearch(){const s=$("#search");s.classList.toggle("on");if(s.classList.contains("on"))$("#q").focus();else{$("#q").value="";render()}}
-function irCat(k){$("#menu").classList.remove("on");const el=$("#s-"+k);if(el)el.scrollIntoView({behavior:"smooth"})}
+function irCat(k){const el=$("#s-"+k);if(el)el.scrollIntoView({behavior:"smooth"})}
 function goHome(){window.scrollTo({top:0,behavior:"smooth"});navOn("n-home")}
 function goPromo(){irCat("combos");navOn("n-promo")}
 function navOn(id){document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("on",b.id===id))}
+let tick=0;
 window.addEventListener("scroll",()=>{
-  let a=CATS[0][0];
-  CATS.forEach(([k])=>{const el=$("#s-"+k);if(el&&el.getBoundingClientRect().top<120)a=k});
-  if(a!==catAtual){catAtual=a;marcaMenu()}
+  if(tick)return;tick=requestAnimationFrame(()=>{tick=0;
+    let a=CATS[0][0];CATS.forEach(([k])=>{const el=$("#s-"+k);if(el&&el.getBoundingClientRect().top<150)a=k});
+    if(a!==catAtual){catAtual=a;marca()}
+  });
 },{passive:true});
-document.addEventListener("click",e=>{if(!e.target.closest(".menu")&&!e.target.closest(".catbtn"))$("#menu").classList.remove("on")});
 
-/* SHEETS */
-function openSheet(id){document.querySelectorAll(".sheet").forEach(s=>s.classList.remove("on"));$("#"+id).classList.add("on");$("#"+id).scrollTop=0;document.body.style.overflow="hidden"}
-function closeSheet(id){$("#"+id).classList.remove("on");document.body.style.overflow="";navOn("n-home")}
+/* SHEETS (botão voltar do celular fecha a tela aberta) */
+function openSheet(id){
+  document.querySelectorAll(".sheet").forEach(s=>s.classList.remove("on"));
+  const s=$("#"+id);s.classList.add("on");s.scrollTop=0;document.body.style.overflow="hidden";
+  if(history.state&&history.state.sh)history.replaceState({sh:id},"");else history.pushState({sh:id},"");
+}
+function hideAll(){document.querySelectorAll(".sheet").forEach(s=>s.classList.remove("on"));document.body.style.overflow="";navOn("n-home")}
+function closeSheet(){if(history.state&&history.state.sh)history.back();else hideAll()}
+window.addEventListener("popstate",hideAll);
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&document.querySelector(".sheet.on"))closeSheet()});
 
 /* PRODUTO */
 function abrir(id){
   const p=itens.find(i=>i.id===id);if(p.off){toast("Item esgotado no momento");return}
-  cur=p;sel={};cq=1;
-  grupos(p).forEach(g=>sel[g.k]=new Set());
-  $("#p-titulo").textContent=p.nome;$("#p-img").src=p.img;$("#p-nome").textContent=p.nome;$("#p-desc").textContent=p.desc;
+  cur=p;sel={};cq=1;grupos(p).forEach(g=>sel[g.k]=new Set());
+  $("#p-titulo").textContent=p.nome;$("#p-nome").textContent=p.nome;$("#p-desc").textContent=p.desc;
   $("#p-preco").textContent=(p.ap?"A partir de ":"")+fmt(p.preco);$("#p-obs").value="";$("#p-cnt").textContent="0 / 140";$("#p-qtd").textContent="1";
+  const hi=$("#p-img");hi.style.setProperty("--c",p.cor||"#3a2f68");hi.innerHTML=(p.em||"🍔")+(p.img?'<img src="'+p.img+'" alt="'+p.nome+'" onerror="this.remove()">':'');
   renderGrupos();openSheet("sh-prod");
 }
 function renderGrupos(erro){
@@ -273,8 +287,8 @@ function renderGrupos(erro){
     return '<div class="gh'+(erro===g.k?' err':'')+'" id="g-'+g.k+'"><div><b>'+g.t+'</b><small>Escolha '+(g.max===1?'1 opção':'de 1 a '+g.max+' opções')+'</small></div><div><span class="pill'+(ok?' ok':'')+'">'+s.size+' / '+g.max+'</span><span class="pill">OBRIGATÓRIO</span></div></div>'+
     g.o.map((o,i)=>{
       const on=s.has(i);
-      const ctl=g.max===1?'<div class="rd'+(on?' on':'')+'"></div>':(on?'<div class="ck">✓</div>':'<div class="pl">+</div>');
-      return '<div class="opt'+(o.off?' off':'')+'" onclick="pick(\''+g.k+'\','+i+')"><div>'+o.n+(o.p?'<small>+ '+fmt(o.p)+'</small>':'')+(o.off?'<small>EM FALTA</small>':'')+'</div>'+ctl+'</div>';
+      const ctl=g.max===1?'<span class="rd'+(on?' on':'')+'"></span>':(on?'<span class="ck">✓</span>':'<span class="pl">+</span>');
+      return '<button class="opt" '+(o.off?'disabled ':'')+'onclick="pick(\''+g.k+'\','+i+')"><span>'+o.n+(o.p?'<small>+ '+fmt(o.p)+'</small>':'')+(o.off?'<small>Em falta</small>':'')+'</span>'+ctl+'</button>';
     }).join("");
   }).join("");
   upTotal();
@@ -296,40 +310,28 @@ function qty(d){cq=Math.max(1,cq+d);$("#p-qtd").textContent=cq;upTotal()}
 function addCart(){
   const gs=grupos(cur);
   for(const g of gs){if(sel[g.k].size<g.min){renderGrupos(g.k);toast("Escolha uma opção em "+g.t);$("#g-"+g.k).scrollIntoView({behavior:"smooth",block:"center"});return}}
-  const det=gs.map(g=>[...sel[g.k]].map(i=>g.o[i].n).filter(n=>!/^\*?SEM|^\*Sem/i.test(n)).join(", ")).filter(Boolean);
-  carrinho.push({nome:cur.nome,det,obs:$("#p-obs").value.trim(),un:unit(),q:cq});
-  closeSheet("sh-prod");badge();toast(cq+"x "+cur.nome+" adicionado");
+  const det=gs.map(g=>[...sel[g.k]].filter(i=>!g.o[i].ex).map(i=>g.o[i].n).join(", ")).filter(Boolean);
+  const l={nome:cur.nome,det,obs:$("#p-obs").value.trim(),un:unit(),q:cq};
+  const igual=carrinho.find(x=>x.nome===l.nome&&x.un===l.un&&x.obs===l.obs&&x.det.join("|")===l.det.join("|"));
+  if(igual)igual.q+=l.q;else carrinho.push(l);
+  closeSheet();badge();toast(l.q+"x "+l.nome+" adicionado ao pedido");
 }
 
 /* CARRINHO */
-/* HORÁRIO — ajuste ABRE e FECHA (hora cheia, horário de São Paulo) */
-const ABRE=18,FECHA=23;
-function aberto(){
-  const h=+new Intl.DateTimeFormat("pt-BR",{hour:"numeric",hour12:false,timeZone:"America/Sao_Paulo"}).format(new Date())%24;
-  return ABRE<FECHA?(h>=ABRE&&h<FECHA):(h>=ABRE||h<FECHA);
-}
-function status(){
-  const a=aberto(),s=$("#status"),av=$("#aviso");
-  s.textContent=a?"● Aberto até às "+FECHA+"h00":"● Fechado agora • abre às "+ABRE+"h00";
-  s.className=a?"ab":"fe";
-  av.textContent="Estamos fechados agora. Você pode montar o pedido, mas só consegue enviar a partir das "+ABRE+"h00.";
-  av.classList.toggle("on",!a);
-}
 function badge(){
   const q=carrinho.reduce((s,l)=>s+l.q,0),t=carrinho.reduce((s,l)=>s+l.un*l.q,0),b=$("#badge");
   b.textContent=q;b.style.display=q?"inline-block":"none";
-  $("#cbar").classList.toggle("on",q>0);
-  $("#cb-q").textContent=q+(q===1?" item":" itens");$("#cb-t").textContent=fmt(t);
-  document.body.style.paddingBottom=q?"140px":"84px";
+  $("#cbar").classList.toggle("on",q>0);$("#cb-q").textContent=q+(q===1?" item":" itens");$("#cb-t").textContent=fmt(t);
+  document.body.style.paddingBottom=q?"150px":"90px";
+  try{localStorage.setItem("magoss-cart",JSON.stringify(carrinho))}catch(e){}
 }
 function openCart(){navOn("n-ped");renderCart();openSheet("sh-cart")}
 function renderCart(){
   $("#c-itens").innerHTML=carrinho.length?carrinho.map((l,i)=>'<div class="ln"><div><b>'+l.q+'x '+l.nome+'</b>'+(l.det.length?'<small>'+l.det.join(" • ")+'</small>':'')+(l.obs?'<small>Obs: '+l.obs+'</small>':'')+
-    '<div class="qt"><button onclick="chg('+i+',-1)">−</button><b>'+l.q+'</b><button onclick="chg('+i+',1)">+</button></div><button class="rm" onclick="del('+i+')">Remover</button></div><b>'+fmt(l.un*l.q)+'</b></div>').join(""):'<div class="empty">Seu carrinho está vazio.<br>Escolha um item no cardápio.</div>';
+    '<div><span class="qt"><button onclick="chg('+i+',-1)" aria-label="Diminuir">−</button><b>'+l.q+'</b><button onclick="chg('+i+',1)" aria-label="Aumentar">+</button></span><button class="rm" onclick="chg('+i+',-99)">Remover</button></div></div><b>'+fmt(l.un*l.q)+'</b></div>').join(""):'<div class="empty">Seu pedido está vazio.<br>Escolha um item no cardápio.</div>';
   $("#c-total").textContent=fmt(carrinho.reduce((s,l)=>s+l.un*l.q,0));
 }
 function chg(i,d){carrinho[i].q+=d;if(carrinho[i].q<1)carrinho.splice(i,1);badge();renderCart()}
-function del(i){carrinho.splice(i,1);badge();renderCart()}
 function setTipo(t){tipo=t;$("#t-ret").classList.toggle("on",t==="retirada");$("#t-ent").classList.toggle("on",t==="entrega");$("#c-end").style.display=t==="entrega"?"block":"none"}
 async function buscaCEP(){
   const el=$("#c-cep"),c=el.value.replace(/\D/g,"");if(c.length!==8)return;
@@ -338,22 +340,37 @@ async function buscaCEP(){
 }
 function enviar(){
   ["nome","cep","end","num"].forEach(k=>$("#e-"+k).style.display="none");
-  if(!carrinho.length){toast("Seu carrinho está vazio");return}
+  if(!carrinho.length){toast("Seu pedido está vazio");return}
   if(!aberto()){toast("Loja fechada agora. Abrimos às "+ABRE+"h00");return}
   const nome=$("#c-nome").value.trim();
-  if(!nome){$("#e-nome").style.display="block";return}
+  if(!nome){$("#e-nome").style.display="block";$("#c-nome").focus();return}
   const cep=$("#c-cep").value,end=$("#c-endereco").value.trim(),num=$("#c-num").value.trim();
   if(tipo==="entrega"){
-    if(cep.replace(/\D/g,"").length!==8){$("#e-cep").style.display="block";return}
-    if(!end){$("#e-end").style.display="block";return}
-    if(!num){$("#e-num").style.display="block";return}
+    if(cep.replace(/\D/g,"").length!==8){$("#e-cep").style.display="block";$("#c-cep").focus();return}
+    if(!end){$("#e-end").style.display="block";$("#c-endereco").focus();return}
+    if(!num){$("#e-num").style.display="block";$("#c-num").focus();return}
   }
   let tot=0,m="Olá, Magoss Burger! Quero fazer um pedido:\n\n";
   carrinho.forEach(l=>{tot+=l.un*l.q;m+=l.q+"x "+l.nome+" - "+fmt(l.un*l.q)+"\n"+(l.det.length?"   "+l.det.join(" | ")+"\n":"")+(l.obs?"   Obs: "+l.obs+"\n":"")});
-  m+="\nTotal: "+fmt(tot)+"\nPagamento: "+$("#c-pag").value+"\n\n";
+  const pag=$("#c-pag").value,tr=$("#c-troco").value.trim();
+  m+="\nTotal: "+fmt(tot)+"\nPagamento: "+pag+(pag==="Dinheiro"&&tr?" (troco para R$ "+tr+")":"")+"\n\n";
   m+=tipo==="retirada"?"RETIRADA\nNome: "+nome:"ENTREGA\nNome: "+nome+"\nCEP: "+cep+"\nEndereço: "+end+", "+num+"\n(Confirmar taxa de entrega)";
   const o=$("#c-obs").value.trim();if(o)m+="\nObs: "+o;
   window.open("https://wa.me/"+NUMERO+"?text="+encodeURIComponent(m),"_blank");
+}
+
+/* HORÁRIO */
+function aberto(){
+  const h=+new Intl.DateTimeFormat("pt-BR",{hour:"numeric",hour12:false,timeZone:"America/Sao_Paulo"}).format(new Date())%24;
+  return ABRE<FECHA?(h>=ABRE&&h<FECHA):(h>=ABRE||h<FECHA);
+}
+function status(){
+  const a=aberto(),s=$("#status"),av=$("#aviso");
+  s.textContent=a?"Aberto até às "+FECHA+"h00":"Fechado agora • abre às "+ABRE+"h00";
+  s.className="chip "+(a?"ab":"fe");
+  av.textContent="Estamos fechados agora. Você pode montar o pedido e enviar a partir das "+ABRE+"h00.";
+  av.classList.toggle("on",!a);
+  $("#pf-h").textContent="🕒 Funcionamento: "+ABRE+"h00 às "+FECHA+"h00";
 }
 render();badge();status();setInterval(status,60000);
 </script>
