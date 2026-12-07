@@ -3,43 +3,84 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Magoss Burger — Cardápio</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<title>Magoss Burger — Navegue Pelo Sabor</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=Bebas+Neue&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-body{background:#F6F6F6;font-family:'Inter',Arial,sans-serif;color:#111;padding-bottom:90px}
-.topo{background:#fff;padding:14px;border-bottom:1px solid #eee}
-.topo h1{font-size:22px}
-.topo h1 span{color:#EAB308}
-.topo p{font-size:11px;color:#666;margin-top:2px}
-.status{display:inline-block;font-size:11px;font-weight:800;padding:6px 10px;border-radius:100px;background:#DCFCE7;color:#166534;margin-top:8px}
-.status.fechado{background:#FEE2E2;color:#991B1B}
-.capa{height:170px;background:url('https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=900') center/cover}
-.info{background:#fff;padding:14px;font-size:12.5px;line-height:1.6;color:#555}
-.info b{color:#111}
+:root{--gold:#FFC107;--gold2:#FF8A00;--navy:#0A1628;--card:#111E33;--line:#1E2F4D}
+body{background:#070D1A;color:#fff;font-family:'Inter',Arial,sans-serif;padding-bottom:95px;overflow-x:hidden}
+.bebas{font-family:'Bebas Neue',sans-serif;letter-spacing:1px}
+/* TOPO */
+.topo{background:rgba(7,13,26,.92);backdrop-filter:blur(10px);padding:12px 14px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:40;border-bottom:1px solid var(--line)}
+.topo h1{font-family:'Bebas Neue',sans-serif;font-size:26px;letter-spacing:1.5px}
+.topo h1 span{color:var(--gold)}
+.topo p{font-size:11px;color:#94A3B8}
+.status{font-size:11px;font-weight:800;padding:7px 11px;border-radius:100px;background:#16A34A;white-space:nowrap;animation:pulse 1.8s infinite}
+.status.fechado{background:#DC2626;animation:none}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(22,163,74,.6)}70%{box-shadow:0 0 0 8px rgba(22,163,74,0)}100%{box-shadow:0 0 0 0 rgba(22,163,74,0)}}
+/* HERO */
+.hero{position:relative;min-height:380px;background:linear-gradient(180deg,rgba(7,13,26,.1),rgba(7,13,26,.95)),url('https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=1100') center/cover;display:flex;align-items:flex-end;overflow:hidden}
+.hero::before{content:"⚓";position:absolute;right:18px;top:18px;font-size:70px;opacity:.9;animation:flutuar 3s ease-in-out infinite;z-index:2}
+.hero::after{content:"🌊🌊🌊";position:absolute;bottom:-8px;left:0;right:0;font-size:28px;white-space:nowrap;animation:onda 6s linear infinite;opacity:.9}
+@keyframes flutuar{0%,100%{transform:translateY(0) rotate(-5deg)}50%{transform:translateY(-12px) rotate(5deg)}}
+@keyframes onda{0%{transform:translateX(0)}100%{transform:translateX(-60px)}}
+.hero-inner{padding:24px 16px 42px;width:100%;max-width:720px;margin:0 auto;position:relative;z-index:3}
+.badge{display:inline-block;background:var(--gold);color:#111;font-size:11px;font-weight:800;padding:7px 12px;border-radius:100px;animation:entrada .6s ease}
+@keyframes entrada{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.hero h1{font-family:'Bebas Neue',sans-serif;font-size:68px;line-height:.85;margin:12px 0 8px;text-shadow:0 4px 20px rgba(0,0,0,.6)}
+.hero h1 span{color:var(--gold)}
+.hero p{color:#E2E8F0;font-size:14px;line-height:1.55;max-width:400px}
+.hero-btns{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
+.hero-btns a{padding:13px 19px;border-radius:100px;font-weight:800;font-size:13px;text-decoration:none;transition:.2s}
+.btn-ouro{background:var(--gold);color:#111}
+.btn-ouro:hover{transform:scale(1.04)}
+.btn-branco{background:#fff;color:#111}
+/* FAIXA */
+.faixa{background:linear-gradient(90deg,#FFC107,#FF8A00,#FFC107);background-size:200% 100%;animation:brilho 3s linear infinite;color:#111;text-align:center;padding:11px;font-size:12.5px;font-weight:800}
+@keyframes brilho{0%{background-position:0% 0}100%{background-position:200% 0}}
+.info-row{display:flex;gap:8px;padding:12px 14px;overflow-x:auto;scrollbar-width:none;background:#0A1628;border-bottom:1px solid var(--line)}
+.info-row::-webkit-scrollbar{display:none}
+.info-row span{white-space:nowrap;font-size:11.5px;font-weight:700;background:#111E33;border:1px solid var(--line);padding:8px 11px;border-radius:100px}
+/* BUSCA + CATS */
 .busca{padding:12px 14px}
-.busca input{width:100%;padding:12px 14px;border-radius:12px;border:1px solid #ddd;background:#fff;font-size:14px}
+.busca input{width:100%;padding:13px 14px;border-radius:100px;border:1.5px solid var(--line);background:#111E33;color:#fff;font-size:14px;outline:none}
+.busca input:focus{border-color:var(--gold)}
+.busca input::placeholder{color:#94A3B8}
 .cats{display:flex;gap:8px;overflow-x:auto;padding:0 14px 12px;scrollbar-width:none}
 .cats::-webkit-scrollbar{display:none}
-.cat{white-space:nowrap;padding:9px 15px;border-radius:100px;border:1px solid #ddd;background:#fff;font-size:12.5px;font-weight:700;cursor:pointer;flex-shrink:0}
-.cat.ativo{background:#111;color:#fff;border-color:#111}
-.wrap{max-width:680px;margin:0 auto;padding:0 14px}
-.titulo{font-size:18px;margin:18px 0 4px}
-.sub{font-size:12.5px;color:#666;margin-bottom:12px}
-.item{background:#fff;border-radius:14px;padding:12px;display:flex;gap:12px;margin-bottom:10px;border:1px solid #eee}
-.item img{width:88px;height:88px;object-fit:cover;border-radius:10px;flex-shrink:0;background:#eee}
+.cat{white-space:nowrap;padding:10px 16px;border-radius:100px;border:1.5px solid var(--line);background:#111E33;color:#fff;font-size:12.5px;font-weight:700;cursor:pointer;flex-shrink:0;transition:.2s}
+.cat.ativo{background:var(--gold);color:#111;border-color:var(--gold);transform:scale(1.05)}
+.wrap{max-width:720px;margin:0 auto;padding:0 14px}
+.titulo{font-family:'Bebas Neue',sans-serif;font-size:28px;letter-spacing:1px;margin:22px 0 4px}
+.titulo span{color:var(--gold)}
+.sub{font-size:12.5px;color:#94A3B8;margin-bottom:12px}
+/* ITEM */
+.item{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:13px;display:flex;gap:13px;margin-bottom:12px;transition:.25s;animation:entrada .5s ease}
+.item:hover{transform:translateY(-2px);border-color:var(--gold);box-shadow:0 10px 30px rgba(255,193,7,.15)}
+.item img{width:96px;height:96px;object-fit:cover;border-radius:14px;flex-shrink:0}
 .item-info{flex:1;min-width:0}
-.item-info h3{font-size:15px;line-height:1.3}
-.item-info p{font-size:12.5px;color:#666;line-height:1.5;margin-top:4px}
-.item-bottom{display:flex;justify-content:space-between;align-items:center;margin-top:10px;gap:10px}
-.preco{font-size:15.5px;font-weight:800}
-.btn-add{background:#111;color:#fff;border:0;padding:9px 15px;border-radius:100px;font-weight:800;font-size:12px;cursor:pointer;white-space:nowrap}
-.tag{font-size:10px;font-weight:800;background:#FEF3C7;color:#92400E;padding:3px 7px;border-radius:100px;display:inline-block;margin-bottom:5px}
-.barra{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid #eee;padding:12px 14px;display:none;z-index:40}
-.barra button{width:100%;background:#25D366;color:#fff;border:0;padding:14px;border-radius:12px;font-weight:800;font-size:15px;display:flex;justify-content:space-between;cursor:pointer}
-.modal{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:50;display:none}
+.item-info h3{font-size:16.5px;line-height:1.3}
+.item-info p{font-size:12.5px;color:#94A3B8;line-height:1.5;margin-top:4px}
+.item-bottom{display:flex;justify-content:space-between;align-items:center;margin-top:11px;gap:10px}
+.preco{font-size:17px;font-weight:800;color:var(--gold)}
+.btn-add{background:var(--gold);color:#111;border:0;padding:10px 16px;border-radius:100px;font-weight:800;font-size:12.5px;cursor:pointer;transition:.2s;white-space:nowrap}
+.btn-add:active{transform:scale(.92)}
+.tag{font-size:10px;font-weight:800;background:var(--gold);color:#111;padding:3px 8px;border-radius:100px;display:inline-block;margin-bottom:6px}
+.tag.vermelho{background:#EF4444;color:#fff}
+/* LEME */
+.leme{background:linear-gradient(135deg,#111E33,#1E3A5F);border:1px solid var(--gold);border-radius:22px;padding:20px;text-align:center;margin-top:22px;position:relative;overflow:hidden}
+.leme::before{content:"⚓";position:absolute;font-size:90px;right:-10px;bottom:-20px;opacity:.15;animation:flutuar 4s ease-in-out infinite}
+.leme h3{font-family:'Bebas Neue',sans-serif;font-size:28px;letter-spacing:1px;color:var(--gold)}
+.leme p{font-size:13px;color:#CBD5E1;line-height:1.6;margin-top:8px;position:relative;z-index:1}
+.leme a{display:inline-block;margin-top:14px;background:var(--gold);color:#111;padding:12px 20px;border-radius:100px;font-weight:800;font-size:13px;text-decoration:none;position:relative;z-index:1}
+.info-final{background:#111E33;border:1px solid var(--line);border-radius:18px;padding:16px;font-size:12.5px;color:#94A3B8;line-height:1.75;margin-top:16px}
+.info-final b{color:#fff}
+/* CARRINHO */
+.barra{position:fixed;bottom:0;left:0;right:0;background:#0A1628;border-top:1px solid var(--line);padding:12px 14px;z-index:40;display:none}
+.barra button{width:100%;background:#25D366;color:#fff;border:0;padding:14px 16px;border-radius:14px;font-weight:800;font-size:15px;cursor:pointer;display:flex;justify-content:space-between}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:50;display:none}
 .modal.aberto{display:block}
-.modal-box{background:#fff;width:100%;max-width:560px;margin:0 auto;max-height:100vh;overflow:auto;padding:18px;padding-bottom:30px;min-height:100vh}
+.modal-box{background:#fff;color:#111;width:100%;max-width:560px;margin:0 auto;max-height:100vh;overflow:auto;padding:18px;padding-bottom:30px;min-height:100vh;border-radius:20px 20px 0 0}
 .modal-box label{font-size:11px;font-weight:800;text-transform:uppercase;display:block;margin-top:14px}
 .modal-box input,.modal-box select,.modal-box textarea{width:100%;padding:12px;border-radius:10px;border:1px solid #ddd;margin-top:6px;font-size:14px}
 .opcoes{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
@@ -53,20 +94,52 @@ body{background:#F6F6F6;font-family:'Inter',Arial,sans-serif;color:#111;padding-
 </style>
 </head>
 <body>
-<div class="topo"><h1>MAGOSS <span>BURGER</span></h1><p>R. do Cobre, 157 • São Paulo - SP • (11) 98623-9744</p><div id="status" class="status">● ABERTO</div></div>
-<div class="capa"></div>
-<div class="info"><b>📍 Endereço:</b> R. do Cobre, 157 — São Paulo, SP<br><b>⏰ Horários:</b> Dom 18h às 23h30 • Seg, Qua a Sáb 18h às 00h • Sex e Sáb até 00h30<br><b>💳 Pagamento:</b> Pix, Cartão, Dinheiro • <b>⚓</b> Navegue pelo sabor</div>
-<div class="busca"><input id="busca" placeholder="Buscar no cardápio..." oninput="render()"></div>
+<div class="topo"><div><h1>MAGOSS <span>BURGER</span></h1><p>R. do Cobre, 157 • São Paulo - SP</p></div><div id="status" class="status">● ABERTO</div></div>
+
+<div class="hero">
+<div class="hero-inner">
+<span class="badge">⚓ NAVEGUE PELO SABOR</span>
+<h1>MAGOSS<br><span>BURGER</span></h1>
+<p>Burger artesanal, carne suculenta e nossa Mastronese. Tome o leme do sabor e monte o seu.</p>
+<div class="hero-btns"><a class="btn-ouro" href="#cardapio">🛒 Pedir agora →</a><a class="btn-branco" href="https://www.instagram.com/magossburger">📸 Instagram</a></div>
+</div>
+</div>
+
+<div class="faixa">🔥 HOJE: PEÇA O COMANDANTE - O MAIS PEDIDO DA TRIPULAÇÃO ⚓</div>
+<div class="info-row"><span>📍 R. do Cobre, 157 - SP</span><span>⏰ Hoje até 00:00</span><span>💳 Pix • Cartão • Dinheiro</span><span>🛵 Delivery • 🏃 Retirada</span></div>
+
+<div class="busca"><input id="busca" placeholder="Buscar... ex: comandante, costela, crispy, pororoca" oninput="render()"></div>
 <div class="cats">
 <button class="cat ativo" onclick="setCat('todos',this)">Todos</button>
 <button class="cat" onclick="setCat('burgers',this)">🍔 Burgers</button>
 <button class="cat" onclick="setCat('monte',this)">⚓ Monte o seu</button>
 </div>
-<div class="wrap">
-<h2 class="titulo">🍔 Burgers</h2><p class="sub">Todos com carne artesanal e nossa Mastronese</p><div id="lista-burgers"></div>
-<h2 class="titulo">⚓ Monte o seu</h2><p class="sub">Tome o leme do sabor e crie o seu burger exclusivo</p><div id="lista-monte"></div>
-<div style="background:#fff;border:1px solid #eee;border-radius:14px;padding:14px;font-size:12.5px;color:#666;line-height:1.6;margin-top:16px"><b style="color:#111">Sobre o Leme:</b> Tome o leme do sabor: escolha a base e navegue pelos acompanhamentos e molhos para criar o seu burger exclusivo.</div>
+
+<div class="wrap" id="cardapio">
+<h2 class="titulo">🍔 BURGERS <span>• TRIPULAÇÃO MAGOSS</span></h2>
+<p class="sub">Todos com carne artesanal e nossa Mastronese. Escolha o seu e navegue.</p>
+<div id="lista-burgers"></div>
+
+<h2 class="titulo">⚓ MONTE O SEU <span>• LEME</span></h2>
+<p class="sub">Tome o leme do sabor: escolha a base e navegue pelos acompanhamentos e molhos para criar o seu burger exclusivo.</p>
+<div id="lista-monte"></div>
+
+<div class="leme">
+<h3>TOME O LEME DO SABOR</h3>
+<p>Escolha a base e navegue pelos acompanhamentos e molhos para criar o seu burger exclusivo. Só na Magoss.</p>
+<a href="#cardapio">⚓ Montar o meu burger →</a>
 </div>
+
+<div class="info-final">
+<b>📍 Endereço:</b> R. do Cobre, 157 — São Paulo, SP<br>
+<b>📞 Telefone:</b> (11) 98623-9744<br>
+<b>⏰ Horários:</b> Dom 18h às 23h30 • Seg, Qua a Sáb 18h às 00h • Sex e Sáb até 00h30<br>
+<b>💳 Pagamento:</b> Pix, cartão e dinheiro<br>
+<b>⚓ Slogan:</b> Navegue pelo sabor<br><br>
+<a href="https://maps.google.com/?q=Magoss+Burger+R.+do+Cobre+157+Sao+Paulo" style="color:#FFC107;font-weight:800">📍 Como chegar no Maps →</a>
+</div>
+</div>
+
 <div class="barra" id="barra"><button onclick="abrir()"><span id="barra-texto"></span><span id="barra-total"></span></button></div>
 <div class="modal" id="modal"><div class="modal-box">
 <div style="display:flex;justify-content:space-between;align-items:center"><h2>🛒 Seu pedido</h2><button onclick="fechar()" style="border:0;background:#eee;width:32px;height:32px;border-radius:50%;cursor:pointer;font-size:18px">×</button></div>
@@ -91,7 +164,7 @@ const itens = [
 {id:3, cat:'burgers', nome:"Capitão Melt", desc:"Carne, American Cheese, Farofa de Bacon, Molho de Cheddar e nossa Mastronese!", preco:33.90, tag:"", img:"https://images.unsplash.com/photo-1550547660-d9450f859349?w=400"},
 {id:4, cat:'burgers', nome:"Prático Salada", desc:"Carne, American Cheese, Alface, Tomate, Cebola Roxa, Ketchup, Mostarda e nossa Mastronese!", preco:28.90, tag:"", img:"https://images.unsplash.com/photo-1571091718767-18b5b1457add?w=400"},
 {id:5, cat:'burgers', nome:"Marujo", desc:"Carne, American Cheese, Mussarela Empanada, Sweet Chilli e nossa Mastronese!", preco:32.90, tag:"", img:"https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=400"},
-{id:6, cat:'burgers', nome:"Almirante Costela", desc:"Carne, Mussarela, Costela Desfiada, Cebola, Barbecue e nossa Mastronese!", preco:36.90, tag:"", img:"https://images.unsplash.com/photo-1550547660-d9450f859349?w=400"},
+{id:6, cat:'burgers', nome:"Almirante Costela", desc:"Carne, Mussarela, Costela Desfiada, Cebola, Barbecue e nossa Mastronese!", preco:36.90, tag:"PREMIUM", img:"https://images.unsplash.com/photo-1550547660-d9450f859349?w=400"},
 {id:7, cat:'burgers', nome:"Farol Agridoce", desc:"Carne, Catupiry, Geleia de Bacon e nossa Mastronese!", preco:31.90, tag:"", img:"https://images.unsplash.com/photo-1553979459-d2229ba7433b?w=400"},
 {id:8, cat:'burgers', nome:"Pororoca", desc:"Carne, Mussarela derretida, Doce de Leite cremoso, Bacon crocante e nossa Mastronese!", preco:34.90, tag:"", img:"https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=400"},
 {id:9, cat:'monte', nome:"Leme", desc:"Carne, American Cheese e nossa Mastronese! Tome o leme do sabor: escolha a base e navegue pelos acompanhamentos e molhos para criar o seu burger exclusivo.", preco:24.90, tag:"MONTE O SEU", img:"https://images.unsplash.com/photo-1571091718767-18b5b1457add?w=400"},
@@ -103,9 +176,9 @@ function render(){
   function card(p){
     if(catAtual!=='todos' && p.cat!==catAtual) return '';
     if(busca && !(p.nome.toLowerCase().includes(busca) || p.desc.toLowerCase().includes(busca))) return '';
-    return `<div class="item"><img src="${p.img}" loading="lazy"><div class="item-info">${p.tag?`<span class="tag">${p.tag}</span><br>`:''}<h3>${p.nome}</h3><p>${p.desc}</p><div class="item-bottom"><span class="preco">${fmt(p.preco)}</span><button class="btn-add" onclick="add(${p.id})">+ ADICIONAR</button></div></div></div>`;
+    return `<div class="item"><img src="${p.img}" loading="lazy"><div class="item-info">${p.tag?`<span class="tag ${p.tag==='PREMIUM'?'vermelho':''}">${p.tag}</span><br>`:''}<h3>${p.nome}</h3><p>${p.desc}</p><div class="item-bottom"><span class="preco">${fmt(p.preco)}</span><button class="btn-add" onclick="add(${p.id})">+ ADICIONAR</button></div></div></div>`;
   }
-  document.getElementById('lista-burgers').innerHTML=itens.filter(i=>i.cat==='burgers').map(card).join('')||'<p style="color:#666;font-size:13px">Nenhum item encontrado.</p>';
+  document.getElementById('lista-burgers').innerHTML=itens.filter(i=>i.cat==='burgers').map(card).join('')||'<p style="color:#94A3B8;font-size:13px">Nenhum item encontrado.</p>';
   document.getElementById('lista-monte').innerHTML=itens.filter(i=>i.cat==='monte').map(card).join('');
 }
 function setCat(c,el){ catAtual=c; document.querySelectorAll('.cat').forEach(b=>b.classList.remove('ativo')); el.classList.add('ativo'); render(); }
