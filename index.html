@@ -4,63 +4,75 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Magoss Burger — Navegue Pelo Sabor | Peça Online</title>
+<meta name="description" content="Magoss Burger — Burgers artesanais com nossa Mastronese. Comandante, Capitão Melt, Almirante Costela, Pororoca. Peça online, sem taxa. R. do Cobre, 157 - São Paulo.">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=Bebas+Neue&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-body{background:#0E0E0E;color:#fff;font-family:'Inter',Arial,sans-serif;padding-bottom:100px}
+body{background:#0B0B0B;color:#fff;font-family:'Inter',Arial,sans-serif;padding-bottom:100px}
+.bebas{font-family:'Bebas Neue',sans-serif;letter-spacing:1px}
 .topbar{background:#111;color:#fff;padding:11px 14px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:40;border-bottom:1px solid #222}
-.topbar b{font-size:18px;letter-spacing:1px}
+.topbar b{font-size:19px;letter-spacing:1.5px}
 .topbar b span{color:#FFC107}
 .topbar small{font-size:11px;opacity:.8}
 .status{font-size:11px;font-weight:800;padding:7px 11px;border-radius:100px;white-space:nowrap}
 .status.aberto{background:#22C55E;color:#fff}
 .status.fechado{background:#EF4444;color:#fff}
-.hero{position:relative;min-height:380px;background:linear-gradient(180deg,rgba(0,0,0,.2),rgba(0,0,0,.85)),url('https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=1100') center/cover;display:flex;align-items:flex-end}
-.hero-inner{padding:24px 16px 30px;width:100%;max-width:720px;margin:0 auto;position:relative;z-index:2}
+.hero{position:relative;min-height:400px;background:linear-gradient(180deg,rgba(0,0,0,.15),rgba(0,0,0,.88)),url('https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=1100') center/cover;display:flex;align-items:flex-end}
+.hero-inner{padding:26px 16px 32px;width:100%;max-width:720px;margin:0 auto;position:relative;z-index:2}
 .hero-badge{display:inline-block;background:#FFC107;color:#111;font-size:11px;font-weight:800;padding:7px 12px;border-radius:100px}
-.hero h1{font-family:'Bebas Neue',sans-serif;font-size:62px;line-height:.9;color:#fff;margin:12px 0 8px;letter-spacing:1px}
+.hero h1{font-family:'Bebas Neue',sans-serif;font-size:64px;line-height:.88;color:#fff;margin:13px 0 9px;letter-spacing:1px}
 .hero h1 span{color:#FFC107}
-.hero p{color:#E5E7EB;font-size:14.5px;line-height:1.55;max-width:380px}
-.hero-btns{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
-.hero-btns a{padding:12px 18px;border-radius:100px;font-weight:800;font-size:13px;text-decoration:none}
+.hero p{color:#E5E7EB;font-size:14.5px;line-height:1.55;max-width:400px}
+.hero-btns{display:flex;gap:8px;margin-top:18px;flex-wrap:wrap}
+.hero-btns a{padding:13px 19px;border-radius:100px;font-weight:800;font-size:13px;text-decoration:none}
 .btn-pedir{background:#FFC107;color:#111}
 .btn-cardapio{background:#fff;color:#111}
-.logo-float{position:absolute;right:16px;top:16px;width:68px;height:68px;background:#FFC107;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:34px;box-shadow:0 10px 25px rgba(0,0,0,.4);z-index:2}
+.logo-float{position:absolute;right:16px;top:16px;width:70px;height:70px;background:#FFC107;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:34px;box-shadow:0 10px 25px rgba(0,0,0,.4);z-index:2;border:3px solid #fff}
 .faixa{background:#FFC107;color:#111;text-align:center;padding:12px;font-size:12.5px;font-weight:800;line-height:1.4}
 .info-row{display:flex;gap:8px;padding:12px 14px;overflow-x:auto;scrollbar-width:none;background:#111;border-bottom:1px solid #222}
 .info-row::-webkit-scrollbar{display:none}
 .info-row span{white-space:nowrap;font-size:11.5px;font-weight:700;background:#1F1F1F;border:1px solid #2A2A2A;padding:8px 11px;border-radius:100px;color:#E5E7EB}
-.search{position:sticky;top:52px;z-index:30;background:#0E0E0E;padding:10px 14px}
+.search{position:sticky;top:52px;z-index:30;background:#0B0B0B;padding:10px 14px}
 .search input{width:100%;padding:13px 14px 13px 40px;border-radius:100px;border:1.5px solid #2A2A2A;background:#1A1A1A url('data:image/svg+xml;utf8,[STRIPPED]') 13px center no-repeat;font-size:14px;color:#fff}
-.cats{position:sticky;top:110px;z-index:29;background:#0E0E0E;display:flex;gap:8px;overflow-x:auto;padding:6px 14px 10px;scrollbar-width:none}
+.search input::placeholder{color:#9CA3AF}
+.cats{position:sticky;top:110px;z-index:29;background:#0B0B0B;display:flex;gap:8px;overflow-x:auto;padding:6px 14px 10px;scrollbar-width:none}
 .cats::-webkit-scrollbar{display:none}
 .cat{white-space:nowrap;padding:10px 16px;border-radius:100px;border:1.5px solid #2A2A2A;background:#1A1A1A;color:#fff;font-size:12.5px;font-weight:700;cursor:pointer}
 .cat.ativo{background:#FFC107;color:#111;border-color:#FFC107}
 .wrap{max-width:720px;margin:0 auto;padding:0 14px}
-.destaque{background:linear-gradient(135deg,#FFC107,#FF8A00);color:#111;border-radius:22px;padding:18px;margin:8px 0 18px}
-.destaque h3{font-family:'Bebas Neue',sans-serif;font-size:26px;letter-spacing:1px;line-height:1}
-.destaque p{font-size:12.5px;line-height:1.55;margin-top:6px;font-weight:600}
-.destaque-price{display:flex;align-items:center;gap:10px;margin-top:12px}
-.destaque-price b{font-size:22px}
-.destaque-price s{opacity:.6;font-size:13px}
-.btn-destaque{background:#111;color:#fff;border:0;width:100%;padding:13px;border-radius:100px;font-weight:800;margin-top:14px;cursor:pointer;font-size:14px}
-.cat-title{font-size:24px;margin:22px 0 4px;font-family:'Bebas Neue',sans-serif;letter-spacing:1px}
-.cat-title span{font-size:11px;background:#FFC107;color:#111;padding:4px 9px;border-radius:100px;font-weight:800;vertical-align:middle;font-family:'Inter',sans-serif}
-.cat-sub{font-size:12.5px;color:#9CA3AF;margin-bottom:12px}
+.combo{background:linear-gradient(135deg,#FFC107,#FF8A00);color:#111;border-radius:24px;padding:20px;margin:8px 0 18px;position:relative;overflow:hidden}
+.combo h3{font-family:'Bebas Neue',sans-serif;font-size:28px;letter-spacing:1px;line-height:1}
+.combo p{font-size:12.5px;line-height:1.55;margin-top:6px;font-weight:600;max-width:90%}
+.combo-price{display:flex;align-items:center;gap:10px;margin-top:12px}
+.combo-price b{font-size:24px}
+.combo-price s{opacity:.6;font-size:13px}
+.combo-price span{background:#111;color:#fff;font-size:11px;font-weight:800;padding:4px 9px;border-radius:100px}
+.btn-combo{background:#111;color:#fff;border:0;width:100%;padding:14px;border-radius:100px;font-weight:800;margin-top:14px;cursor:pointer;font-size:14px}
+.cat-title{font-size:26px;margin:24px 0 4px;font-family:'Bebas Neue',sans-serif;letter-spacing:1px}
+.cat-title span{font-size:11px;background:#FFC107;color:#111;padding:4px 9px;border-radius:100px;font-weight:800;vertical-align:middle;font-family:'Inter',sans-serif;letter-spacing:0}
+.cat-sub{font-size:12.5px;color:#9CA3AF;margin-bottom:12px;line-height:1.5}
 .item{background:#1A1A1A;border:1px solid #2A2A2A;border-radius:20px;padding:13px;display:flex;gap:13px;margin-bottom:12px}
-.item img{width:96px;height:96px;object-fit:cover;border-radius:14px;flex-shrink:0}
+.item img{width:98px;height:98px;object-fit:cover;border-radius:14px;flex-shrink:0}
 .item-info{flex:1;min-width:0}
-.item-info h3{font-size:16px;line-height:1.3}
+.item-info h3{font-size:16.5px;line-height:1.3}
 .item-info p{font-size:12.5px;color:#9CA3AF;line-height:1.5;margin-top:4px}
 .item-bottom{display:flex;justify-content:space-between;align-items:center;margin-top:11px}
 .preco{font-size:17px;font-weight:800;color:#FFC107}
+.preco small{font-size:11px;color:#6B7280;text-decoration:line-through;margin-left:5px}
 .btn-add{background:#FFC107;color:#111;border:0;padding:10px 17px;border-radius:100px;font-weight:800;font-size:12.5px;cursor:pointer}
 .tag{font-size:10px;font-weight:800;padding:3px 8px;border-radius:100px;display:inline-block;margin-bottom:6px;background:#FFC107;color:#111}
-.lema{background:#1A1A1A;border:1px solid #2A2A2A;border-radius:20px;padding:18px;margin-top:18px;text-align:center}
-.lema h3{font-family:'Bebas Neue',sans-serif;font-size:24px;letter-spacing:1px;color:#FFC107}
+.tag.vermelho{background:#EF4444;color:#fff}
+.tag.verde{background:#22C55E;color:#fff}
+.tag.azul{background:#3B82F6;color:#fff}
+.lema{background:#1A1A1A;border:1px solid #2A2A2A;border-radius:22px;padding:20px;margin-top:20px;text-align:center}
+.lema h3{font-family:'Bebas Neue',sans-serif;font-size:26px;letter-spacing:1px;color:#FFC107}
 .lema p{font-size:13px;color:#D1D5DB;line-height:1.6;margin-top:8px}
-.lema a{display:inline-block;margin-top:12px;background:#FFC107;color:#111;padding:11px 18px;border-radius:100px;font-weight:800;font-size:13px;text-decoration:none}
-.info-final{background:#1A1A1A;border-radius:18px;padding:15px;font-size:12.5px;color:#9CA3AF;line-height:1.7;margin-top:16px}
+.lema a{display:inline-block;margin-top:14px;background:#FFC107;color:#111;padding:12px 20px;border-radius:100px;font-weight:800;font-size:13px;text-decoration:none}
+.prova{background:#1A1A1A;border:1px solid #2A2A2A;border-radius:20px;padding:16px;margin-top:16px}
+.prova h3{font-size:16px}
+.prova p{font-size:13px;color:#9CA3AF;line-height:1.6;margin-top:8px}
+.prova a{display:inline-block;margin-top:12px;background:#FFC107;color:#111;padding:11px 16px;border-radius:100px;font-weight:800;font-size:12.5px;text-decoration:none}
+.info-final{background:#1A1A1A;border-radius:18px;padding:16px;font-size:12.5px;color:#9CA3AF;line-height:1.75;margin-top:16px}
 .info-final b{color:#fff}
 .barra{position:fixed;bottom:0;left:0;right:0;background:#111;border-top:1px solid #2A2A2A;padding:12px 14px;z-index:40;display:none}
 .barra button{width:100%;background:#25D366;color:#fff;border:0;padding:14px 16px;border-radius:14px;font-weight:800;font-size:15px;cursor:pointer;display:flex;justify-content:space-between}
@@ -68,7 +80,7 @@ body{background:#0E0E0E;color:#fff;font-family:'Inter',Arial,sans-serif;padding-
 .modal.aberto{display:flex}
 .modal-box{background:#fff;color:#111;width:100%;max-width:560px;max-height:92vh;overflow:auto;border-radius:22px 22px 0 0;padding:18px;padding-bottom:30px}
 .modal-box h2{font-size:20px}
-.modal-box label{font-size:11px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;color:#111;display:block;margin-top:16px}
+.modal-box label{font-size:11px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;display:block;margin-top:16px}
 .modal-box input,.modal-box select,.modal-box textarea{width:100%;padding:13px;border-radius:12px;border:1.5px solid #E5E7EB;margin-top:7px;font-size:14px;font-family:inherit}
 .opcoes{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
 .opcao{border:2px solid #E5E7EB;border-radius:14px;padding:13px;text-align:center;cursor:pointer}
@@ -90,6 +102,7 @@ body{background:#0E0E0E;color:#fff;font-family:'Inter',Arial,sans-serif;padding-
 </head>
 <body>
 <div class="topbar"><div><b>MAGOSS <span>BURGER</span></b><br><small>R. do Cobre, 157 • São Paulo - SP</small></div><div id="status-loja" class="status aberto">● ABERTO</div></div>
+
 <div class="hero">
 <div class="logo-float">⚓</div>
 <div class="hero-inner">
@@ -99,9 +112,11 @@ body{background:#0E0E0E;color:#fff;font-family:'Inter',Arial,sans-serif;padding-
 <div class="hero-btns"><a class="btn-pedir" href="#cardapio">🛒 Pedir agora →</a><a class="btn-cardapio" href="https://www.instagram.com/magossburger">📸 Instagram</a></div>
 </div>
 </div>
-<div class="faixa">🔥 HOJE: COMANDANTE + BATATA + REFRI — COMBO DO CAPITÃO POR R$ 39,90</div>
+
+<div class="faixa">🔥 HOJE: COMBO DO CAPITÃO — COMANDANTE + BATATA + REFRI POR R$ 39,90</div>
 <div class="info-row"><span>📍 R. do Cobre, 157 - SP</span><span>⏰ Hoje até 00:00</span><span>💳 Pix • Cartão • Dinheiro</span><span>🛵 Delivery • 🏃 Retirada</span></div>
-<div class="search"><input id="busca" placeholder="Buscar... ex: comandante, costela, crispy" oninput="filtrar()"></div>
+
+<div class="search"><input id="busca" placeholder="Buscar... ex: comandante, costela, crispy, pororoca" oninput="filtrar()"></div>
 <div class="cats">
 <button class="cat ativo" onclick="filtrarCat('todos',this)">Todos</button>
 <button class="cat" onclick="filtrarCat('burgers',this)">🍔 Burgers</button>
@@ -110,40 +125,59 @@ body{background:#0E0E0E;color:#fff;font-family:'Inter',Arial,sans-serif;padding-
 <button class="cat" onclick="filtrarCat('bebidas',this)">🥤 Bebidas</button>
 <button class="cat" onclick="filtrarCat('sobremesa',this)">🍰 Sobremesas</button>
 </div>
+
 <div class="wrap" id="cardapio">
-<div class="destaque">
+<div class="combo">
 <h3>⚓ COMBO DO CAPITÃO</h3>
 <p>1 Comandante + Batata Frita + Refrigerante lata. O combo mais pedido da tripulação.</p>
-<div class="destaque-price"><b>R$ 39,90</b><s>R$ 48,70</s></div>
-<button class="btn-destaque" onclick="addCombo()">+ ADICIONAR COMBO DO CAPITÃO</button>
+<div class="combo-price"><b>R$ 39,90</b><s>R$ 48,70</s><span>-18%</span></div>
+<button class="btn-combo" onclick="addCombo()">+ ADICIONAR COMBO DO CAPITÃO</button>
 </div>
+
 <h2 class="cat-title" data-cat="burgers">🍔 BURGERS <span>TRIPULAÇÃO MAGOSS</span></h2>
-<p class="cat-sub">Todos com carne artesanal e nossa Mastronese</p>
+<p class="cat-sub">Todos com carne artesanal e nossa Mastronese. Escolha o seu e navegue.</p>
 <div id="lista-burgers"></div>
+
 <h2 class="cat-title" data-cat="monte">⚓ MONTE O SEU — LEME</h2>
 <p class="cat-sub">Tome o leme do sabor: escolha a base e navegue pelos acompanhamentos e molhos para criar o seu burger exclusivo.</p>
 <div id="lista-monte"></div>
+
 <h2 class="cat-title" data-cat="acomp">🍟 ACOMPANHAMENTOS</h2>
+<p class="cat-sub">Para acompanhar o seu burger</p>
 <div id="lista-acomp"></div>
+
 <h2 class="cat-title" data-cat="bebidas">🥤 BEBIDAS</h2>
+<p class="cat-sub">Gelada na hora</p>
 <div id="lista-bebidas"></div>
+
 <h2 class="cat-title" data-cat="sobremesa">🍰 SOBREMESAS</h2>
+<p class="cat-sub">Para fechar a viagem doce</p>
 <div id="lista-sobremesa"></div>
+
 <div class="lema">
 <h3>TOME O LEME DO SABOR</h3>
 <p>Escolha a base e navegue pelos acompanhamentos e molhos para criar o seu burger exclusivo. Só na Magoss.</p>
 <a href="#cardapio">⚓ Montar o meu burger →</a>
 </div>
+
+<div class="prova">
+<h3>📸 Magoss Burger no Instagram</h3>
+<p>Veja os burgers reais, bastidores e as novidades da tripulação. Siga e marque a gente no seu pedido.</p>
+<a href="https://www.instagram.com/magossburger">Ver no Instagram → @magossburger</a>
+</div>
+
 <div class="info-final">
 <b>📍 Endereço:</b> R. do Cobre, 157 — São Paulo, SP<br>
-<b>📞 WhatsApp:</b> (11) 97971-6604<br>
+<b>📞 Telefone:</b> (11) 98623-9744<br>
 <b>⏰ Horários:</b> Dom 18h às 23h30 • Seg, Qua a Sáb 18h às 00h • Sex e Sáb até 00h30<br>
 <b>💳 Pagamento:</b> Pix, cartão e dinheiro<br>
 <b>⚓ Slogan:</b> Navegue pelo sabor<br><br>
 <a href="https://maps.google.com/?q=Magoss+Burger+R.+do+Cobre+157+Sao+Paulo" style="color:#FFC107;font-weight:800">📍 Como chegar no Maps →</a>
 </div>
 </div>
+
 <div class="barra" id="barra-carrinho"><button onclick="abrirCarrinho()"><span id="barra-texto">Ver carrinho</span><span id="barra-total">R$ 0,00 →</span></button></div>
+
 <div class="modal" id="modal">
 <div class="modal-box">
 <button class="fechar" onclick="fecharCarrinho()">×</button>
@@ -162,10 +196,12 @@ body{background:#0E0E0E;color:#fff;font-family:'Inter',Arial,sans-serif;padding-
 <label for="pagamento">Forma de pagamento *</label><select id="pagamento"><option>Pix</option><option>Cartão no local</option><option>Dinheiro</option></select>
 <label for="obs">Observação (opcional)</label><textarea id="obs" rows="2" placeholder="Ex: Sem cebola, ponto bem passado, trocar molho..."></textarea>
 <button class="btn-final" onclick="finalizar()">Finalizar pedido no WhatsApp →</button>
+<p style="font-size:11px;color:#9CA3AF;text-align:center;margin-top:10px">Pedido direto, sem taxa de aplicativo.</p>
 </div>
 </div>
+
 <script>
-const NUMERO_LOJA = "5511979716604";
+const NUMERO_LOJA = "5511986239744";
 const itens = [
 {id:1, cat:'burgers', nome:"Comandante", desc:"Carne, American Cheese, Bacon, Cebola Caramelizada, Picles, Barbecue e nossa Mastronese!", preco:32.90, tag:"MAIS PEDIDO", img:"https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=400"},
 {id:2, cat:'burgers', nome:"Mestre Crispy", desc:"Carne, Mussarela, Crispy de Cebola, Mel apimentado e nossa Mastronese!", preco:31.90, tag:"", img:"https://images.unsplash.com/photo-1553979459-d2229ba7433b?w=400"},
@@ -175,15 +211,17 @@ const itens = [
 {id:6, cat:'burgers', nome:"Almirante Costela", desc:"Carne, Mussarela, Costela Desfiada, Cebola, Barbecue e nossa Mastronese!", preco:36.90, tag:"PREMIUM", img:"https://images.unsplash.com/photo-1550547660-d9450f859349?w=400"},
 {id:7, cat:'burgers', nome:"Farol Agridoce", desc:"Carne, Catupiry, Geleia de Bacon e nossa Mastronese!", preco:31.90, tag:"", img:"https://images.unsplash.com/photo-1553979459-d2229ba7433b?w=400"},
 {id:8, cat:'burgers', nome:"Pororoca", desc:"Carne, Mussarela derretida, Doce de Leite cremoso, Bacon crocante e nossa Mastronese! O burger que virou onda.", preco:34.90, tag:"VIRAL", img:"https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=400"},
-{id:9, cat:'monte', nome:"Leme — Monte o seu", desc:"Carne, American Cheese e nossa Mastronese! Tome o leme: escolha a base e navegue pelos acompanhamentos e molhos para criar o seu burger exclusivo.", preco:24.90, tag:"MONTE O SEU", img:"https://images.unsplash.com/photo-1571091718767-18b5b1457add?w=400"},
-{id:10, cat:'acomp', nome:"Batata Frita", desc:"Batata frita crocante, porção individual.", preco:14.90, tag:"", img:"https://images.unsplash.com/photo-1573080496219-bb080dd4f877?w=400"},
-{id:11, cat:'acomp', nome:"Batata com Cheddar e Bacon", desc:"Batata, cheddar cremoso e farofa de bacon.", preco:22.90, tag:"", img:"https://images.unsplash.com/photo-1573080496219-bb080dd4f877?w=400"},
+{id:9, cat:'monte', nome:"Leme — Monte o seu", desc:"Carne, American Cheese e nossa Mastronese! Tome o leme: escolha a base e navegue pelos acompanhamentos e molhos para criar o seu burger exclusivo. Fale no WhatsApp o que você quer adicionar.", preco:24.90, tag:"MONTE O SEU", img:"https://images.unsplash.com/photo-1571091718767-18b5b1457add?w=400"},
+{id:10, cat:'acomp', nome:"Batata Frita", desc:"Batata frita crocante, porção individual. Perfeita com a Mastronese.", preco:14.90, tag:"", img:"https://images.unsplash.com/photo-1573080496219-bb080dd4f877?w=400"},
+{id:11, cat:'acomp', nome:"Batata com Cheddar e Bacon", desc:"Batata, cheddar cremoso e farofa de bacon crocante.", preco:22.90, tag:"", img:"https://images.unsplash.com/photo-1573080496219-bb080dd4f877?w=400"},
 {id:12, cat:'acomp', nome:"Onion Rings", desc:"Anéis de cebola empanados e crocantes.", preco:16.90, tag:"", img:"https://images.unsplash.com/photo-1639024471283-03518883512d?w=400"},
-{id:13, cat:'bebidas', nome:"Refrigerante lata 350ml", desc:"Coca-Cola, Guaraná ou Fanta. Gelada.", preco:7.00, tag:"", img:"https://images.unsplash.com/photo-1554866585-cd94860890b7?w=400"},
-{id:14, cat:'bebidas', nome:"Suco natural 500ml", desc:"Suco natural do dia.", preco:12.00, tag:"", img:"https://images.unsplash.com/photo-1600271886742-f049cd451bba?w=400"},
-{id:15, cat:'bebidas', nome:"Milkshake 400ml", desc:"Milkshake cremoso. Pergunte os sabores do dia.", preco:18.90, tag:"", img:"https://images.unsplash.com/photo-1572490122747-3968b75cc699?w=400"},
-{id:16, cat:'sobremesa', nome:"Brownie com Sorvete", desc:"Brownie quentinho com sorvete de creme.", preco:19.90, tag:"", img:"https://images.unsplash.com/photo-1551024506-0bccd828d307?w=400"},
-{id:17, cat:'sobremesa', nome:"Petit Gateau", desc:"Bolinho de chocolate com recheio cremoso + sorvete.", preco:21.90, tag:"", img:"https://images.unsplash.com/photo-1551024506-0bccd828d307?w=400"},
+{id:13, cat:'acomp', nome:"Nuggets da Tripulação (6 un)", desc:"Nuggets crocantes com molho da casa.", preco:18.90, tag:"", img:"https://images.unsplash.com/photo-1562967914-608f82629710?w=400"},
+{id:14, cat:'bebidas', nome:"Refrigerante lata 350ml", desc:"Coca-Cola, Guaraná ou Fanta. Gelada.", preco:7.00, tag:"", img:"https://images.unsplash.com/photo-1554866585-cd94860890b7?w=400"},
+{id:15, cat:'bebidas', nome:"Suco natural 500ml", desc:"Suco natural do dia. Pergunte o sabor disponível.", preco:12.00, tag:"", img:"https://images.unsplash.com/photo-1600271886742-f049cd451bba?w=400"},
+{id:16, cat:'bebidas', nome:"Milkshake 400ml", desc:"Milkshake cremoso. Pergunte os sabores do dia.", preco:18.90, tag:"", img:"https://images.unsplash.com/photo-1572490122747-3968b75cc699?w=400"},
+{id:17, cat:'bebidas', nome:"Água mineral 500ml", desc:"Água mineral com ou sem gás.", preco:4.00, tag:"", img:"https://images.unsplash.com/photo-1548839140-29a749e1cf4d?w=400"},
+{id:18, cat:'sobremesa', nome:"Brownie com Sorvete", desc:"Brownie quentinho com sorvete de creme.", preco:19.90, tag:"", img:"https://images.unsplash.com/photo-1551024506-0bccd828d307?w=400"},
+{id:19, cat:'sobremesa', nome:"Petit Gateau", desc:"Bolinho de chocolate com recheio cremoso + sorvete.", preco:21.90, tag:"", img:"https://images.unsplash.com/photo-1551024506-0bccd828d307?w=400"},
 ];
 let carrinho={}; let tipoAtual='retirada'; let catAtual='todos'; let previsaoTexto="";
 function fmt(v){ return v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'}); }
@@ -192,7 +230,7 @@ function renderListas(){
   function card(p){
     if(catAtual!=='todos' && p.cat!==catAtual) return '';
     if(busca && !(p.nome.toLowerCase().includes(busca)||p.desc.toLowerCase().includes(busca))) return '';
-    return `<div class="item"><img src="${p.img}"><div class="item-info">${p.tag?`<span class="tag">${p.tag}</span><br>`:''}<h3>${p.nome}</h3><p>${p.desc}</p><div class="item-bottom"><span class="preco">${fmt(p.preco)}</span><button class="btn-add" onclick="add(${p.id})">+ ADICIONAR</button></div></div></div>`;
+    return `<div class="item"><img src="${p.img}"><div class="item-info">${p.tag?`<span class="tag ${p.tag==='PREMIUM'?'vermelho':p.tag==='VIRAL'?'verde':p.tag==='MONTE O SEU'?'azul':''}">${p.tag}</span><br>`:''}<h3>${p.nome}</h3><p>${p.desc}</p><div class="item-bottom"><span class="preco">${fmt(p.preco)}</span><button class="btn-add" onclick="add(${p.id})">+ ADICIONAR</button></div></div></div>`;
   }
   document.getElementById('lista-burgers').innerHTML=itens.filter(i=>i.cat==='burgers').map(card).join('')||'<p style="font-size:13px;color:#9CA3AF">Nenhum item encontrado.</p>';
   document.getElementById('lista-monte').innerHTML=itens.filter(i=>i.cat==='monte').map(card).join('');
@@ -204,7 +242,7 @@ function renderListas(){
 function filtrar(){ renderListas(); }
 function filtrarCat(cat,el){ catAtual=cat; document.querySelectorAll('.cat').forEach(b=>b.classList.remove('ativo')); el.classList.add('ativo'); renderListas(); }
 function add(id){ carrinho[id]=(carrinho[id]||0)+1; atualizarBarra(); }
-function addCombo(){ carrinho[1]=(carrinho[1]||0)+1; carrinho[10]=(carrinho[10]||0)+1; carrinho[13]=(carrinho[13]||0)+1; atualizarBarra(); abrirCarrinho(); }
+function addCombo(){ carrinho[1]=(carrinho[1]||0)+1; carrinho[10]=(carrinho[10]||0)+1; carrinho[14]=(carrinho[14]||0)+1; atualizarBarra(); abrirCarrinho(); }
 function mudar(id,d){ carrinho[id]=(carrinho[id]||0)+d; if(carrinho[id]<=0) delete carrinho[id]; atualizarBarra(); renderCarrinho(); }
 function atualizarBarra(){ let q=0,t=0; for(let id in carrinho){ let p=itens.find(i=>i.id==id); q+=carrinho[id]; t+=carrinho[id]*p.preco; } let b=document.getElementById('barra-carrinho'); if(q>0){ b.style.display='block'; document.getElementById('barra-texto').innerText=`Ver carrinho • ${q} item(ns)`; document.getElementById('barra-total').innerText=`${fmt(t)} →`; } else b.style.display='none'; }
 function abrirCarrinho(){ renderCarrinho(); document.getElementById('modal').classList.add('aberto'); }
@@ -213,4 +251,9 @@ function renderCarrinho(){ let h=""; let sub=0; for(let id in carrinho){ let p=i
 function setTipo(t){ tipoAtual=t; document.getElementById('opt-retirada').classList.toggle('ativo',t==='retirada'); document.getElementById('opt-entrega').classList.toggle('ativo',t==='entrega'); document.getElementById('bloco-endereco').style.display=t==='entrega'?'block':'none'; if(t==='entrega') calcularPrevisao(); renderCarrinho(); }
 async function buscarCEP(){ let el=document.getElementById('cep'); let cep=el.value.replace(/\D/g,''); if(cep.length!==8) return; el.value=cep.slice(0,5)+"-"+cep.slice(5); try{ let r=await fetch(`https://viacep.com.br/ws/${cep}/json/`); let d=await r.json(); if(!d.erro) document.getElementById('endereco').value=`${d.logradouro}, ${d.bairro}, ${d.localidade} - ${d.uf}`; }catch(e){} calcularPrevisao(); }
 function calcularPrevisao(){ let a=new Date(); let min=new Date(a.getTime()+30*60000); let max=new Date(a.getTime()+45*60000); let f=d=>d.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}); previsaoTexto=`Previsão de entrega: hoje entre ${f(min)} e ${f(max)} (30 a 45 min)`; let el=document.getElementById('previsao'); el.style.display='block'; el.innerHTML=`⏱️ ${previsaoTexto}`; }
-function finalizar(){ let nome=document.getElementById('nome').value.trim(); let cep=document.getElementById('cep')?.value.trim()||""; let endereco=document.getElementById('endereco')?.value.trim()||""; let pagamento=document.getElementById('pagamento').value; let obs=document.getElementById('obs').value.trim(); let err=false; document.getElementById('erro-nome').style.display='none'; if(document.getElementById('erro-cep')) document.getElementById('erro-cep').style.display='none'; if(document.getElementById('erro-endereco')) document.getElementById('erro-endereco').style.display='none'; if(Object.keys(carrinho).length===0){ alert("Carrinho vazio."); return; } if(!nome){ document.getElementById('erro-nome').style.display='block'; err=true; } if(tipoAtual==='entrega' && !cep){ document.getElementById('erro-cep').style.display='block'; err=true; } if(tipoAtual==='entrega' && !endereco){ document.getElementById('erro-endereco').style.display='block'; err=true; } if(err) return; if(tipoAtual==='entrega' && !previsaoTexto) calcularPrevisao(); let msgItens=""; let sub=0; for(let id in carrinho){ let p=itens.find(i=>i.id==id); msgItens+=`${carrinho[id]}x ${p.nome} - ${fmt(carrinho[id]*p.preco)}\n`; sub+=carrinho[id]*p.preco; } let msg=`Olá, Magoss Burger! ⚓ Quero pedir:\n\n${msgItens}\n💰 Subtotal: ${fmt(sub)}\n💳 Pagamento: ${pagamento}`; if(tipoAtual==='retirada'){ msg+=`\n\n✅ RETIRADA\n👤 Nome: ${nome}\n📍 Retirada: R. do Cobre, 157 - São Paulo`; } else { msg+=`\n\n🛵 ENTREGA\n👤 Nome: ${nome}\n📮 CEP: ${cep}\n📍 Endereço: ${endereco}\n⏱️ ${previsaoTexto}`; } if(obs) msg+=`\n📝 Obs: ${obs}`; msg+=`\n\nQual é o tempo e a taxa?`; window.open(`https://wa.me/${NUM
+function finalizar(){ let nome=document.getElementById('nome').value.trim(); let cep=document.getElementById('cep')?.value.trim()||""; let endereco=document.getElementById('endereco')?.value.trim()||""; let pagamento=document.getElementById('pagamento').value; let obs=document.getElementById('obs').value.trim(); let err=false; document.getElementById('erro-nome').style.display='none'; if(document.getElementById('erro-cep')) document.getElementById('erro-cep').style.display='none'; if(document.getElementById('erro-endereco')) document.getElementById('erro-endereco').style.display='none'; if(Object.keys(carrinho).length===0){ alert("Carrinho vazio."); return; } if(!nome){ document.getElementById('erro-nome').style.display='block'; err=true; } if(tipoAtual==='entrega' && !cep){ document.getElementById('erro-cep').style.display='block'; err=true; } if(tipoAtual==='entrega' && !endereco){ document.getElementById('erro-endereco').style.display='block'; err=true; } if(err) return; if(tipoAtual==='entrega' && !previsaoTexto) calcularPrevisao(); let msgItens=""; let sub=0; for(let id in carrinho){ let p=itens.find(i=>i.id==id); msgItens+=`${carrinho[id]}x ${p.nome} - ${fmt(carrinho[id]*p.preco)}\n`; sub+=carrinho[id]*p.preco; } let msg=`Olá, Magoss Burger! ⚓ Quero pedir:\n\n${msgItens}\n💰 Subtotal: ${fmt(sub)}\n💳 Pagamento: ${pagamento}`; if(tipoAtual==='retirada'){ msg+=`\n\n✅ RETIRADA\n👤 Nome: ${nome}\n📍 Retirada: R. do Cobre, 157 - São Paulo`; } else { msg+=`\n\n🛵 ENTREGA\n👤 Nome: ${nome}\n📮 CEP: ${cep}\n📍 Endereço: ${endereco}\n⏱️ ${previsaoTexto}`; } if(obs) msg+=`\n📝 Obs: ${obs}`; msg+=`\n\nQual é o tempo e a taxa?`; window.open(`https://wa.me/${NUMERO_LOJA}?text=${encodeURIComponent(msg)}`,'_blank'); }
+(function(){ let d=new Date(); let h=d.getHours(); let el=document.getElementById('status-loja'); if(h>=18){ el.innerText='● ABERTO AGORA'; el.className='status aberto'; } else { el.innerText='● FECHADO • ABRE 18H'; el.className='status fechado'; } })();
+renderListas(); atualizarBarra();
+</script>
+</body>
+</html>
