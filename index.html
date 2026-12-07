@@ -85,7 +85,12 @@ button{font-family:inherit;cursor:pointer}
 .rm{border:0;background:none;color:#D32F2F;font-size:12px;font-weight:700;margin-left:8px}
 .tot{display:flex;justify-content:space-between;font-size:17px;font-weight:800;padding:14px 0}
 .wa{background:#25D366;color:#fff}
-.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#222;color:#fff;padding:11px 16px;border-radius:8px;font-size:13px;z-index:99;display:none;max-width:90%;text-align:center}
+.cbar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(60px + env(safe-area-inset-bottom,0));width:calc(100% - 24px);max-width:536px;background:var(--y);color:#222;border:0;border-radius:10px;padding:13px 16px;font-weight:800;font-size:14px;display:none;justify-content:space-between;z-index:31;box-shadow:0 4px 14px #0003}
+.cbar.on{display:flex}
+.info .fe{color:#D32F2F;font-weight:700}
+.closed{background:#FDE4E4;color:#B71C1C;font-size:13px;font-weight:700;text-align:center;padding:9px 12px;display:none}
+.closed.on{display:block}
+.toast{position:fixed;left:50%;bottom:130px;transform:translateX(-50%);background:#222;color:#fff;padding:11px 16px;border-radius:8px;font-size:13px;z-index:99;display:none;max-width:90%;text-align:center}
 </style>
 </head>
 <body>
@@ -104,10 +109,13 @@ button{font-family:inherit;cursor:pointer}
 <div class="info">
   <h1>Magoss Burger</h1>
   <p>📍 São Paulo - SP</p>
-  <p class="ab">● Aberto até às 23h00</p>
+  <p class="ab" id="status">● Aberto até às 23h00</p>
 </div>
+<div class="closed" id="aviso"></div>
 <div id="lista"></div>
 <p style="text-align:center;font-size:11px;color:#999;padding:24px 0 8px">Magoss Burger - 2026 • Todos os direitos reservados</p>
+
+<button class="cbar" id="cbar" onclick="openCart()"><span id="cb-q"></span><span>Ver pedido • <span id="cb-t"></span></span></button>
 
 <nav class="nav">
   <button class="on" id="n-home" onclick="goHome()"><span>🏠</span>Início</button>
@@ -294,7 +302,26 @@ function addCart(){
 }
 
 /* CARRINHO */
-function badge(){const q=carrinho.reduce((s,l)=>s+l.q,0),b=$("#badge");b.textContent=q;b.style.display=q?"inline-block":"none"}
+/* HORÁRIO — ajuste ABRE e FECHA (hora cheia, horário de São Paulo) */
+const ABRE=18,FECHA=23;
+function aberto(){
+  const h=+new Intl.DateTimeFormat("pt-BR",{hour:"numeric",hour12:false,timeZone:"America/Sao_Paulo"}).format(new Date())%24;
+  return ABRE<FECHA?(h>=ABRE&&h<FECHA):(h>=ABRE||h<FECHA);
+}
+function status(){
+  const a=aberto(),s=$("#status"),av=$("#aviso");
+  s.textContent=a?"● Aberto até às "+FECHA+"h00":"● Fechado agora • abre às "+ABRE+"h00";
+  s.className=a?"ab":"fe";
+  av.textContent="Estamos fechados agora. Você pode montar o pedido, mas só consegue enviar a partir das "+ABRE+"h00.";
+  av.classList.toggle("on",!a);
+}
+function badge(){
+  const q=carrinho.reduce((s,l)=>s+l.q,0),t=carrinho.reduce((s,l)=>s+l.un*l.q,0),b=$("#badge");
+  b.textContent=q;b.style.display=q?"inline-block":"none";
+  $("#cbar").classList.toggle("on",q>0);
+  $("#cb-q").textContent=q+(q===1?" item":" itens");$("#cb-t").textContent=fmt(t);
+  document.body.style.paddingBottom=q?"140px":"84px";
+}
 function openCart(){navOn("n-ped");renderCart();openSheet("sh-cart")}
 function renderCart(){
   $("#c-itens").innerHTML=carrinho.length?carrinho.map((l,i)=>'<div class="ln"><div><b>'+l.q+'x '+l.nome+'</b>'+(l.det.length?'<small>'+l.det.join(" • ")+'</small>':'')+(l.obs?'<small>Obs: '+l.obs+'</small>':'')+
@@ -312,6 +339,7 @@ async function buscaCEP(){
 function enviar(){
   ["nome","cep","end","num"].forEach(k=>$("#e-"+k).style.display="none");
   if(!carrinho.length){toast("Seu carrinho está vazio");return}
+  if(!aberto()){toast("Loja fechada agora. Abrimos às "+ABRE+"h00");return}
   const nome=$("#c-nome").value.trim();
   if(!nome){$("#e-nome").style.display="block";return}
   const cep=$("#c-cep").value,end=$("#c-endereco").value.trim(),num=$("#c-num").value.trim();
@@ -327,7 +355,7 @@ function enviar(){
   const o=$("#c-obs").value.trim();if(o)m+="\nObs: "+o;
   window.open("https://wa.me/"+NUMERO+"?text="+encodeURIComponent(m),"_blank");
 }
-render();badge();
+render();badge();status();setInterval(status,60000);
 </script>
 </body>
 </html>
