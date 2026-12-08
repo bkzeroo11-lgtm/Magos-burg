@@ -40,7 +40,14 @@ button{font-family:inherit;cursor:pointer;color:inherit}
 .chip.ab{color:var(--ok);border-color:#6FC79A44}.chip.fe{color:var(--er);border-color:#E08A7D55}
 .closed{display:none;background:#E08A7D1a;color:#F0C2B8;font-size:13px;padding:11px 16px;text-align:center;border-bottom:1px solid #E08A7D33}
 .closed.on{display:block}
-.top{position:sticky;top:0;z-index:20;background:#0B0E0Cf2;backdrop-filter:blur(10px);border-bottom:1px solid var(--ln)}
+.top{position:sticky;top:0;z-index:20;background:#0B0E0Cf2;backdrop-filter:blur(10px);border-bottom:1px solid var(--ln);transition:box-shadow .25s ease}
+.top.scrolled{box-shadow:0 12px 28px -8px #000a}
+.spotlight{position:fixed;inset:0;z-index:6;pointer-events:none;opacity:0;transition:opacity .3s ease;mix-blend-mode:screen;background:radial-gradient(280px circle at var(--mx,50%) var(--my,50%),#CDA3491f,transparent 72%)}
+.spotlight.on{opacity:1}
+.magnetic{transition:transform .2s cubic-bezier(.2,.8,.2,1)}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:translateY(0)}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
 .rail{display:flex;gap:8px;overflow-x:auto;padding:12px 14px;scrollbar-width:none}
 .rail::-webkit-scrollbar{display:none}
 .rail button{flex-shrink:0;border:1px solid var(--ln2);background:transparent;border-radius:99px;padding:8px 15px;font-size:13px;font-weight:500;color:var(--mu);transition:all .15s}
@@ -54,8 +61,9 @@ select{accent-color:var(--g)}
 .cat{padding:0 16px}
 .cat h2{font:600 23px var(--fd);margin:30px 2px 14px;scroll-margin-top:120px;color:var(--tx);display:flex;align-items:baseline;gap:10px}
 .cat h2:after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--ln2),transparent)}
-.card{position:relative;display:flex;gap:14px;background:var(--cd);border:1px solid var(--ln);border-radius:4px;padding:14px;margin-bottom:11px;min-height:118px;cursor:pointer;overflow:hidden;width:100%;text-align:left;transition:border-color .15s,background .15s}
+.card{position:relative;display:flex;gap:14px;background:var(--cd);border:1px solid var(--ln);border-radius:4px;padding:14px;margin-bottom:11px;min-height:118px;cursor:pointer;overflow:hidden;width:100%;text-align:left;transition:border-color .15s,background .15s,transform .18s ease-out,box-shadow .18s ease-out;will-change:transform}
 .card:active{background:var(--cd2);border-color:var(--ln2)}
+@media(hover:hover) and (pointer:fine){.card:hover{border-color:var(--ln2);box-shadow:0 10px 24px -10px #000c}}
 .in{flex:1;min-width:0;display:flex;flex-direction:column}
 .card h3{font:600 16px var(--fd);line-height:1.3;color:var(--tx)}
 .card p{font-size:12.5px;color:var(--mu);margin-top:5px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;line-height:1.5}
@@ -139,31 +147,31 @@ footer{text-align:center;font-size:11px;color:#555f58;padding:32px 16px 10px;let
 <main id="lista"></main>
 <footer>Magoss Burger © 2026 • Todos os direitos reservados</footer>
 
-<button class="cbar" id="cbar" onclick="openCart()"><span id="cb-q"></span><span>Ver pedido • <span id="cb-t"></span></span></button>
+<button class="cbar magnetic" id="cbar" onclick="openCart()"><span id="cb-q"></span><span>Ver pedido • <span id="cb-t"></span></span></button>
 
 <nav class="nav" aria-label="Menu principal">
-  <button class="on" id="n-home" onclick="goHome()"><span>🏠</span>Início</button>
-  <button id="n-promo" onclick="goPromo()"><span>🏷️</span>Combos</button>
-  <button id="n-ped" onclick="openCart()"><span>🧾</span>Pedido<i class="bd" id="badge">0</i></button>
-  <button id="n-perf" onclick="openSheet('sh-perfil')"><span>👤</span>Loja</button>
+  <button class="on magnetic" id="n-home" onclick="goHome()"><span>🏠</span>Início</button>
+  <button class="magnetic" id="n-promo" onclick="goPromo()"><span>🏷️</span>Combos</button>
+  <button class="magnetic" id="n-ped" onclick="openCart()"><span>🧾</span>Pedido<i class="bd" id="badge">0</i></button>
+  <button class="magnetic" id="n-perf" onclick="openSheet('sh-perfil')"><span>👤</span>Loja</button>
 </nav>
 
 <div class="sheet" id="sh-prod" role="dialog" aria-modal="true" aria-labelledby="p-titulo">
-  <div class="sh-top"><h3 id="p-titulo"></h3><button class="x" onclick="closeSheet('sh-prod')" aria-label="Fechar">✕</button></div>
+  <div class="sh-top"><h3 id="p-titulo"></h3><button class="x magnetic" onclick="closeSheet('sh-prod')" aria-label="Fechar">✕</button></div>
   <div class="hero-img" id="p-img"></div>
   <div class="pd"><h2 id="p-nome"></h2><p id="p-desc"></p><div class="pp" id="p-preco"></div></div>
   <div id="p-grupos"></div>
   <div class="obs"><label for="p-obs"><span>Alguma observação?</span><span id="p-cnt">0 / 140</span></label><textarea id="p-obs" rows="3" maxlength="140" placeholder="Ex: sem cebola" oninput="$('#p-cnt').textContent=this.value.length+' / 140'"></textarea></div>
-  <div class="bar"><div class="qt"><button onclick="qty(-1)" aria-label="Diminuir">−</button><b id="p-qtd">1</b><button onclick="qty(1)" aria-label="Aumentar">+</button></div><button class="go" onclick="addCart()"><span>Adicionar</span><span id="p-total"></span></button></div>
+  <div class="bar"><div class="qt"><button onclick="qty(-1)" aria-label="Diminuir">−</button><b id="p-qtd">1</b><button onclick="qty(1)" aria-label="Aumentar">+</button></div><button class="go magnetic" onclick="addCart()"><span>Adicionar</span><span id="p-total"></span></button></div>
 </div>
 
 <div class="sheet" id="sh-cart" role="dialog" aria-modal="true" aria-label="Seu pedido">
-  <div class="sh-top"><h3>Seu pedido</h3><button class="x" onclick="closeSheet('sh-cart')" aria-label="Fechar">✕</button></div>
+  <div class="sh-top"><h3>Seu pedido</h3><button class="x magnetic" onclick="closeSheet('sh-cart')" aria-label="Fechar">✕</button></div>
   <div class="f" id="c-itens"></div>
   <div class="f">
     <div class="tot"><span>Total</span><b id="c-total"></b></div>
     <label>Como será?</label>
-    <div class="seg"><button id="t-ret" class="on" onclick="setTipo('retirada')">🏃 Retirada</button><button id="t-ent" onclick="setTipo('entrega')">🛵 Entrega</button></div>
+    <div class="seg"><button id="t-ret" class="on magnetic" onclick="setTipo('retirada')">🏃 Retirada</button><button id="t-ent" class="magnetic" onclick="setTipo('entrega')">🛵 Entrega</button></div>
     <label for="c-nome">Seu nome *</label><input id="c-nome" autocomplete="name" placeholder="Ex: João Silva"><div class="er" id="e-nome">Informe seu nome</div>
     <div id="c-end" style="display:none">
       <label for="c-cep">CEP *</label><input id="c-cep" inputmode="numeric" autocomplete="postal-code" maxlength="9" placeholder="00000-000" onblur="buscaCEP()"><div class="er" id="e-cep">Informe um CEP válido</div>
@@ -175,13 +183,13 @@ footer{text-align:center;font-size:11px;color:#555f58;padding:32px 16px 10px;let
     <div id="c-troco-w" style="display:none"><label for="c-troco">Troco para quanto?</label><input id="c-troco" inputmode="decimal" placeholder="Ex: 50 (ou deixe vazio)"></div>
     <label for="c-obs">Observação</label><textarea id="c-obs" rows="2" placeholder="Ex: tocar a campainha"></textarea>
   </div>
-  <div class="bar"><button class="go wa" onclick="enviar()">Enviar pedido no WhatsApp</button></div>
+  <div class="bar"><button class="go wa magnetic" onclick="enviar()">Enviar pedido no WhatsApp</button></div>
 </div>
 
 <div class="sheet" id="sh-perfil" role="dialog" aria-modal="true" aria-label="Sobre a loja">
-  <div class="sh-top"><h3>Sobre a loja</h3><button class="x" onclick="closeSheet('sh-perfil')" aria-label="Fechar">✕</button></div>
+  <div class="sh-top"><h3>Sobre a loja</h3><button class="x magnetic" onclick="closeSheet('sh-perfil')" aria-label="Fechar">✕</button></div>
   <div class="pd"><h2>Magoss Burger</h2><p>📍 São Paulo - SP</p><p id="pf-h"></p><p>💳 Pix, cartão no local e dinheiro</p><p>💬 Pedidos finalizados pelo WhatsApp</p>
-  <a class="go wa" style="margin-top:20px;text-decoration:none;padding:14px" href="https://wa.me/5511986239744" target="_blank" rel="noopener">Falar no WhatsApp</a></div>
+  <a class="go wa magnetic" style="margin-top:20px;text-decoration:none;padding:14px" href="https://wa.me/5511986239744" target="_blank" rel="noopener">Falar no WhatsApp</a></div>
 </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -248,15 +256,15 @@ function render(){
   CATS.forEach(([k,nome])=>{
     const l=itens.filter(i=>i.cat===k&&(!q||(i.nome+" "+i.desc).toLowerCase().includes(q)));
     if(!l.length)return;
-    h+='<section class="cat" id="s-'+k+'"><h2>'+nome+'</h2>'+l.map(i=>
-      '<button class="card'+(i.off?' off':'')+'" onclick="abrir('+i.id+')"'+(i.off?' aria-disabled="true"':'')+'>'+(i.off?'<span class="off-b">Esgotado</span>':'')+
+    h+='<section class="cat" id="s-'+k+'"><h2 class="reveal">'+nome+'</h2>'+l.map(i=>
+      '<button class="card reveal'+(i.off?' off':'')+'" onclick="abrir('+i.id+')"'+(i.off?' aria-disabled="true"':'')+'>'+(i.off?'<span class="off-b">Esgotado</span>':'')+
       '<div class="in">'+(i.tag?'<span class="tag '+(i.tag==="MAIS PEDIDO"?'m':'n')+'">'+(i.tag==="MAIS PEDIDO"?"Mais pedido":"Novidade")+'</span>':'')+
       '<h3>'+i.nome+'</h3><p>'+i.desc+'</p><div class="pr">'+(i.ap?'<small>a partir de </small>':'')+fmt(i.preco)+'</div></div>'+
       (i.img||i.cor?foto(i,"ph"):'')+'</button>').join("")+'</section>';
   });
   $("#lista").innerHTML=h||'<div class="empty">Nenhum item encontrado.<br>Tente outro nome.</div>';
-  $("#rail").innerHTML='<button class="sb" onclick="toggleSearch()" aria-label="Buscar">🔍</button>'+CATS.map(([k,n])=>'<button data-k="'+k+'" onclick="irCat(\''+k+'\')">'+n+'</button>').join("");
-  marca();
+  $("#rail").innerHTML='<button class="sb magnetic" onclick="toggleSearch()" aria-label="Buscar">🔍</button>'+CATS.map(([k,n])=>'<button class="magnetic" data-k="'+k+'" onclick="irCat(\''+k+'\')">'+n+'</button>').join("");
+  marca();wireReveal();
 }
 function marca(){
   document.querySelectorAll("#rail [data-k]").forEach(b=>{const on=b.dataset.k===catAtual;b.classList.toggle("on",on);if(on&&!b._s){b._s=1}});
@@ -272,6 +280,7 @@ window.addEventListener("scroll",()=>{
   if(tick)return;tick=requestAnimationFrame(()=>{tick=0;
     let a=CATS[0][0];CATS.forEach(([k])=>{const el=$("#s-"+k);if(el&&el.getBoundingClientRect().top<150)a=k});
     if(a!==catAtual){catAtual=a;marca()}
+    $(".top").classList.toggle("scrolled",window.scrollY>6);
   });
 },{passive:true});
 
@@ -386,6 +395,53 @@ function status(){
   av.classList.toggle("on",!a);
   $("#pf-h").textContent="🕒 Funcionamento: "+ABRE+"h00 às "+FECHA+"h00";
 }
+/* ANIMAÇÕES */
+const fine=matchMedia("(pointer:fine) and (hover:hover)").matches;
+const noMotion=matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* Spotlight do cursor */
+if(fine&&!noMotion){
+  const sp=document.createElement("div");sp.className="spotlight";document.body.appendChild(sp);
+  document.addEventListener("pointermove",e=>{sp.style.setProperty("--mx",e.clientX+"px");sp.style.setProperty("--my",e.clientY+"px");sp.classList.add("on")});
+  document.addEventListener("pointerleave",()=>sp.classList.remove("on"));
+}
+
+/* Cursor magnético — nav, botões e categorias */
+let magEl=null;
+document.addEventListener("pointermove",e=>{
+  if(!fine||noMotion)return;
+  const el=e.target.closest(".magnetic");
+  if(el){
+    if(magEl&&magEl!==el)magEl.style.transform="";
+    magEl=el;const r=el.getBoundingClientRect();
+    const x=e.clientX-r.left-r.width/2,y=e.clientY-r.top-r.height/2;
+    el.style.transform="translate("+(x*.28)+"px,"+(y*.28)+"px)";
+  }else if(magEl){magEl.style.transform="";magEl=null}
+});
+document.addEventListener("pointerleave",()=>{if(magEl){magEl.style.transform="";magEl=null}});
+
+/* Tilt 3D nos cards do cardápio */
+document.addEventListener("pointermove",e=>{
+  if(!fine||noMotion)return;
+  const c=e.target.closest(".card");
+  if(!c)return;
+  const r=c.getBoundingClientRect();
+  const px=(e.clientX-r.left)/r.width-.5,py=(e.clientY-r.top)/r.height-.5;
+  c.style.transform="perspective(700px) rotateX("+(-py*6)+"deg) rotateY("+(px*6)+"deg)";
+});
+document.addEventListener("pointerout",e=>{
+  const c=e.target.closest&&e.target.closest(".card");
+  if(c&&(!e.relatedTarget||!c.contains(e.relatedTarget)))c.style.transform="";
+});
+
+/* Scroll reveal */
+const io=("IntersectionObserver" in window&&!noMotion)?new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting){en.target.classList.add("in");io.unobserve(en.target)}})},{threshold:.12}):null;
+function wireReveal(){
+  const els=document.querySelectorAll("#lista .reveal:not(.in)");
+  if(!io){els.forEach(e=>e.classList.add("in"));return}
+  els.forEach(e=>io.observe(e));
+}
+
 render();badge();status();setInterval(status,60000);
 </script>
 </body>
